@@ -1,0 +1,52 @@
+# =====================================================================
+# CyberVision Gen — Évaluation (Personne 4)
+# Toutes les décisions sont fixées ICI, avant de voir les résultats.
+# Les chemins sont relatifs à ce fichier.
+# =====================================================================
+seed: 42
+classifier_seeds: [0, 1, 2]        # 3 répétitions -> moyenne ± écart-type
+
+paths:
+  p1_dir: ../cybervision_data                     # code + artefacts de la Personne 1
+  real_dir: ../cybervision_data/data/processed    # train/val/test réels (.parquet)
+  artifacts_dir: ../cybervision_data/artifacts    # scaler, schéma, seuils, classes
+  synthetic_dir: data/synthetic                   # modele_A/, modele_B/, modele_C/ (Drive)
+  results_dir: results
+
+synthetic:
+  models: [A, B, C]
+  folder_pattern: "modele_{m}"
+  main_variant: synthetic_repaired.parquet         # réparé par la Personne 3 (évaluation principale)
+  ablation_variant: synthetic_raw_inverse.parquet  # sortie brute du GAN (comparaison)
+  run_ablation: true
+
+classes:
+  targets: [Bot, PortScan, DoS Slowhttptest]       # classes rares choisies par l'équipe
+
+augmentation:
+  n_per_target: 5000          # ajoutés par classe rare : MÊME nombre pour SMOTE et A/B/C
+  smote_k: 5
+
+train_subsample:
+  max_per_class: 200000       # grosses classes plafonnées (mémoire) ; classes rares gardées en entier
+
+models:
+  rf:
+    n_estimators: 100
+    n_jobs: -1
+  mlp:
+    hidden_layer_sizes: [256, 128]
+    batch_size: 1024
+    learning_rate_init: 0.001
+    max_iter: 40
+    early_stopping: true
+    n_iter_no_change: 5
+
+scenarios: [real, real_cw, smote, gan_A, gan_B, gan_C]
+# real    = réel seul
+# real_cw = réel + poids de classes équilibrés (RF) : référence "sans données ajoutées"
+# smote   = réel + SMOTE
+# gan_X   = réel + données du GAN X
+
+quality:
+  n_ref_per_class: 20000      # flux réels de référence pour mesurer la qualité du synthétique
