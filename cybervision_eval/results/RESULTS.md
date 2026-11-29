@@ -25,6 +25,16 @@ _Généré automatiquement par `cvgen_eval`. Test = flux réels jamais utilisés
 | Réel + GAN B | 0.8144 ± 0.0010 | 0.7975 ± 0.0011 | 0.5614 ± 0.0011 | 0.8591 ± 0.0017         | 0.0257 ± 0.0005          |
 | Réel + GAN C | 0.8169 ± 0.0029 | 0.8004 ± 0.0031 | 0.5695 ± 0.0034 | 0.8592 ± 0.0025         | 0.0267 ± 0.0009          |
 
+### MLP
+
+| Scénario     | F1 macro        | F1 attaques     | F1 rares        | Exactitude équilibrée   | Fausses alertes BENIGN   |
+|:-------------|:----------------|:----------------|:----------------|:------------------------|:-------------------------|
+| Réel seul    | 0.8095 ± 0.0526 | 0.7919 ± 0.0580 | 0.5743 ± 0.1904 | 0.8332 ± 0.0544         | 0.0200 ± 0.0150          |
+| Réel + SMOTE | 0.7954 ± 0.0040 | 0.7765 ± 0.0048 | 0.5209 ± 0.0243 | 0.9005 ± 0.0129         | 0.0191 ± 0.0131          |
+| Réel + GAN A | 0.7916 ± 0.0439 | 0.7730 ± 0.0478 | 0.5313 ± 0.1263 | 0.8161 ± 0.0230         | 0.0266 ± 0.0099          |
+| Réel + GAN B | 0.8587 ± 0.0252 | 0.8459 ± 0.0270 | 0.7700 ± 0.0548 | 0.8674 ± 0.0339         | 0.0092 ± 0.0107          |
+| Réel + GAN C | 0.8106 ± 0.0485 | 0.7933 ± 0.0534 | 0.5916 ± 0.1644 | 0.8424 ± 0.0447         | 0.0218 ± 0.0019          |
+
 ![F1 macro](figures/02_f1_macro_test.png)
 
 ![F1 rares](figures/03_f1_classes_rares_test.png)
@@ -44,17 +54,37 @@ _Généré automatiquement par `cvgen_eval`. Test = flux réels jamais utilisés
 
 ![classes rares](figures/04_classes_rares_rf.png)
 
+### MLP
+
+| Scénario     | Bot rappel      | Bot précision   | PortScan rappel   | PortScan précision   | DoS Slowhttptest rappel   | DoS Slowhttptest précision   |
+|:-------------|:----------------|:----------------|:------------------|:---------------------|:--------------------------|:-----------------------------|
+| Réel seul    | 0.3175 ± 0.5499 | 0.2469 ± 0.4277 | 0.6746 ± 0.0228   | 0.6210 ± 0.1392      | 0.9801 ± 0.0029           | 0.6809 ± 0.0217              |
+| Réel + SMOTE | 1.0000 ± 0.0000 | 0.3352 ± 0.0863 | 0.7879 ± 0.0114   | 0.1553 ± 0.0433      | 0.9820 ± 0.0064           | 0.6863 ± 0.0334              |
+| Réel + GAN A | 0.1841 ± 0.2048 | 0.2481 ± 0.2370 | 0.7009 ± 0.0760   | 0.7320 ± 0.3539      | 0.9749 ± 0.0061           | 0.5923 ± 0.2421              |
+| Réel + GAN B | 0.8190 ± 0.3052 | 0.6635 ± 0.0805 | 0.6864 ± 0.0023   | 0.9477 ± 0.0234      | 0.9707 ± 0.0056           | 0.6752 ± 0.0016              |
+| Réel + GAN C | 0.4429 ± 0.4405 | 0.3837 ± 0.3297 | 0.7233 ± 0.0616   | 0.5579 ± 0.3661      | 0.9749 ± 0.0023           | 0.6887 ± 0.0268              |
+
+![classes rares](figures/04_classes_rares_mlp.png)
+
 ## 4. Différences avec le réel seul (appariées par graine, test)
 
 Règle fixée avant les résultats : **gain net** = positif pour toutes les graines et > 2 écarts-types.
 
 | clf   | scenario     | metric   |   delta_mean |   delta_std |   wins |   n_seeds | verdict                 |
 |:------|:-------------|:---------|-------------:|------------:|-------:|----------:|:------------------------|
+| mlp   | Réel + SMOTE | F1 macro |      -0.0141 |      0.0503 |      2 |         3 | pas de différence nette |
+| mlp   | Réel + GAN A | F1 macro |      -0.0179 |      0.0087 |      0 |         3 | perte nette             |
+| mlp   | Réel + GAN B | F1 macro |       0.0491 |      0.0298 |      3 |         3 | pas de différence nette |
+| mlp   | Réel + GAN C | F1 macro |       0.001  |      0.0171 |      1 |         3 | pas de différence nette |
 | rf    | Réel + poids | F1 macro |       0.004  |      0.0061 |      2 |         3 | pas de différence nette |
 | rf    | Réel + SMOTE | F1 macro |       0.0052 |      0.0036 |      3 |         3 | pas de différence nette |
 | rf    | Réel + GAN A | F1 macro |       0.0039 |      0.0017 |      3 |         3 | gain net                |
 | rf    | Réel + GAN B | F1 macro |      -0.0022 |      0.0006 |      0 |         3 | perte nette             |
 | rf    | Réel + GAN C | F1 macro |       0.0003 |      0.0017 |      1 |         3 | pas de différence nette |
+| mlp   | Réel + SMOTE | F1 rares |      -0.0534 |      0.1867 |      2 |         3 | pas de différence nette |
+| mlp   | Réel + GAN A | F1 rares |      -0.043  |      0.0769 |      1 |         3 | pas de différence nette |
+| mlp   | Réel + GAN B | F1 rares |       0.1957 |      0.1574 |      3 |         3 | pas de différence nette |
+| mlp   | Réel + GAN C | F1 rares |       0.0173 |      0.0261 |      2 |         3 | pas de différence nette |
 | rf    | Réel + poids | F1 rares |       0.0249 |      0.0207 |      3 |         3 | pas de différence nette |
 | rf    | Réel + SMOTE | F1 rares |       0.0159 |      0.0111 |      3 |         3 | pas de différence nette |
 | rf    | Réel + GAN A | F1 rares |       0.0166 |      0.0068 |      3 |         3 | gain net                |
@@ -73,6 +103,16 @@ Règle fixée avant les résultats : **gain net** = positif pour toutes les grai
 | Réel + GAN A | 0.8209 ± 0.0014 | 0.8048 ± 0.0015 | 0.4068 ± 0.0031 |
 | Réel + GAN B | 0.8194 ± 0.0018 | 0.8031 ± 0.0020 | 0.4018 ± 0.0062 |
 | Réel + GAN C | 0.8208 ± 0.0008 | 0.8047 ± 0.0009 | 0.4072 ± 0.0023 |
+
+### MLP
+
+| Scénario     | F1 macro        | F1 attaques     | F1 rares        |
+|:-------------|:----------------|:----------------|:----------------|
+| Réel seul    | 0.7828 ± 0.0241 | 0.7627 ± 0.0266 | 0.3138 ± 0.1071 |
+| Réel + SMOTE | 0.8028 ± 0.0027 | 0.7848 ± 0.0031 | 0.3759 ± 0.0207 |
+| Réel + GAN A | 0.7604 ± 0.0327 | 0.7383 ± 0.0356 | 0.2360 ± 0.1200 |
+| Réel + GAN B | 0.8080 ± 0.0294 | 0.7901 ± 0.0320 | 0.3998 ± 0.0814 |
+| Réel + GAN C | 0.7923 ± 0.0204 | 0.7732 ± 0.0225 | 0.3309 ± 0.0744 |
 
 ## 6. Qualité des données synthétiques
 
@@ -169,6 +209,12 @@ Scénario d'augmentation choisi sur la **validation** : Réel + GAN C.
   - Réel + GAN A : Δ F1 rares = +0.0166 ± 0.0068 → **gain net**.
   - Réel + GAN B : Δ F1 rares = -0.0005 ± 0.0050 → **pas de différence nette**.
   - Réel + GAN C : Δ F1 rares = +0.0075 ± 0.0044 → **pas de différence nette**.
+- **MLP** : F1 macro réel seul = 0.8095 ; meilleur F1 rares : Réel + GAN B (0.7700 contre 0.5743).
+  - Réel + SMOTE : Δ F1 rares = -0.0534 ± 0.1867 → **pas de différence nette**.
+  - Réel + GAN A : Δ F1 rares = -0.0430 ± 0.0769 → **pas de différence nette**.
+  - Réel + GAN B : Δ F1 rares = +0.1957 ± 0.1574 → **pas de différence nette**.
+  - Réel + GAN C : Δ F1 rares = +0.0173 ± 0.0261 → **pas de différence nette**.
+- MLP : le meilleur GAN (Réel + GAN B) est au-dessus de SMOTE (+0.1957 contre -0.0534).
 - RF : le meilleur GAN (Réel + GAN A) est au-dessus de SMOTE (+0.0166 contre +0.0159).
 - Phrases générées à partir des chiffres : à relire et compléter avec l'analyse des échecs.
 
