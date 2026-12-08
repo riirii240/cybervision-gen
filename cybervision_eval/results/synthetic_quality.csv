@@ -1,0 +1,22 @@
+variante,modèle,classe,violations_%,n,copies_exactes_%,quasi_copies_%,wasserstein_moy,fidélité_%
+principale,réel (train),Bot,0.0,,,,,41.509433962264154
+principale,réel (train),PortScan,3.391232423490488,,,,,95.61855670103093
+principale,réel (train),DoS Slowhttptest,9.180080482897385,,,,,69.56521739130434
+principale,A,Bot,85.78,5000.0,0.0,0.0,0.023176940179904397,2.18
+principale,A,PortScan,43.5,5000.0,0.0,0.0,0.02609329009135879,79.78
+principale,A,DoS Slowhttptest,19.42,5000.0,0.0,0.0,0.0585226832657207,25.779999999999998
+principale,B,Bot,37.78,5000.0,0.0,0.0,0.01868997887313957,3.16
+principale,B,PortScan,41.3,5000.0,0.0,0.0,0.04693596841661215,72.66
+principale,B,DoS Slowhttptest,18.42,5000.0,0.0,0.0,0.058743660802289176,11.98
+principale,C,Bot,89.03999999999999,5000.0,0.0,0.0,0.01685750004856897,4.8
+principale,C,PortScan,55.22,5000.0,0.0,0.0,0.05285347593465732,65.66
+principale,C,DoS Slowhttptest,33.7,5000.0,0.0,0.0,0.05282362898066577,21.68
+ablation (non réparé),A,Bot,100.0,5000.0,0.0,0.0,0.022817773918379636,2.34
+ablation (non réparé),A,PortScan,100.0,5000.0,0.0,0.0,0.024616694908854653,82.04
+ablation (non réparé),A,DoS Slowhttptest,100.0,5000.0,0.0,0.0,0.05681328234656056,26.16
+ablation (non réparé),B,Bot,100.0,5000.0,0.0,0.0,0.018731509521025976,3.32
+ablation (non réparé),B,PortScan,100.0,5000.0,0.0,0.0,0.04688543887011395,74.1
+ablation (non réparé),B,DoS Slowhttptest,100.0,5000.0,0.0,0.0,0.058215437104129596,12.7
+ablation (non réparé),C,Bot,100.0,5000.0,0.0,0.0,0.01674440537600373,6.12
+ablation (non réparé),C,PortScan,100.0,5000.0,0.0,0.0,0.052261588831676996,67.46
+ablation (non réparé),C,DoS Slowhttptest,100.0,5000.0,0.0,0.0,0.05246846729574131,22.2

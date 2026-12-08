@@ -1,0 +1,173 @@
+{
+  "n_features": 63,
+  "train_full": {
+    "BENIGN": 1325506,
+    "DoS Hulk": 121512,
+    "DDoS": 88443,
+    "DoS GoldenEye": 7491,
+    "FTP-Patator": 4186,
+    "DoS Slowhttptest": 3976,
+    "DoS slowloris": 3836,
+    "SSH-Patator": 2273,
+    "Web Attack": 1494,
+    "PortScan": 1209,
+    "Bot": 991
+  },
+  "train_used": {
+    "BENIGN": 200000,
+    "DoS Hulk": 121512,
+    "DDoS": 88443,
+    "DoS GoldenEye": 7491,
+    "FTP-Patator": 4186,
+    "DoS Slowhttptest": 3976,
+    "DoS slowloris": 3836,
+    "SSH-Patator": 2273,
+    "Web Attack": 1494,
+    "PortScan": 1209,
+    "Bot": 991
+  },
+  "val": {
+    "BENIGN": 284483,
+    "DoS Hulk": 27833,
+    "DDoS": 19107,
+    "DoS GoldenEye": 2015,
+    "FTP-Patator": 859,
+    "DoS slowloris": 667,
+    "SSH-Patator": 445,
+    "PortScan": 388,
+    "Web Attack": 326,
+    "Bot": 212,
+    "DoS Slowhttptest": 161
+  },
+  "test": {
+    "BENIGN": 284276,
+    "DoS Hulk": 23210,
+    "DDoS": 20442,
+    "DoS Slowhttptest": 1091,
+    "FTP-Patator": 882,
+    "DoS slowloris": 880,
+    "DoS GoldenEye": 775,
+    "SSH-Patator": 499,
+    "Web Attack": 323,
+    "PortScan": 253,
+    "Bot": 210
+  },
+  "synthetic_main": {
+    "A": {
+      "file": "synthetic_repaired.parquet",
+      "n_rows": 23000,
+      "n_nonfinite_rows": 0,
+      "space": "unités réelles",
+      "per_class": {
+        "Bot": 5000,
+        "DoS Slowhttptest": 5000,
+        "PortScan": 5000,
+        "BENIGN": 1000,
+        "DDoS": 1000,
+        "DoS GoldenEye": 1000,
+        "DoS Hulk": 1000,
+        "DoS slowloris": 1000,
+        "FTP-Patator": 1000,
+        "SSH-Patator": 1000,
+        "Web Attack": 1000
+      }
+    },
+    "B": {
+      "file": "synthetic_repaired.parquet",
+      "n_rows": 23000,
+      "n_nonfinite_rows": 0,
+      "space": "unités réelles",
+      "per_class": {
+        "Bot": 5000,
+        "DoS Slowhttptest": 5000,
+        "PortScan": 5000,
+        "BENIGN": 1000,
+        "DDoS": 1000,
+        "DoS GoldenEye": 1000,
+        "DoS Hulk": 1000,
+        "DoS slowloris": 1000,
+        "FTP-Patator": 1000,
+        "SSH-Patator": 1000,
+        "Web Attack": 1000
+      }
+    },
+    "C": {
+      "file": "synthetic_repaired.parquet",
+      "n_rows": 23000,
+      "n_nonfinite_rows": 0,
+      "space": "unités réelles",
+      "per_class": {
+        "Bot": 5000,
+        "DoS Slowhttptest": 5000,
+        "PortScan": 5000,
+        "BENIGN": 1000,
+        "DDoS": 1000,
+        "DoS GoldenEye": 1000,
+        "DoS Hulk": 1000,
+        "DoS slowloris": 1000,
+        "FTP-Patator": 1000,
+        "SSH-Patator": 1000,
+        "Web Attack": 1000
+      }
+    }
+  },
+  "synthetic_ablation": {
+    "A": {
+      "file": "synthetic_raw_inverse.parquet",
+      "n_rows": 23000,
+      "n_nonfinite_rows": 0,
+      "space": "unités réelles",
+      "per_class": {
+        "Bot": 5000,
+        "DoS Slowhttptest": 5000,
+        "PortScan": 5000,
+        "BENIGN": 1000,
+        "DDoS": 1000,
+        "DoS GoldenEye": 1000,
+        "DoS Hulk": 1000,
+        "DoS slowloris": 1000,
+        "FTP-Patator": 1000,
+        "SSH-Patator": 1000,
+        "Web Attack": 1000
+      }
+    },
+    "B": {
+      "file": "synthetic_raw_inverse.parquet",
+      "n_rows": 23000,
+      "n_nonfinite_rows": 0,
+      "space": "unités réelles",
+      "per_class": {
+        "Bot": 5000,
+        "DoS Slowhttptest": 5000,
+        "PortScan": 5000,
+        "BENIGN": 1000,
+        "DDoS": 1000,
+        "DoS GoldenEye": 1000,
+        "DoS Hulk": 1000,
+        "DoS slowloris": 1000,
+        "FTP-Patator": 1000,
+        "SSH-Patator": 1000,
+        "Web Attack": 1000
+      }
+    },
+    "C": {
+      "file": "synthetic_raw_inverse.parquet",
+      "n_rows": 23000,
+      "n_nonfinite_rows": 0,
+      "space": "unités réelles",
+      "per_class": {
+        "Bot": 5000,
+        "DoS Slowhttptest": 5000,
+        "PortScan": 5000,
+        "BENIGN": 1000,
+        "DDoS": 1000,
+        "DoS GoldenEye": 1000,
+        "DoS Hulk": 1000,
+        "DoS slowloris": 1000,
+        "FTP-Patator": 1000,
+        "SSH-Patator": 1000,
+        "Web Attack": 1000
+      }
+    }
+  }
+}
