@@ -1,4 +1,5 @@
 # ---- Données : JAMAIS dans Git (licence CIC + taille). Elles vivent sur Google Drive. ----
+**/data/processed/reduced/
 **/data/raw/
 **/data/interim/
 **/data/processed/*.parquet
