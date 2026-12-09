@@ -1,0 +1,31 @@
+{
+  "A_scaler": {
+    "ecart_train_seul": 0.0,
+    "ecart_train_val_test": 0.2996041998905694,
+    "variables_differentes_si_tout": 10,
+    "ok": true
+  },
+  "B_plage": {
+    "train": {
+      "min": -1.0,
+      "max": 1.0,
+      "lignes_hors_plage": 0.0
+    },
+    "val": {
+      "min": -1.0129449367523193,
+      "max": 1.0944148302078247,
+      "lignes_hors_plage": 0.0
+    },
+    "test": {
+      "min": -1.0,
+      "max": 1.0000003576278687,
+      "lignes_hors_plage": 0.0
+    }
+  },
+  "C_selection": {
+    "n_scaler": 63,
+    "n_fichiers": 63,
+    "constantes_train": [],
+    "ok": true
+  }
+}

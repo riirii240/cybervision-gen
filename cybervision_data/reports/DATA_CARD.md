@@ -143,3 +143,4 @@ Détail : `reports/constraint_violations_real_train.csv`.
 Random Forest (100 arbres, 300 000 flux du train), évalué sur la validation : macro-F1 = 0,834.
 Classes difficiles : PortScan (F1 0,127), Bot (0,511), DoS Slowhttptest (0,636). Aucune classe à 1,000 : pas de signe de fuite.
 Classes cibles proposées pour le GAN : PortScan, Bot, DoS Slowhttptest.
+> Compléments de vérification (audit du split, train-only, 63 variables, padding) : voir `../docs/DATA_CARD_complement.md`.

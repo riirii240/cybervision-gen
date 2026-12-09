@@ -1,0 +1,60 @@
+{
+  "frac0.01": {
+    "n": 202377,
+    "sha_manifest_ok": true,
+    "hors_train": 0,
+    "dans_val_ou_test": 0,
+    "par_classe": {
+      "BENIGN": 200000,
+      "DoS Hulk": 1215,
+      "DDoS": 884,
+      "DoS GoldenEye": 75,
+      "FTP-Patator": 42,
+      "DoS Slowhttptest": 40,
+      "DoS slowloris": 38,
+      "SSH-Patator": 23,
+      "Web Attack": 20,
+      "Bot": 20,
+      "PortScan": 20
+    }
+  },
+  "frac0.05": {
+    "n": 211772,
+    "sha_manifest_ok": true,
+    "hors_train": 0,
+    "dans_val_ou_test": 0,
+    "par_classe": {
+      "BENIGN": 200000,
+      "DoS Hulk": 6076,
+      "DDoS": 4422,
+      "DoS GoldenEye": 375,
+      "FTP-Patator": 209,
+      "DoS Slowhttptest": 199,
+      "DoS slowloris": 192,
+      "SSH-Patator": 114,
+      "Web Attack": 75,
+      "PortScan": 60,
+      "Bot": 50
+    }
+  },
+  "frac0.1": {
+    "n": 223541,
+    "sha_manifest_ok": true,
+    "hors_train": 0,
+    "dans_val_ou_test": 0,
+    "par_classe": {
+      "BENIGN": 200000,
+      "DoS Hulk": 12151,
+      "DDoS": 8844,
+      "DoS GoldenEye": 749,
+      "FTP-Patator": 419,
+      "DoS Slowhttptest": 398,
+      "DoS slowloris": 384,
+      "SSH-Patator": 227,
+      "Web Attack": 149,
+      "PortScan": 121,
+      "Bot": 99
+    }
+  },
+  "emboitement_ok": true
+}

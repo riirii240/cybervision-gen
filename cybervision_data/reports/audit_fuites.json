@@ -1,0 +1,257 @@
+{
+  "lignes": {
+    "train": 1560917,
+    "val": 336496,
+    "test": 332841
+  },
+  "n_features": 63,
+  "colonnes_identifiantes": [],
+  "ordre_temporel": [
+    {
+      "jour": "friday",
+      "classe": "BENIGN",
+      "n": [
+        241719,
+        51525,
+        52695
+      ],
+      "train_max": "2017-07-07 15:09:00",
+      "val_min": "2017-07-07 15:10:00",
+      "val_max": "2017-07-07 16:03:00",
+      "test_min": "2017-07-07 16:04:00",
+      "ordre_ok": true
+    },
+    {
+      "jour": "friday",
+      "classe": "Bot",
+      "n": [
+        991,
+        212,
+        210
+      ],
+      "train_max": "2017-07-07 11:18:00",
+      "val_min": "2017-07-07 11:20:00",
+      "val_max": "2017-07-07 12:09:00",
+      "test_min": "2017-07-07 12:10:00",
+      "ordre_ok": true
+    },
+    {
+      "jour": "friday",
+      "classe": "DDoS",
+      "n": [
+        88443,
+        19107,
+        20442
+      ],
+      "train_max": "2017-07-07 16:09:00",
+      "val_min": "2017-07-07 16:10:00",
+      "val_max": "2017-07-07 16:12:00",
+      "test_min": "2017-07-07 16:13:00",
+      "ordre_ok": true
+    },
+    {
+      "jour": "friday",
+      "classe": "PortScan",
+      "n": [
+        1209,
+        388,
+        253
+      ],
+      "train_max": "2017-07-07 14:54:00",
+      "val_min": "2017-07-07 14:55:00",
+      "val_max": "2017-07-07 15:08:00",
+      "test_min": "2017-07-07 15:09:00",
+      "ordre_ok": true
+    },
+    {
+      "jour": "monday",
+      "classe": "BENIGN",
+      "n": [
+        320911,
+        68748,
+        68790
+      ],
+      "train_max": "2017-07-03 14:02:49",
+      "val_min": "2017-07-03 14:02:50",
+      "val_max": "2017-07-03 15:42:56",
+      "test_min": "2017-07-03 15:42:57",
+      "ordre_ok": true
+    },
+    {
+      "jour": "thursday",
+      "classe": "BENIGN",
+      "n": [
+        231191,
+        50644,
+        49305
+      ],
+      "train_max": "2017-07-06 15:02:00",
+      "val_min": "2017-07-06 15:03:00",
+      "val_max": "2017-07-06 15:48:00",
+      "test_min": "2017-07-06 15:49:00",
+      "ordre_ok": true
+    },
+    {
+      "jour": "thursday",
+      "classe": "Web Attack - Brute Force",
+      "n": [
+        1013,
+        225,
+        232
+      ],
+      "train_max": "2017-07-06 09:47:00",
+      "val_min": "2017-07-06 09:48:00",
+      "val_max": "2017-07-06 09:53:00",
+      "test_min": "2017-07-06 09:54:00",
+      "ordre_ok": true
+    },
+    {
+      "jour": "thursday",
+      "classe": "Web Attack - Sql Injection",
+      "n": [
+        15,
+        3,
+        3
+      ],
+      "train_max": "2017-07-06 10:41:00",
+      "val_min": "2017-07-06 10:41:00",
+      "val_max": "2017-07-06 10:42:00",
+      "test_min": "2017-07-06 10:42:00",
+      "ordre_ok": false
+    },
+    {
+      "jour": "thursday",
+      "classe": "Web Attack - XSS",
+      "n": [
+        466,
+        98,
+        88
+      ],
+      "train_max": "2017-07-06 10:29:00",
+      "val_min": "2017-07-06 10:30:00",
+      "val_max": "2017-07-06 10:32:00",
+      "test_min": "2017-07-06 10:33:00",
+      "ordre_ok": true
+    },
+    {
+      "jour": "tuesday",
+      "classe": "BENIGN",
+      "n": [
+        265679,
+        57124,
+        56882
+      ],
+      "train_max": "2017-07-04 14:38:00",
+      "val_min": "2017-07-04 14:39:00",
+      "val_max": "2017-07-04 15:54:00",
+      "test_min": "2017-07-04 15:55:00",
+      "ordre_ok": true
+    },
+    {
+      "jour": "tuesday",
+      "classe": "FTP-Patator",
+      "n": [
+        4186,
+        859,
+        882
+      ],
+      "train_max": "2017-07-04 10:01:00",
+      "val_min": "2017-07-04 10:02:00",
+      "val_max": "2017-07-04 10:10:00",
+      "test_min": "2017-07-04 10:11:00",
+      "ordre_ok": true
+    },
+    {
+      "jour": "tuesday",
+      "classe": "SSH-Patator",
+      "n": [
+        2273,
+        445,
+        499
+      ],
+      "train_max": "2017-07-04 14:51:00",
+      "val_min": "2017-07-04 14:52:00",
+      "val_max": "2017-07-04 15:00:00",
+      "test_min": "2017-07-04 15:01:00",
+      "ordre_ok": true
+    },
+    {
+      "jour": "wednesday",
+      "classe": "BENIGN",
+      "n": [
+        266006,
+        56442,
+        56604
+      ],
+      "train_max": "2017-07-05 14:35:00",
+      "val_min": "2017-07-05 14:36:00",
+      "val_max": "2017-07-05 15:29:00",
+      "test_min": "2017-07-05 15:30:00",
+      "ordre_ok": true
+    },
+    {
+      "jour": "wednesday",
+      "classe": "DoS GoldenEye",
+      "n": [
+        7491,
+        2015,
+        775
+      ],
+      "train_max": "2017-07-05 11:17:00",
+      "val_min": "2017-07-05 11:18:00",
+      "val_max": "2017-07-05 11:18:00",
+      "test_min": "2017-07-05 11:19:00",
+      "ordre_ok": true
+    },
+    {
+      "jour": "wednesday",
+      "classe": "DoS Hulk",
+      "n": [
+        121512,
+        27833,
+        23210
+      ],
+      "train_max": "2017-07-05 10:54:00",
+      "val_min": "2017-07-05 10:55:00",
+      "val_max": "2017-07-05 10:57:00",
+      "test_min": "2017-07-05 10:58:00",
+      "ordre_ok": true
+    },
+    {
+      "jour": "wednesday",
+      "classe": "DoS Slowhttptest",
+      "n": [
+        3976,
+        161,
+        1091
+      ],
+      "train_max": "2017-07-05 10:26:00",
+      "val_min": "2017-07-05 10:27:00",
+      "val_max": "2017-07-05 10:32:00",
+      "test_min": "2017-07-05 10:33:00",
+      "ordre_ok": true
+    },
+    {
+      "jour": "wednesday",
+      "classe": "DoS slowloris",
+      "n": [
+        3836,
+        667,
+        880
+      ],
+      "train_max": "2017-07-05 10:03:00",
+      "val_min": "2017-07-05 10:04:00",
+      "val_max": "2017-07-05 10:06:00",
+      "test_min": "2017-07-05 10:07:00",
+      "ordre_ok": true
+    }
+  ],
+  "doublons_63_variables": {
+    "internes_train": 0,
+    "internes_val": 0,
+    "internes_test": 0,
+    "croises_train_val": 0,
+    "croises_train_test": 0,
+    "croises_val_test": 0
+  }
+}
