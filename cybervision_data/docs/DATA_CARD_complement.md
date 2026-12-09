@@ -119,4 +119,23 @@ Voir le tableau de la section 4 (une ligne par fenêtre jour × attaque, avec le
   - évaluation (P4) : seules les 63 variables sont utilisées (tabulaire).
 - Ordre des cellules = ordre sémantique (flux global → aller → retour → longueurs → IAT → drapeaux → activité). La représentation 8×8 n'a **aucune** structure spatiale physique.
 
-> Compléments de vérification (audit du split, train-only, 63 variables, padding) : voir `../docs/DATA_CARD_complement.md`.
+### 12.6 Contraintes harmonisées P1 ↔ P3
+Script : `scripts/harmoniser_contraintes.py` → `artifacts/contraintes_harmonisees.json` (**fichier de référence commun**) et `reports/contraintes_harmonisees.md`.
+
+- Règle commune (celle de P3) : **gardée** si ≤ 1 % de violations sur le train réel, au total ET dans chaque classe cible (Bot, PortScan, DoS Slowhttptest) ; **à surveiller** si ≤ 1 % au total mais > 1 % dans une classe cible ; **écartée** si > 1 % au total.
+- Résultat : **144 gardées, 2 à surveiller, 1 écartée** ; 0 désaccord avec le catalogue de P3 ; la réparation de P3 couvre exactement les relations gardées.
+- Les 2 règles « à surveiller » (`flow_iat_max <= flow_duration`, `bwd_iat_total <= flow_duration`) restent marquées « reliable » dans `feature_schema.json` (critère P1 uniquement global) : c'est `contraintes_harmonisees.json` qui fait foi.
+
+### 12.7 Anomalies temporelles (IAT > durée du flux)
+
+| Relation | Violations (train) | Taux | Excès médian | Excès ≤ 1 ms |
+|:--|--:|--:|--:|--:|
+| `flow_iat_max <= flow_duration` | 4 783 | 0,31 % | 0,105 s | 0 % |
+| `bwd_iat_total <= flow_duration` | 15 438 | 0,99 % | 0,236 s | 0 % |
+| `fwd_iat_total <= flow_duration` | 38 789 | 2,49 % | 0,269 s | 0 % |
+
+Ce ne sont pas des arrondis (aucun excès ≤ 1 ms) : ce sont des incohérences de calcul de CICFlowMeter, déjà signalées dans la littérature (Engelen et al., 2021). **Décision** : on ne corrige pas les données réelles, car ce serait inventer des valeurs ; on n'impose pas ces règles au générateur ; on les mesure sur le réel et sur le synthétique. Un générateur fidèle doit les reproduire, en particulier pour DoS Slowhttptest (jusqu'à 14 % des flux).
+
+### 12.8 Régime réduit
+Script : `scripts/verif_regime_reduit.py` → `data/processed/reduced/train_frac{0.01,0.05,0.1}.parquet` (non versionnés) et `reports/regime_reduit.json`.
+Empreintes SHA-256 conformes au `MANIFEST.json` ; emboîtement 1 % ⊂ 5 % ⊂ 10 % vérifié ; 0 ligne de val ou de test ; effectifs identiques à la section 4. Le même sous-ensemble sert au générateur ET au classifieur.
