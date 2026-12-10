@@ -1,5 +1,28 @@
 # Rapport de vérification — Modèle A
 
+## Audit des sorties Kaggle V4 — 10 décembre 2026
+
+Les sorties GPU fournies après les tests locaux ci-dessous ont été auditées sans
+relance. Les archives passent leur CRC, les quatre runs scientifiques sont complets
+à 10 000 updates C / 2 000 updates G, les métriques concordent avec le notebook et
+les 18 Parquet sont présents avec six provenances. Les SHA-256 des deux checkpoints
+C2 utilisés concordent avec ces provenances. Le rapport détaillé est
+`docs/AUDIT_RESULTATS_P2_V4.md`.
+
+Les paragraphes historiques ci-dessous restent datés de leur vérification locale :
+leurs mentions « non exécuté localement » ne contredisent pas l'exécution Kaggle
+ultérieure.
+
+## Validation de la reprise GPU historique — 10 décembre 2026
+
+Le notebook Kaggle de reprise authentifie le checkpoint Colab à 50 C / 10 G, vérifie
+ses RNG CPU/CUDA et l'empreinte du protocole, puis reprend le run sur un Tesla T4
+jusqu'à 300 C / 60 G. Statut `completed`, code retour 0, trois points de validation,
+quinze points de pertes, distance finale `0.19626770168542862`.
+
+La comparaison au run continu (`0.19230104237794876`) donne 2.0627 % d'écart relatif.
+La reprise fonctionnelle est validée ; aucune égalité bit à bit n'est revendiquée.
+
 ## Calibration et exports par ratios — 10 décembre 2026
 
 Trois configurations de calibration ont été validées : C0 référence, C1 avec le seul

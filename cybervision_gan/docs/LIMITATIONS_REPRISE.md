@@ -40,10 +40,15 @@ La séquence CPU est vérifiée localement. Les scénarios de chargement CUDA so
 dans la suite mais explicitement ignorés quand CUDA est indisponible ; une validation
 GPU réelle demeure nécessaire.
 
-## Validation GPU restant à réaliser
+## Validation GPU réalisée sur Kaggle
 
-La validation future doit interrompre explicitement un run après observation d'un
-checkpoint périodique lisible, reprendre sans modifier son budget ni sa configuration,
-puis vérifier les compteurs, les historiques sans doublon, l'empreinte de validation
-et la lisibilité de `latest.pt`. Elle ne doit pas conclure à une égalité bit-à-bit des
-poids sans preuve dédiée.
+Le checkpoint historique Colab a été authentifié à 50 updates C / 10 updates G, puis
+copié sans modification et repris sur Kaggle jusqu'au budget 300 C / 60 G. Le run est
+`completed`, les compteurs et historiques sont cohérents, la restauration RNG CPU/CUDA
+réussit et l'empreinte du protocole reste identique.
+
+À 300 C, la distance continue documentée est `0.19230104237794876` et la distance
+reprise `0.19626770168542862`, soit 2.0627 % d'écart relatif. Cette validation prouve
+la compatibilité fonctionnelle de la migration, pas une égalité bit à bit. Les limites
+du sampler, du DataLoader, des workers et des environnements décrites ci-dessus restent
+applicables.

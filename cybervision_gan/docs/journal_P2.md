@@ -1,6 +1,7 @@
 # Journal P2 — Modèle A et sécurisation Colab
 
-Date de la vérification actuelle : 9 décembre 2026. Branche : `p2/ameliorations`.
+Vérification locale initiale : 9 décembre 2026. Synchronisation Kaggle V4 :
+10 décembre 2026. Branche : `p2/ameliorations`.
 
 Ce journal distingue trois niveaux de preuve :
 
@@ -143,7 +144,7 @@ uniquement leurs observations réelles ; une perte G absente reste `null`. Les a
 historiques sans `training_metrics.json` ou sans compteur d'updates restent pris en
 charge.
 
-## 7. Limites actuelles
+## 7. Limites constatées avant l'exécution Kaggle V4
 
 - Les Parquet train/validation/test privés sont absents localement.
 - Les checkpoints et métriques historiques sont absents localement.
@@ -337,11 +338,12 @@ ayant atteint leur budget et possédant une validation finale sont sélectionnab
 Le critère primaire est la distance au budget final ; la meilleure distance historique
 est enregistrée séparément.
 
-Tests locaux finaux V4 : **46 réussis, 0 échec, 2 ignorés en 39,69 s**. Les deux scénarios
+Tests locaux finaux avant exécution Kaggle : **46 réussis, 0 échec, 2 ignorés en
+39,69 s**. Les deux scénarios
 ignorés exigent CUDA. Trois smoke tests d'une update C par configuration utilisent
 uniquement des données artificielles contrôlées ; ils ne sont pas des résultats
 CIC-IDS2017. Les Parquet réels train/validation étant absents, aucun essai réel de 100
-updates et aucune calibration de 10 000 updates n'ont été lancés.
+updates et aucune calibration de 10 000 updates n'avaient alors été lancés localement.
 
 Avant livraison V4, deux ambiguïtés ont été fermées. Le collecteur refuse maintenant
 de mélanger des budgets ou protocoles de validation différents. La configuration est
@@ -350,10 +352,51 @@ de cette même frontière. `best.pt` reste le meilleur point historique mais n'e
 proposé comme substitut silencieux. L'outil d'export contrôle configuration, seed,
 budget, compteur et présence de la distance finale avant toute génération.
 
-## 9. Expériences futures — non réalisées
+## 9. Synchronisation des résultats Kaggle V4 — 10 décembre 2026
 
-Restent à exécuter sur GPU : validation RNG V3, smoke réel 100 C, calibrations C0/C1/C2
-à 10 000 C, collecte, sélection explicite du checkpoint puis génération des trois
-ratios. AMP, CNN, CTGAN, perte contrastive et générateur tabulaire externe restent
-reportés. La qualité par classe, la plausibilité physique et l'utilité applicative
-devront être confirmées avec P3/P4 avant conclusion scientifique.
+Le notebook Kaggle exécuté et les deux archives de résultats ont été audités sans
+relancer d'entraînement. Les quatre distances finales concordent avec les mesures
+historiques communiquées : C0 `0.1138250679`, C1 `0.1467321925`, C2 seed 42
+`0.1047741771` et C2 seed 43 `0.1137582660`. Aucun résultat divergent n'a remplacé
+silencieusement ces mesures.
+
+C2 est retenue sur la distance finale à 10 000 updates C : amélioration de 7.95 %
+face à C0 et de 28.59 % face à C1, avec 260 992 paramètres et 31.324 MiB au pic CUDA
+alloué. La seconde seed donne un minimum de `0.1106271278` à 9 000 updates, mais son
+export utilise bien `latest.pt` à 10 000 selon le critère fixé. La moyenne finale des
+deux seeds est `0.1092662215`, écart-type échantillonnal `0.0063527102`.
+
+Les six couples seed/ratio ont produit 18 Parquet validés dans le notebook : ratios
+0,5/1/2, trois représentations, 63 variables puis `label` et `label_index`. Les
+effectifs par seed sont respectivement 3 089, 6 176 et 12 352 lignes. Les six
+provenances concordent avec les SHA-256 recalculés des checkpoints C2.
+
+Le notebook est intégré sous `notebooks/cybervision-gen-p2-v4.ipynb` sans supprimer
+les notebooks existants. Son audit de reproductibilité montre des chemins Kaggle et
+noms de fichiers spécifiques, des dépendances non figées exactement et l'absence
+d'un drapeau global empêchant un premier « Run all ». Les assertions empêchent en
+revanche l'écrasement des dossiers de résultats existants. Le détail complet, les
+empreintes des pièces et la passation P3/P4 figurent dans
+`docs/AUDIT_RESULTATS_P2_V4.md`.
+
+## 10. Validation finale de la reprise GPU — 10 décembre 2026
+
+Le checkpoint historique Colab, SHA-256
+`59fa984ac81f717e59dcba41721fa5f3b8a3120d64cc3b24f46f66894dc88d32`,
+a été retrouvé à 50 C / 10 G. Son contenu, ses RNG CPU/CUDA et son protocole de
+validation ont été inspectés avant reprise. Seuls les chemins de données et d'artefacts
+ont été adaptés à Kaggle ; architecture, hyperparamètres et budget sont inchangés.
+
+La reprise atteint 300 C / 60 G avec le statut `completed` et le code retour 0. Les
+trois validations et quinze points de pertes sont finis et sans doublon. La distance
+finale est `0.19626770168542862`, contre `0.19230104237794876` pour le run continu,
+soit 2.0627 % d'écart relatif. La migration fonctionnelle est donc validée, sans
+revendiquer une reproductibilité bit à bit.
+
+## 11. Extensions restant reportées
+
+AMP, CNN, CTGAN, perte auxiliaire de classification, calibration du poids de
+plausibilité, perte contrastive et générateur tabulaire externe n'ont pas été exécutés
+dans cette livraison. La qualité par classe, la plausibilité physique, la diversité,
+la fidélité et l'utilité applicative doivent être confirmées avec P3/P4. Le jeu de
+test réel reste réservé jusqu'au gel du protocole.

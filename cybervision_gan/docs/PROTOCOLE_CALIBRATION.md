@@ -1,7 +1,8 @@
-# Protocole de calibration scientifique du modèle A
+# Protocole et résultats de calibration scientifique du modèle A
 
-Date de préparation : 10 décembre 2026. Ce document décrit des expériences à
-exécuter ; il ne contient aucun résultat GPU inventé.
+Date de préparation et de synchronisation : 10 décembre 2026. Le protocole ci-dessous
+a été exécuté sur Kaggle pour la V4. Les résultats synchronisés proviennent des
+archives et du notebook fournis ; aucun entraînement n'a été relancé localement.
 
 ## Objectif et hypothèses
 
@@ -81,23 +82,30 @@ qualité par classe, ni la plausibilité physique, ni l'absence de mémorisation
 l'utilité pour un classifieur. P3/P4 devront confirmer ces dimensions avant toute
 conclusion scientifique finale.
 
-## Tableau de résultats à renseigner après exécution
+## Résultats Kaggle V4
 
-| ID | Statut | Distance finale | Meilleure distance (update) | Temps | Débit | Pic CUDA | Observation |
+| ID | Statut | Distance finale | Meilleure distance (update) | Temps | Débit | Pic CUDA alloué | Observation |
 |---|---|---:|---:|---:|---:|---:|---|
-| C0 | À exécuter | — | — | — | — | — | — |
-| C1 | À exécuter | — | — | — | — | — | — |
-| C2 | À exécuter | — | — | — | — | — | — |
+| C0 | terminé | 0.1138250679 | 0.1138250679 (10 000) | 87.487 s | 70 227.31 ex./s | 49.324 MiB | référence |
+| C1 | terminé | 0.1467321925 | 0.1467321925 (10 000) | 86.813 s | 70 772.64 ex./s | 49.324 MiB | LR réduit moins favorable |
+| C2 | terminé, retenu | 0.1047741771 | 0.1047741771 (10 000) | 88.399 s | 69 503.19 ex./s | 31.324 MiB | meilleure distance finale, capacité réduite |
+
+C2 réduit la distance finale de 7.95 % par rapport à C0 et de 28.59 % par rapport
+à C1, avec 260 992 paramètres contre 914 432. Une seconde exécution C2, seed 43,
+donne 0.1137582660 à 10 000 updates et un minimum de 0.1106271278 à 9 000. La moyenne
+des deux distances finales est 0.1092662215, avec un écart-type échantillonnal de
+0.0063527102. Conformément au protocole, les exports utilisent `latest.pt` à la
+frontière finale. Voir `AUDIT_RESULTATS_P2_V4.md` pour les empreintes et l'inventaire.
 
 ## Génération des ratios après sélection explicite
 
 Les ratios ne sont lancés qu'après lecture de `comparison.csv` et sélection humaine
-du checkpoint. Exemple pour C0 :
+du checkpoint. Commande correspondant à la configuration C2 retenue :
 
 ```bash
 python -m cybervision_gan.experiments.generate_ratios \
-  --config cybervision_gan/configs/model_a_calibration_reference.yaml \
-  --checkpoint /content/drive/MyDrive/CyberVision_P2/calibration_10k/calibration_c0/checkpoints/latest.pt \
+  --config cybervision_gan/configs/model_a_calibration_small.yaml \
+  --checkpoint /content/drive/MyDrive/CyberVision_P2/calibration_10k/calibration_c2/checkpoints/latest.pt \
   --output-root /content/drive/MyDrive/CyberVision_P2/exports_p4 \
   --ratios 0.5 1 2 \
   --rare-classes Bot PortScan "DoS Slowhttptest" \
@@ -244,7 +252,7 @@ attendus dans le projet extrait ; ne jamais lier ni charger le test.
 
 Les deux tests CUDA doivent être exécutés, et non ignorés, lorsque CUDA est disponible.
 
-### 3 bis. Finaliser la reprise GPU V3 existante
+### 3 bis. Reproduire la reprise GPU historique validée
 
 ```python
 import subprocess
@@ -261,7 +269,9 @@ else:
 ```
 
 La reprise conserve le dossier et sa configuration effective. Elle ne doit pas être
-mélangée avec les nouveaux dossiers de smoke ou de calibration.
+mélangée avec les nouveaux dossiers de smoke ou de calibration. Cette procédure a
+été exécutée sur Kaggle : checkpoint initial 50 C / 10 G, statut final `completed`
+à 300 C / 60 G, restauration RNG CPU/CUDA et empreinte de validation vérifiées.
 
 ### 3 ter. Smoke réel des trois configurations
 
@@ -364,6 +374,8 @@ if RUN_CPU_SHORT:
 
 ## Limites actuelles
 
-Le GPU Colab est indisponible au moment de la préparation. Les Parquet train/validation
-ne sont pas présents dans le workspace local ; aucun run réel 100 ou 10 000 updates
-n'a donc été exécuté. Les tests CPU contrôlés ne constituent pas des résultats CIC-IDS2017.
+Les runs Kaggle V4 sont archivés mais n'ont pas été reproduits dans le workspace
+local. Leur métrique de moments ne remplace pas les évaluations de plausibilité et
+d'utilité P3/P4. Le test réservé n'a pas été consulté. La reprise historique est
+validée fonctionnellement, sans garantie d'égalité numérique bit à bit avec le run
+continu Colab.
