@@ -280,6 +280,32 @@ Suite CPU complète après cette étape : **25 tests réussis en 32,08 s**. Les 
 de reprise utilisent uniquement de petits tenseurs artificiels et ne démontrent aucune
 égalité numérique CPU/GPU.
 
+### 7.4 Correction ciblée de la restauration RNG GPU
+
+La reprise Colab du checkpoint interrompu à 50 updates C / 10 updates G a révélé une
+erreur avant toute nouvelle update : avec `map_location="cuda"`, le ByteTensor stocké
+dans `rng_state["torch"]` était chargé sur `cuda:0`, alors que
+`torch.set_rng_state` attend un ByteTensor CPU. Les états de `rng_state["cuda"]`
+étaient déplacés de la même façon et présentaient le même risque avec
+`torch.cuda.set_rng_state_all`.
+
+La correction est limitée à `_restore_rng_state` : l'état CPU et chaque état CUDA
+sont convertis vers CPU au moment de la restauration. Cette conversion ne change ni
+le dtype `torch.uint8`, ni les octets, ni le format des checkpoints existants.
+
+Les tests locaux reproduisent les séquences Python, NumPy et PyTorch CPU après
+sauvegarde/restauration et vérifient la compatibilité du dictionnaire RNG existant.
+Les deux scénarios nécessitant CUDA sont explicitement ignorés localement : leur
+validation réelle reste à effectuer sur Colab GPU.
+
+Résultat local après correction : **28 tests réussis, 0 échec, 2 ignorés en 30,02 s**.
+Les deux tests ignorés sont uniquement les scénarios CUDA.
+
+Cette correction ne change pas la limite déjà documentée : l'état du DataLoader, du
+`WeightedRandomSampler`, des workers et la position exacte dans l'époque ne sont pas
+sérialisés. Une reprise ne garantit donc toujours pas la trajectoire numérique exacte
+d'un run continu.
+
 ## 8. Expériences futures — non réalisées
 
 Restent à développer après validation de l'instrumentation : AMP optionnel, matrice comparative de configurations, entraînement en régime réduit, comparaison CNN et éventuel générateur tabulaire supplémentaire. Aucun de ces éléments n'a été implémenté à ce stade.

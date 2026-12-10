@@ -28,6 +28,18 @@ un fichier temporaire puis un remplacement ; un échec simulé préserve le pré
 - Le remplacement est atomique sur un système local qui le garantit. Le montage
   Google Drive peut ajouter cache, latence et synchronisation distante différée.
 
+## Restauration RNG selon le device
+
+Les checkpoints existants conservent leurs états RNG sous forme de ByteTensor
+`torch.uint8`. Lors d'un chargement avec `map_location="cuda"`, ces tenseurs peuvent
+être déplacés sur CUDA. La restauration les normalise désormais vers CPU avant les
+appels `torch.set_rng_state` et `torch.cuda.set_rng_state_all`, sans modifier le
+format sauvegardé.
+
+La séquence CPU est vérifiée localement. Les scénarios de chargement CUDA sont présents
+dans la suite mais explicitement ignorés quand CUDA est indisponible ; une validation
+GPU réelle demeure nécessaire.
+
 ## Validation GPU restant à réaliser
 
 La validation future doit interrompre explicitement un run après observation d'un

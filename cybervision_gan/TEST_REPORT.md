@@ -1,5 +1,21 @@
 # Rapport de vérification — Modèle A
 
+## Correction de restauration RNG multi-device — 10 décembre 2026
+
+Le checkpoint GPU restait lisible, mais son chargement avec `map_location="cuda"`
+déplaçait aussi les ByteTensor d'état RNG sur CUDA. `torch.set_rng_state` exige un
+ByteTensor CPU, ce qui provoquait `TypeError: RNG state must be a torch.ByteTensor`.
+
+La restauration normalise désormais l'état PyTorch CPU et chaque état RNG CUDA avec
+`.cpu()` avant d'appeler les API PyTorch. Le format du checkpoint, le dtype `uint8` et
+le contenu des états ne changent pas.
+
+Tests ciblés locaux : **3 réussis, 2 ignorés**. Les tests ignorés couvrent le chargement
+avec `map_location="cuda"` et la restauration des RNG CUDA ; ils sont marqués
+explicitement `CUDA indisponible` et ne sont pas présentés comme réussis.
+
+Suite CPU complète : **28 tests réussis, 0 échec, 2 ignorés en 30,02 s**.
+
 ## Audit final avant validation GPU groupée — 9 décembre 2026
 
 Commande réellement relancée :
