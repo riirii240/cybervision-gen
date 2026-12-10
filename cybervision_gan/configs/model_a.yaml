@@ -33,6 +33,26 @@ training:
   checkpoint_every: 10
   validation_batches: 50
   smoke_batches: 5
+  # null conserve le comportement historique par époques.
+  critic_updates_budget: null
+  # Pertes C/G/GP agrégées séparément des évaluations de validation.
+  loss_log_interval_updates: 100
+  # Mesures opérationnelles de débit et compteurs.
+  log_interval_updates: 1000
+  # Sauvegarde de latest.pt, sans déclencher de validation.
+  checkpoint_interval_updates: 1000
+
+validation:
+  deterministic: true
+  method: balanced_fixed_per_class
+  # Seed indépendante de project.seed, commune aux configurations comparées.
+  seed: 20261209
+  # Quota historique prudent : DoS Slowhttptest compte 161 lignes de validation.
+  samples_per_class: 161
+  # Indépendant du batch size d'entraînement.
+  batch_size: 512
+  # Utilisé seulement avec critic_updates_budget ; null conserve les frontières d'époque.
+  interval_critic_updates: 1000
 
 generation:
   samples_per_priority_class: 5000

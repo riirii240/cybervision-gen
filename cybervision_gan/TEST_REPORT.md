@@ -1,5 +1,102 @@
 # Rapport de vérification — Modèle A
 
+## Audit final avant validation GPU groupée — 9 décembre 2026
+
+Commande réellement relancée :
+
+```bash
+.venv/bin/python -m pytest -q -p no:cacheprovider cybervision_gan/tests
+```
+
+Résultat réel : **25 tests réussis en 30,79 s**. Aucun entraînement CIC-IDS2017
+local, aucune donnée privée et aucun split test n'ont été utilisés.
+
+## Mise à jour visualisation et métriques périodiques — 9 décembre 2026
+
+La cause des courbes vides du smoke test Colab est vérifiée : les quatre séries ne
+contenaient qu'un point et `plot` n'utilisait aucun marqueur. La correction couvre :
+
+- zéro point, sans création de série artificielle ;
+- un point, rendu visible par un marqueur ;
+- plusieurs points ;
+- l'abscisse `critic_updates` en budget fixe ;
+- le repli sur `epoch` pour les historiques anciens ;
+- la séparation entre pertes périodiques (`training_metrics.json`) et validations
+  (`metrics.json`) ;
+- un dernier intervalle partiel sans invention d'une perte générateur absente.
+
+Les tests utilisent uniquement des données artificielles CPU. Aucun Parquet privé et
+aucun entraînement CIC-IDS2017 n'ont été chargés.
+
+Commande réellement exécutée :
+
+```bash
+.venv/bin/python -m pytest -q -p no:cacheprovider cybervision_gan/tests
+```
+
+Résultat réel : **14 tests réussis en 27,48 s**.
+
+Le passage précédent de 11 à 14 correspond à **trois** nouveaux tests de courbes :
+zéro, un et plusieurs points.
+
+## Validation déterministe et comparable — 9 décembre 2026
+
+Les nouveaux tests CPU artificiels couvrent : sélection et bruit reproductibles,
+empreinte stable, même score pour le même modèle, absence d'effet sur les RNG globaux,
+quotas exacts par classe, comptage distinct/répété pour une classe rare, indépendance
+du batch d'entraînement, frontières fixes, évaluation finale sans doublon et
+compatibilité des modes/checkpoints existants.
+
+Aucun test réel, Parquet privé ou entraînement CIC-IDS2017 n'est utilisé. La
+reproductibilité bit-à-bit GPU n'est pas revendiquée.
+
+Commande complète réellement exécutée :
+
+```bash
+.venv/bin/python -m pytest -q -p no:cacheprovider cybervision_gan/tests
+```
+
+Résultat final après ajout du protocole : **21 tests réussis en 29,80 s**. Le passage de
+14 à 21 correspond à sept cas supplémentaires, dont deux cas paramétrés de frontières
+de validation.
+
+## Checkpoints périodiques et reprise cohérente — 9 décembre 2026
+
+Les tests artificiels CPU vérifient : sauvegardes périodiques sans validation ajoutée,
+sauvegarde finale, absence de doublons, restauration du budget et des historiques,
+réconciliation des JSON depuis le checkpoint, interruption volontaire, compatibilité
+d'un checkpoint ancien, refus d'une empreinte différente et préservation du précédent
+`latest.pt` lorsqu'une écriture échoue avant remplacement.
+
+La comparaison run continu/reprise porte sur les compteurs, le budget et les frontières
+de métriques. Elle ne prétend pas établir l'égalité numérique exacte des poids, puisque
+la position du sampler et du DataLoader n'est pas sérialisée.
+
+Commande complète réellement exécutée après cette étape :
+
+```bash
+.venv/bin/python -m pytest -q -p no:cacheprovider cybervision_gan/tests
+```
+
+Résultat final : **25 tests réussis en 32,08 s**.
+
+## Mise à jour P2 — 9 décembre 2026
+
+Commande :
+
+```bash
+.venv/bin/python -m pytest -q -p no:cacheprovider cybervision_gan/tests
+```
+
+Résultat actuel : **11 tests réussis**. Aux cinq tests historiques s'ajoutent six
+tests CPU artificiels couvrant le budget fixe, le ratio G/C, le mode historique,
+les compteurs et checkpoints, la reprise, l'instrumentation CPU, les artefacts, le
+dry-run, la protection contre l'écrasement et l'enregistrement d'un échec réel.
+
+Le dry-run du runner avec `model_a.yaml` a également été exécuté localement sur CPU :
+il a créé uniquement `config_effective.yaml` et `run_summary.json`, sans données ni
+entraînement. Aucun entraînement CIC-IDS2017 n'a été lancé.
+
 Date : 14 novembre 2026. Environnement local CPU macOS, Python 3.11,
 PyTorch 2.2.2, NumPy 1.26.4 et pytest 9.2.0.
 
