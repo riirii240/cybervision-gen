@@ -1,0 +1,17 @@
+# Dépendances directes de cybervision_gan et de son notebook Colab.
+# PyTorch est volontairement absent : Colab fournit une build compatible avec son CUDA.
+# Versions effectivement validées sur CPU le 9 décembre 2026 :
+# Python 3.11.13, torch 2.2.2, NumPy 1.26.4, pandas 2.3.3,
+# PyYAML 6.0.3, matplotlib 3.11.2, pyarrow 16.1.0, SciPy 1.17.1,
+# scikit-learn 1.9.1 et pytest 9.2.0. Seaborn n'était pas installé
+# localement ; sa syntaxe a été compilée, mais sa version reste à relever sur Colab.
+
+numpy>=1.24
+pandas>=2.0
+PyYAML>=6
+matplotlib>=3.7
+seaborn
+pyarrow>=12
+scipy
+scikit-learn>=1.3
+pytest>=7
