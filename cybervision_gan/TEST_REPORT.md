@@ -1,5 +1,50 @@
 # Rapport de vérification — Modèle A
 
+## Calibration et exports par ratios — 10 décembre 2026
+
+Trois configurations de calibration ont été validées : C0 référence, C1 avec le seul
+facteur LR G/C à `5e-5`, et C2 avec le seul facteur capacité MLP réduit. Les tests
+contrôlent les différences YAML exactes, les formes 63D, les paramètres, les
+checkpoints, le protocole déterministe et les dry-runs du runner.
+
+Les tests d'export couvrent les ratios 0,5/1/2 calculés depuis des labels train
+artificiels, l'arrondi half-up, la reproductibilité par seed locale, les trois niveaux
+d'export, l'inverse scaling, la provenance SHA-256, l'absence de padding tabulaire et
+le refus d'écrasement. La collecte comparative est testée avec des artefacts contrôlés
+et ne sélectionne que les runs terminés à leur budget final.
+
+Trois smoke tests CPU contrôlés ont parcouru le runner complet avec une update critique
+par configuration, 11 classes et 63 variables artificielles. Aucun fichier test réel
+n'existait dans ces scénarios. Ces sorties ne sont pas des résultats CIC-IDS2017.
+
+Commande complète réellement exécutée :
+
+```bash
+.venv/bin/python -m pytest -q -p no:cacheprovider cybervision_gan/tests
+```
+
+Résultat réel final V4 : **46 tests réussis, 0 échec, 2 ignorés en 39,69 s**. Les deux tests
+ignorés sont les contrôles RNG nécessitant CUDA, indisponible localement.
+
+Les trois dry-runs CPU dédiés ont aussi réussi sans données ni entraînement : C0/C1
+rapportent 470 687 paramètres G et 443 745 C ; C2 rapporte 137 247 G et 123 745 C.
+Le budget effectif enregistré est 10 000 pour les trois configurations.
+
+Le test supplémentaire utilise le véritable `FlowScaler` et le `scaler.json` P1 pour
+vérifier l'ordre des 63 variables et un aller-retour inverse/transform à tolérance
+numérique, sans lire de Parquet réel.
+
+Les contrôles V4 refusent désormais une comparaison lorsque les budgets critique ou
+les protocoles de validation diffèrent. L'export refuse un checkpoint dont les
+sections modèle/entraînement/validation, la seed, le budget final ou la métrique de
+validation finale ne correspondent pas à la configuration sélectionnée. La sélection
+sur distance finale utilise `latest.pt` au budget final ; `best.pt` reste une métrique
+historique distincte.
+
+Les Parquet réels train/validation sont absents localement. Aucun smoke réel de 100
+updates ni calibration de 10 000 updates n'a été lancé. Le split test réservé n'a pas
+été consulté.
+
 ## Correction de restauration RNG multi-device — 10 décembre 2026
 
 Le checkpoint GPU restait lisible, mais son chargement avec `map_location="cuda"`

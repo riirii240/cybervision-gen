@@ -306,6 +306,54 @@ Cette correction ne change pas la limite déjà documentée : l'état du DataLoa
 sérialisés. Une reprise ne garantit donc toujours pas la trajectoire numérique exacte
 d'un run continu.
 
-## 8. Expériences futures — non réalisées
+## 8. Préparation de la calibration et des exports P4 — 10 décembre 2026
 
-Restent à développer après validation de l'instrumentation : AMP optionnel, matrice comparative de configurations, entraînement en régime réduit, comparaison CNN et éventuel générateur tabulaire supplémentaire. Aucun de ces éléments n'a été implémenté à ce stade.
+Trois configurations dédiées ont été ajoutées sans modifier `model_a.yaml`. C0 reprend
+le MLP de référence et les LR `1e-4`; C1 ne change que le LR commun G/C à `5e-5`; C2
+ne change que les largeurs G `[128,256,256]` et C `[256,256,128]`. Toutes utilisent
+un budget de 10 000 updates C, seed 42, batch 512, `n_critic=5`, GP 10, pertes toutes
+les 100 updates, et validation/checkpoint toutes les 1 000. C0/C2 est une ablation de
+capacité MLP, pas une comparaison MLP/CNN.
+
+Les paramètres mesurés à l'instanciation sont 470 687 G / 443 745 C pour C0 et C1,
+et 137 247 G / 123 745 C pour C2. Les trois dry-runs CPU ont réellement réussi. Aucun
+résultat de convergence ne peut en être déduit.
+
+La génération expérimentale calcule désormais les effectifs des classes `Bot`,
+`PortScan` et `DoS Slowhttptest` depuis le train uniquement, pour les ratios 0,5/1/2.
+La règle est `floor(ratio × effectif_train + 0.5)`. Une seed PyTorch locale rend la
+génération reproductible sans consommer le RNG global. Les anciens volumes 5 000/1 000
+du notebook restent disponibles uniquement pour reproduire le protocole historique.
+
+Chaque ratio écrit dans un nouveau dossier les versions normalisée, inverse brute et
+post-traitée, plus une provenance contenant configuration, seeds, checkpoint et son
+SHA-256, effectifs, règle d'arrondi, 63 variables et encodage. Aucun padding 8×8
+n'entre dans les Parquet. Un dossier existant provoque une erreur au lieu d'être
+écrasé.
+
+L'automatisation reste volontairement légère : le runner existant exécute C0/C1/C2,
+puis un collecteur produit CSV et courbes comparatives. Seuls les runs `completed`
+ayant atteint leur budget et possédant une validation finale sont sélectionnables.
+Le critère primaire est la distance au budget final ; la meilleure distance historique
+est enregistrée séparément.
+
+Tests locaux finaux V4 : **46 réussis, 0 échec, 2 ignorés en 39,69 s**. Les deux scénarios
+ignorés exigent CUDA. Trois smoke tests d'une update C par configuration utilisent
+uniquement des données artificielles contrôlées ; ils ne sont pas des résultats
+CIC-IDS2017. Les Parquet réels train/validation étant absents, aucun essai réel de 100
+updates et aucune calibration de 10 000 updates n'ont été lancés.
+
+Avant livraison V4, deux ambiguïtés ont été fermées. Le collecteur refuse maintenant
+de mélanger des budgets ou protocoles de validation différents. La configuration est
+sélectionnée sur la distance au budget final et ses exports utilisent le `latest.pt`
+de cette même frontière. `best.pt` reste le meilleur point historique mais n'est plus
+proposé comme substitut silencieux. L'outil d'export contrôle configuration, seed,
+budget, compteur et présence de la distance finale avant toute génération.
+
+## 9. Expériences futures — non réalisées
+
+Restent à exécuter sur GPU : validation RNG V3, smoke réel 100 C, calibrations C0/C1/C2
+à 10 000 C, collecte, sélection explicite du checkpoint puis génération des trois
+ratios. AMP, CNN, CTGAN, perte contrastive et générateur tabulaire externe restent
+reportés. La qualité par classe, la plausibilité physique et l'utilité applicative
+devront être confirmées avec P3/P4 avant conclusion scientifique.
