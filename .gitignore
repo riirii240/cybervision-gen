@@ -3,6 +3,7 @@
 **/data/raw/
 **/data/interim/
 **/data/processed/*.parquet
+*.parquet
 *.csv
 !**/splits/**/*.csv.gz
 *.pcap
@@ -15,6 +16,8 @@
 checkpoints/
 **/artifacts/*.joblib
 cybervision_gan/outputs/
+cybervision_gan/runs/
+cybervision_gan/experiments/results/
 
 # ---- Python / Jupyter / éditeurs ----
 __pycache__/
@@ -24,4 +27,14 @@ __pycache__/
 .venv/
 venv/
 .env
+.env.*
+!.env.example
+*.pem
+*.key
+credentials*.json
+secrets*.json
 .DS_Store
+*.log
+*.tmp
+*.bak
+*~
