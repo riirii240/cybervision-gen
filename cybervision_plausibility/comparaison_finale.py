@@ -63,12 +63,17 @@ from reparation import reparer  # noqa: E402
 
 SORTIE = chemins.RESULTATS_V2 / "comparaison_finale"
 RUNS = cl.RUNS
-MODELES = ("A", "B", "C_aux", "C_proj", "C_proj_aux", "B_recon")
+# Candidats C_aux de la tâche 5 (λ_cls 0,1 / 0,5 / 1, seed 42), mesurés même s'ils ne sont pas retenus par la règle :
+# la classification auxiliaire est la demande centrale du professeur, elle doit figurer dans les tableaux.
+CANDIDATS_CLS = {f"C_aux_l{str(l).replace('.', 'p')}": l for l in cc.LAMBDAS_CLS}
+MODELES = ("A", "B", "C_aux", *CANDIDATS_CLS, "C_proj", "C_proj_aux", "B_recon")
 NOMS_AFFICHES = {"A": "A", "B": "B (plausibilité)", "C_aux": "C_aux (B + classif. aux.)",
-                 "C_proj": "C_proj (projection)", "C_proj_aux": "C_proj + aux", "B_recon": "B_recon"}
+                 "C_proj": "C_proj (projection)", "C_proj_aux": "C_proj + aux", "B_recon": "B_recon",
+                 **{k: f"C_aux λ_cls={str(l).replace('.', ',')} (candidat, non retenu)" for k, l in CANDIDATS_CLS.items()}}
 # Palette de référence du skill dataviz, tranches 1 à 6 dans l'ordre fixe (couleur attachée au modèle)
 COULEURS = {"A": "#257de0", "B": "#f47230", "C_aux": "#00b894", "C_proj": "#f2a600",
-            "C_proj_aux": "#ee7fac", "B_recon": "#008a17"}
+            "C_proj_aux": "#ee7fac", "B_recon": "#008a17",
+            "C_aux_l0p1": "#7fd8c5", "C_aux_l0p5": "#00b894", "C_aux_l1p0": "#006b55"}
 CLASSES_RARES = list(mg.CLASSES_RARES)
 TOUTES = "toutes_classes"
 MOYENNE_RARES = "moyenne_rares"
@@ -238,6 +243,13 @@ def runs_par_modele(seed: int, run_root: Path = RUNS, *, choix_plaus: Path = cc.
             "C_proj": run_root / va.nom_run("C_proj", seed),
             "C_proj_aux": run_root / va.nom_run("C_proj_aux", seed) if lam_cls > 0 else None,
             "B_recon": run_root / va.nom_run("B_recon", seed)}
+
+
+def runs_candidats_cls(seed: int, run_root: Path = RUNS) -> dict[str, Path]:
+    """Runs de la tâche 5 (λ_cls candidats). Seed 42 : les 3 (calibration). Autre seed : seulement ceux qui existent
+    (complément de confirmation hors règle de sélection : λ_cls 0,1 et 1,0 en seed 43)."""
+    tous = {nom: Path(run_root) / cc.nom_run_cls(l, seed) for nom, l in CANDIDATS_CLS.items()}
+    return tous if seed == cc.SEED else {n: d for n, d in tous.items() if (d / "p3_validation.json").is_file()}
 
 
 # ----------------------------------------------------------------------------
@@ -475,7 +487,9 @@ def comparer(seeds: list[int], ref: Reference, *, run_root: Path = RUNS, sortie:
     sortie.mkdir(parents=True, exist_ok=True)
     mesures, regles, sigmas, instruments, manquants = [], [], [], [], []
     for seed in seeds:
-        for modele, run_dir in runs_par_modele(seed, run_root, choix_plaus=choix_plaus, choix_cls=choix_cls).items():
+        a_mesurer = {**runs_par_modele(seed, run_root, choix_plaus=choix_plaus, choix_cls=choix_cls),
+                     **runs_candidats_cls(seed, run_root)}
+        for modele, run_dir in a_mesurer.items():
             if run_dir is None:
                 manquants.append({"modele": modele, "seed": seed, "raison": "sans objet (λ retenu = 0)"})
                 continue
@@ -542,6 +556,17 @@ def ecrire_resume(resultats: dict, modeles: list[str], sortie: Path, seeds: list
         "Figures : `figures/01_fidelite_avant_apres.png`, `02_violations_ampleur.png`, `03_diversite_copies.png`, "
         "`04_sigma_par_variable.png`.",
     ]
+    candidats = [m for m in CANDIDATS_CLS if m in modeles]
+    if candidats:
+        texte += ["", "## Candidats C_aux (classification auxiliaire) — NON RETENUS par la règle de la tâche 5", "",
+                  "Les colonnes `C_aux_l…` sont les trois λ_cls de la tâche 5 (seed 42, au λ_plaus retenu), mesurés avec "
+                  "exactement le même protocole que les autres modèles. Ils sont **candidats C_aux, non retenus par la "
+                  "règle** (aucun n'est admissible : voir `calibration_cls/tableau.md`) ; ils sont reportés parce que la "
+                  "classification auxiliaire est la contribution centrale demandée. Seed unique : résultat non définitif.", "",
+                  tableau_markdown(s, ["A", "B", *candidats], [("fidelite_rf_avant", True), ("fidelite_rf_apres", True),
+                                   ("fidelite_rf_naturelle_avant", True), ("fidelite_rf_naturelle_apres", True),
+                                   ("diversite_avant", False), ("diversite_apres", False), ("quasi_copies_apres", True),
+                                   ("viol_gt10_egalites_imposees", True), ("viol_gt10_inegalites_imposees", True)])]
     if "B_recon" in modeles:
         texte += ["", "## B_recon : taux de valeurs bornées (égalité non exacte)", "",
                   tableau_markdown(s, ["B_recon"], [("taux_bornes_max", True)])]
@@ -553,11 +578,14 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--seeds", type=int, nargs="+", default=[42, 43])
     parser.add_argument("--run-root", type=Path, default=RUNS)
     parser.add_argument("--sortie", type=Path, default=SORTIE)
+    parser.add_argument("--empreinte", default=EMPREINTE_REFERENCE,
+                        help="empreinte de validation attendue (défaut : celle de la plateforme ; runs entraînés sur "
+                             "Colab/Linux et analysés sous Windows : passer l'empreinte de P2 82563aec…)")
     args = parser.parse_args(argv)
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
     print("Chargement de la référence réelle (train, validation) et entraînement des deux forêts…", flush=True)
-    comparer(args.seeds, charger_reference_reelle(), run_root=args.run_root, sortie=args.sortie)
+    comparer(args.seeds, charger_reference_reelle(), run_root=args.run_root, sortie=args.sortie, empreinte=args.empreinte)
     print(f"Terminé : {args.sortie}")
     return 0
 

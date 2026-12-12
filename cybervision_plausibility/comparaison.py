@@ -44,8 +44,8 @@ from contraintes import regles_a_surveiller, regles_imposees  # noqa: E402   (fi
 DOSSIER = Path(__file__).resolve().parent
 ARTEFACTS = RACINE / "cybervision_data" / "artifacts"
 DONNEES = RACINE / "cybervision_data" / "data" / "processed"
-CATALOGUE = DOSSIER / "resultats" / "catalogue_contraintes.csv"
-SORTIE = DOSSIER / "resultats" / "comparaison"
+CATALOGUE = DOSSIER / "resultats" / "v1" / "catalogue_contraintes.csv"
+SORTIE = DOSSIER / "resultats" / "v1" / "comparaison"
 
 MODELES = {"A": "modele_A", "B": "modele_B_lambda0.1", "C": "modele_C_lambda0.1"}
 CLASSES_CIBLES = ["Bot", "PortScan", "DoS Slowhttptest"]

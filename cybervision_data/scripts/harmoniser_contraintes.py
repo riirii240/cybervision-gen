@@ -51,7 +51,7 @@ decision = {r: decider(r) for r in viol.columns}
 p1 = schema.get("reliability", {})
 desaccord_p1 = [r for r in decision
                 if (decision[r] == "ecartee") != (p1.get(r) == "unreliable")]
-cat = REPO / "cybervision_plausibility" / "resultats" / "catalogue_contraintes.csv"
+cat = REPO / "cybervision_plausibility" / "resultats" / "v1" / "catalogue_contraintes.csv"
 desaccord_p3 = []
 if cat.exists():
     p3 = pd.read_csv(cat).set_index("regle")["decision"]

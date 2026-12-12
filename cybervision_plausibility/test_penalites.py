@@ -48,7 +48,7 @@ def test_regles_lues_dans_le_fichier_commun_p1_p3(penalites):
 
 def test_memes_penalites_que_le_catalogue_v1(penalites):
     """Harmonisation v2 : mêmes règles -> mêmes pénalités qu'en v1 (seul l'ordre interne change)."""
-    cat = pd.read_csv(ARTEFACTS.parents[1] / "cybervision_plausibility" / "resultats" / "catalogue_contraintes.csv")
+    cat = pd.read_csv(ARTEFACTS.parents[1] / "cybervision_plausibility" / "resultats" / "v1" / "catalogue_contraintes.csv")
     scaler = json.loads((ARTEFACTS / "scaler.json").read_text(encoding="utf-8"))
     schema = json.loads((ARTEFACTS / "feature_schema.json").read_text(encoding="utf-8"))
     v1 = PenalitesPlausibilite(scaler, schema, cat.loc[cat["decision"] == "gardée", "regle"].tolist())

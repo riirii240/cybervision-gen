@@ -1,0 +1,80 @@
+[
+  {
+    "fichier": "données/val_scaled.parquet",
+    "sha256": "f854703b4e391da6f753c044f5c1dfe7ad1bcc55b2c8a63f8e4097d86cf9755d",
+    "attendu": "f854703b4e391da6f753c044f5c1dfe7ad1bcc55b2c8a63f8e4097d86cf9755d",
+    "ok": true
+  },
+  {
+    "fichier": "données/train_scaled.parquet",
+    "sha256": "e2973dafd3f2fc993bb1e67a708fdfe4d1ba29c746cd51fa78e5ee6c17f77f2f",
+    "attendu": "e2973dafd3f2fc993bb1e67a708fdfe4d1ba29c746cd51fa78e5ee6c17f77f2f",
+    "ok": true
+  },
+  {
+    "fichier": "données/train_raw.parquet",
+    "sha256": "321755fe219a7d5e25c31dcb8a6c9cd7db0190e0dec103e8e5156537cd1f24d1",
+    "attendu": "321755fe219a7d5e25c31dcb8a6c9cd7db0190e0dec103e8e5156537cd1f24d1",
+    "ok": true
+  },
+  {
+    "fichier": "données/reduced/frac0p01/train_scaled.parquet",
+    "sha256": "c6d676b8b095dd674ec1abfb9068f625b2b055c3fa0116ce003f734e57cb5d53",
+    "attendu": "c6d676b8b095dd674ec1abfb9068f625b2b055c3fa0116ce003f734e57cb5d53",
+    "ok": true
+  },
+  {
+    "fichier": "données/reduced/frac0p05/train_scaled.parquet",
+    "sha256": "ea4eac1ff4681456b066c95f34f31e08dfe908f8f9baa53e174682901c6fa865",
+    "attendu": "ea4eac1ff4681456b066c95f34f31e08dfe908f8f9baa53e174682901c6fa865",
+    "ok": true
+  },
+  {
+    "fichier": "données/reduced/frac0p1/train_scaled.parquet",
+    "sha256": "1186ea7a0409ae9f3578d1608e02275d086d2e803d71526464edee1537fc83ce",
+    "attendu": "1186ea7a0409ae9f3578d1608e02275d086d2e803d71526464edee1537fc83ce",
+    "ok": true
+  },
+  {
+    "fichier": "données/reduced/frac0p01/val_scaled.parquet (copie de la validation)",
+    "sha256": "f854703b4e391da6f753c044f5c1dfe7ad1bcc55b2c8a63f8e4097d86cf9755d",
+    "attendu": "f854703b4e391da6f753c044f5c1dfe7ad1bcc55b2c8a63f8e4097d86cf9755d",
+    "ok": true
+  },
+  {
+    "fichier": "données/reduced/frac0p05/val_scaled.parquet (copie de la validation)",
+    "sha256": "f854703b4e391da6f753c044f5c1dfe7ad1bcc55b2c8a63f8e4097d86cf9755d",
+    "attendu": "f854703b4e391da6f753c044f5c1dfe7ad1bcc55b2c8a63f8e4097d86cf9755d",
+    "ok": true
+  },
+  {
+    "fichier": "données/reduced/frac0p1/val_scaled.parquet (copie de la validation)",
+    "sha256": "f854703b4e391da6f753c044f5c1dfe7ad1bcc55b2c8a63f8e4097d86cf9755d",
+    "attendu": "f854703b4e391da6f753c044f5c1dfe7ad1bcc55b2c8a63f8e4097d86cf9755d",
+    "ok": true
+  },
+  {
+    "fichier": "classifieurs/classifieur_auxiliaire/classifieur_auxiliaire.pt",
+    "sha256": "0d1727236be299f1cb15403116cb2673bdcebbd6f5a21554de85045c18e41081",
+    "attendu": "0d1727236be299f1cb15403116cb2673bdcebbd6f5a21554de85045c18e41081",
+    "ok": true
+  },
+  {
+    "fichier": "classifieurs/classifieur_auxiliaire_frac0p01/classifieur_auxiliaire.pt",
+    "sha256": "3b7fdb3f31ebc18e4adb941f60f422f7ab843085aab713c662d4c264654d0c69",
+    "attendu": "3b7fdb3f31ebc18e4adb941f60f422f7ab843085aab713c662d4c264654d0c69",
+    "ok": true
+  },
+  {
+    "fichier": "classifieurs/classifieur_auxiliaire_frac0p05/classifieur_auxiliaire.pt",
+    "sha256": "22f0d8a26c3ff9ef569514c8c207560bed86f592ef703ac8e8a26d0881ed7180",
+    "attendu": "22f0d8a26c3ff9ef569514c8c207560bed86f592ef703ac8e8a26d0881ed7180",
+    "ok": true
+  },
+  {
+    "fichier": "classifieurs/classifieur_auxiliaire_frac0p1/classifieur_auxiliaire.pt",
+    "sha256": "f9588c9239dc980a435d51fb21a9c00b0e102dc31dab51919262ffd3fe82504a",
+    "attendu": "f9588c9239dc980a435d51fb21a9c00b0e102dc31dab51919262ffd3fe82504a",
+    "ok": true
+  }
+]

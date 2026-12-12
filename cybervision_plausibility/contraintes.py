@@ -1,6 +1,6 @@
 """Contraintes de plausibilité : source unique commune P1 / P3 (v2).
 
-Depuis la v2, P3 ne lit plus son propre catalogue (`resultats/catalogue_contraintes.csv`,
+Depuis la v2, P3 ne lit plus son propre catalogue (`resultats/v1/catalogue_contraintes.csv`,
 conservé comme trace de la v1) mais le fichier commun écrit par la Personne 1 :
 
     cybervision_data/artifacts/contraintes_harmonisees.json

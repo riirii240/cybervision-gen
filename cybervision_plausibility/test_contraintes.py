@@ -12,7 +12,7 @@ import pytest
 
 import contraintes as ct
 
-CATALOGUE_V1 = ct.DOSSIER / "resultats" / "catalogue_contraintes.csv"
+CATALOGUE_V1 = ct.DOSSIER / "resultats" / "v1" / "catalogue_contraintes.csv"
 
 
 def _ecrire(tmp_path, regles: dict) -> str:

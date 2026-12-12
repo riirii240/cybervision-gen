@@ -127,6 +127,17 @@ def test_instrumentation_lue_dans_les_runs_et_empreinte_controlee(faux_runs, tmp
     assert cf.lire_instrumentation(racine / va.nom_run("C_proj", 42), empreinte=empreinte)["critique"] == "projection"
 
 
+def test_candidats_cls_mesures_en_seed_42_meme_si_lambda_retenu_nul(faux_runs, tmp_path):
+    racine = faux_runs[0]
+    assert {k: v.name for k, v in cf.runs_candidats_cls(42, racine).items()} == {
+        "C_aux_l0p1": cc.nom_run_cls(0.1, 42), "C_aux_l0p5": cc.nom_run_cls(0.5, 42), "C_aux_l1p0": cc.nom_run_cls(1.0, 42)}
+    assert cf.runs_candidats_cls(43, racine) == {}
+    r = _comparer(faux_runs, tmp_path, seeds=(42,))          # runs de la tâche 5 absents du faux dossier : signalés, pas d'erreur
+    absents = r["manquants"]
+    assert {"C_aux_l0p1", "C_aux_l0p5", "C_aux_l1p0"} <= set(absents["modele"])
+    assert all(m in cf.NOMS_AFFICHES and "non retenu" in cf.NOMS_AFFICHES[m] for m in cf.CANDIDATS_CLS)
+
+
 def test_choix_manquants_ou_nuls(tmp_path):
     p, c = _choix(tmp_path, lam_plaus=0.0, lam_cls=0.5)
     runs = cf.runs_par_modele(42, tmp_path, choix_plaus=p, choix_cls=c)

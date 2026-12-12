@@ -653,3 +653,70 @@ restent invérifiables : seule la validation est prouvée identique (même empre
 
 ### Vérifications avant commit
 `python -m pytest -q cybervision_gan cybervision_plausibility` → **207 passed, 2 skipped, 0 échec** (Windows) ; `test_calibration_lambda.py` rejoué sous Linux (WSL, numpy 2.4.6 / torch 2.14.1) : 12 passed, dont le test d'empreinte réelle (`82563aec…`). Code P2 (`cybervision_gan`) non modifié.
+
+
+## 2026-12-12 — Résultats Colab v2 reçus (17 runs, empreintes 82563aec…) : copie et analyse (rien relancé)
+
+### Copie
+`resultats_colab_v2/resultats_v2/` → `resultats/v2/` (52 fichiers au total dans `resultats/v2`, 0 `.pt` / `.parquet`). Aucun run n'a été relancé.
+Les dossiers de runs (`latest.pt`, courbes, `run_summary.json`) restent sur le Drive : **non disponibles localement**.
+
+### λ_cls : les 3 runs et le critère qui a exclu chacun (`resultats/v2/calibration_cls/tableau.csv`, seed 42, λ_plaus = 0,3)
+Seuils : distance ≤ 0,114579 (1,10 × A = 0,104162) ; pénalité ≤ 0,062947 (1,10 × B retenu = 0,057224) ; diversité ≥ 0,583709 (0,90 × A = 0,648566).
+| λ_cls | distance (/A) | pénalité (/B) | diversité (/A) | fidélité RF équilibrée, moy. 3 classes rares (avant) | critère qui exclut |
+|---|---|---|---|---|---|
+| 0,1 | 0,11547 (×1,1085) | 0,05995 (×1,048) | 0,6453 (×0,995) | 28,25 % | distance seule, dépassée de 0,78 % du seuil |
+| 0,5 | 0,14889 (×1,4294) | 0,07664 (×1,339) | 0,6256 (×0,965) | 33,18 % | distance (+30 %) ET pénalité |
+| 1 | 0,17837 (×1,7125) | 0,08735 (×1,526) | 0,6404 (×0,988) | 34,19 % | distance (+56 %) ET pénalité |
+Références seed 42 (`comparaison_finale/metriques_par_seed.csv`) : A 33,22 %, B 30,26 %. λ = 0,1 : rejet **à la marge** (une seule condition, 0,78 %) ; il
+ne gagne d'ailleurs rien en fidélité (−2,0 pts vs B). λ = 0,5 et 1 : rejets **nets** (distance et pénalité hors seuil), pour +2,9 / +3,9 pts de fidélité vs B.
+Écart-type de A entre 2 seeds sur cette fidélité : 1,6 pt ; une seule seed ici : pas de conclusion définitive. La fidélité **par classe rare** des 3 runs
+n'est pas dans les fichiers copiés (`tableau.csv` ne porte que la moyenne) : elle sera produite par `comparaison_finale.py` dès que les 3 runs sont
+disponibles (voir ci-dessous).
+
+### Code : candidats C_aux dans la comparaison finale
+`comparaison_finale.py` : `CANDIDATS_CLS` (C_aux_l0p1 / l0p5 / l1p0), `runs_candidats_cls` (seed 42 seulement), colonnes ajoutées à tous les tableaux
+et figures, section « Candidats C_aux — NON RETENUS par la règle » dans `resume.md`. Test ajouté. `pytest test_comparaison_finale.py test_choix_variante.py` →
+**26 passed**. **Non vérifié sur les vrais runs** : il faut copier les 3 dossiers `B_cls_c2_lcls*_seed42` du Drive puis relancer `comparaison_finale.py`.
+
+
+## 2026-12-12 — Complément seed 43, runs Colab rapatriés, analyses, résultats v1 déplacés
+
+### Complément de confirmation seed 43 (hors règle de sélection) : code, notebook, smoke
+- Nouveau `complement_seed43.py` : B (λ_plaus lu dans `choix.json`), C_aux λ_cls = 0,1 et C_aux λ_cls = 1,0, seed 43, config C2. Le SHA-256 de
+  `calibration_lambda/choix.json`, `calibration_cls/choix.json` et `variante_retenue.json` est relevé avant/après ; arrêt si l'un change.
+  Sortie : `resultats_v2/complement_seed43/tableau.{md,csv}` (seed 42 et 43 côte à côte ; seuils de la règle rappelés à titre indicatif, `indicatif_*`).
+  Libellé obligatoire dans le journal et le rapport : « complément de confirmation, hors règle de sélection ». Aucune nouvelle sélection.
+- `pipeline_colab.etape_complement_seed43` (estimation 9 min T4) ; cellule 14 du notebook (séparée, après le récapitulatif).
+  `comparaison_finale.runs_candidats_cls` intègre automatiquement les runs seed 43 s'ils existent (B seed 43 entrera aussi dans les tableaux).
+- Smoke local (CPU, 5 updates, vraies données P1, faux Drive, `SMOKE=True`) : A 42/43, B 42, C_aux 0,1 et 1,0 (seed 42), puis l'étape complément :
+  3 runs seed 43 créés, `choix.json` et `variante_retenue.json` inchangés (SHA-256 identiques avant/après), tableau écrit, 2e passage tout sauté,
+  récapitulatif : **8 runs, toutes les empreintes `91d9107b…` conformes** (smoke Windows, sans valeur scientifique).
+- Tests : `test_complement_seed43.py` (3). Pytest complet : **211 passed, 2 skipped** (`cybervision_gan` + `cybervision_plausibility`), `cybervision_data` : **17 passed**.
+- **Non vérifié** : exécution sur Colab/GPU (durées réelles).
+
+### Runs Colab rapatriés (17) et instrumentation
+Copiés dans `sorties/runs/v2/` (hors Git, `sorties/` ignoré). `outils/instrumentation_runs.py` → `resultats/v2/instrumentation_tous_les_runs.{csv,md}`,
+`courbes/pertes_par_run.csv` et 29 figures `courbes/<run>__*.png`. **17 runs sur 17 : temps (127–174 s), mémoire GPU (pic 30,3–30,8 Mio), paramètres,
+100 points de courbe, empreinte `82563aec…` ; colonne `manquants` vide pour tous.**
+
+### Comparaison finale avec les candidats C_aux (mesurée en local, Windows)
+`comparaison_finale.py --empreinte 82563aec…` (option ajoutée : runs Linux analysés sous Windows) → `resultats/v2/comparaison_finale/` (3 candidats C_aux
+marqués « candidat, non retenu » ; section dédiée dans `resume.md`). La version Colab d'origine (6 modèles) est conservée dans `comparaison_finale_colab/`.
+**Reproductibilité inter-plateformes** (Colab vs local, mêmes checkpoints, mêmes seeds) : diversité, violations, DCR/copies **identiques** (écart max 0) ;
+seule la **fidélité RF** diffère (RF recalculée sous Windows / autre version de scikit-learn) : écart max par classe 3,6 points, sur la moyenne des 3 classes
+rares de −0,36 à +1,29 point (A seed 42 : 33,22 % Colab, 34,51 % local). **Conséquence : des écarts de fidélité < ~1,5 point entre modèles ne sont pas
+interprétables** ; les décisions (règle de la tâche 5 : distance, pénalité) ne dépendent pas de la RF et restent inchangées.
+RuntimeWarning « invalid value encountered in divide » : reproduit à l'exécution (numpy `_function_base_impl.py:3037-3038`, c'est-à-dire `np.corrcoef`) ;
+cause : variables constantes du train réel (4 pour Bot, 3 pour DoS Slowhttptest, 6 pour PortScan) ; paires non finies masquées (`np.isfinite`) ; aucun NaN dans les sorties.
+
+### Classifieur auxiliaire : précision (hypothèse sur l'effet limité) — `classifieur_auxiliaire/analyse_precision.md`
+Rappel 0,995 / 0,969 / 0,988 mais précision 0,037 / 0,062 / 0,107 (Bot / PortScan / DoS Slowhttptest) : 99,8 / 99,8 / 99,7 % de ses faux positifs sont des BENIGN
+(5 472 / 5 650 / 1 322 flux BENIGN réels classés Bot / PortScan / Slowhttptest, contre 212 / 388 / 161 vrais flux rares). Pendant l'entraînement des runs C_aux,
+le classifieur classe correctement 89 % (λ = 0,1) à 95 % (λ = 0,5 et 1) des flux générés, alors que la RF reconnaît 1,1 % / 0,1 % / 0,5 % des Bot (mesure Colab).
+**Hypothèse, non testée** : le générateur satisfait une région « classe rare » trop large du classifieur sans ressembler aux vrais flux tels que la RF les voit.
+
+### Tâche 12 (partielle) : résultats v1 déplacés
+`resultats/comparaison/` et `resultats/catalogue_contraintes.{csv,md}` → `resultats/v1/` (git mv) ; chemins mis à jour dans `comparaison.py`, `catalogue_contraintes.py`,
+`contraintes.py`, README, `test_contraintes.py`, `test_penalites.py` et `cybervision_data/scripts/harmoniser_contraintes.py` (chemin du catalogue v1 uniquement).
+README v2 et tableaux v2 du rapport : **pas encore faits**.

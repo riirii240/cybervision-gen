@@ -1,0 +1,14 @@
+{
+  "lambda_cls_retenu": 0.0,
+  "run": "B_c2_lambda0p3_seed42",
+  "raison": "aucun λ_cls ne satisfait distance ≤ 1,10 × A, pénalité ≤ 1,10 × B retenu et diversité ≥ 0,90 × A : λ_cls = 0 (B retenu)",
+  "controle_equilibre_requis": false,
+  "regle": "admissible si distance ≤ 1,10 × distance(A) ; parmi les admissibles dont la pénalité ≤ 1,10 × pénalité(B retenu) et dont la diversité ≥ 0,90 × diversité(A), meilleur rappel moyen des classes rares (RF de fidélité, validation) ; égalité : plus petit λ_cls ; aucun : λ_cls = 0",
+  "distance_A": 0.10416233725845814,
+  "seuil_distance": 0.11457857098430396,
+  "penalite_B_retenu": 0.057224489748477936,
+  "seuil_penalite": 0.06294693872332574,
+  "diversite_A": 0.6485659877459208,
+  "seuil_diversite": 0.5837093889713287,
+  "B_retenu": "B_c2_lambda0p3_seed42"
+}

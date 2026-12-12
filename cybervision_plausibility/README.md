@@ -69,7 +69,7 @@ sur Google Colab (GPU T4) avec le notebook fourni.
   d'entraînement.
 - **Fidélité à la classe** : améliorée pour certaines classes rares seulement ; résultat mitigé pour C.
 
-Le détail est dans `resultats/comparaison/resume.md`.
+Le détail est dans `resultats/v1/comparaison/resume.md` (résultats v1 conservés ; la v2 est dans `resultats/v2/`).
 
 ## Limites
 

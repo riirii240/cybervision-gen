@@ -24,6 +24,7 @@ INDISPENSABLES = [
     "cybervision-gen/cybervision_plausibility/pipeline_colab.py",
     "cybervision-gen/cybervision_plausibility/donnees_colab.py",
     "cybervision-gen/cybervision_plausibility/choix_variante.py",
+    "cybervision-gen/cybervision_plausibility/complement_seed43.py",
     "cybervision-gen/cybervision_plausibility/resultats/v2/classifieur_auxiliaire/classifieur_auxiliaire.json",
     "cybervision-gen/cybervision_plausibility/resultats/v2/regime_reduit/verification_fractions.json",
     "cybervision-gen/cybervision_gan/configs/model_a_calibration_small.yaml",

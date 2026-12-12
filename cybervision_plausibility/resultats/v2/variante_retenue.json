@@ -1,0 +1,64 @@
+{
+  "variante": "B_recon",
+  "admissible": true,
+  "repli": null,
+  "raison": "meilleure fidélité RF équilibrée moyenne des classes rares (0.3126) parmi 2 admissible(s) : B, B_recon",
+  "regle": "admissible si distance ≤ 1,10 × A, pénalité ≤ 1,10 × pénalité(B retenu), diversité des classes rares ≥ 0,90 × A et taux de quasi-copies ≤ taux de A + 0,1 % des exemples générés ; parmi les admissibles, meilleure fidélité RF équilibrée moyenne des classes rares (après réparation) ; égalité : ordre B, B_recon, C_aux, C_proj, C_proj_aux ; aucune admissible : B (C_aux, sinon la plus simple, si λ_plaus = 0)",
+  "seed": 42,
+  "seuils": {
+    "distance_max": 0.11457857400000002,
+    "penalite_max": 0.06294693900000001,
+    "diversite_min": 0.595258011,
+    "copies_max": 0.001
+  },
+  "reference_A": {
+    "distance": 0.10416234,
+    "penalite": 0.20432732,
+    "diversite": 0.66139779,
+    "copies": 0.0,
+    "fidelite": 0.33513333
+  },
+  "reference_penalite": "B",
+  "tableau": [
+    {
+      "variante": "B",
+      "distance": 0.10702342,
+      "penalite": 0.05722449,
+      "diversite": 0.69589762,
+      "copies": 0.0,
+      "fidelite": 0.30553333,
+      "distance_ok": true,
+      "penalite_ok": true,
+      "diversite_ok": true,
+      "copies_ok": true,
+      "admissible": true
+    },
+    {
+      "variante": "B_recon",
+      "distance": 0.10347041,
+      "penalite": 0.019451357,
+      "diversite": 0.6760565,
+      "copies": 0.0,
+      "fidelite": 0.3126,
+      "distance_ok": true,
+      "penalite_ok": true,
+      "diversite_ok": true,
+      "copies_ok": true,
+      "admissible": true
+    },
+    {
+      "variante": "C_proj",
+      "distance": 0.11567693,
+      "penalite": 0.058959402,
+      "diversite": 0.6615293,
+      "copies": 0.0,
+      "fidelite": 0.32833333,
+      "distance_ok": false,
+      "penalite_ok": true,
+      "diversite_ok": true,
+      "copies_ok": true,
+      "admissible": false
+    }
+  ],
+  "avertissement": "une seule seed pour le choix ; validation de DoS Slowhttptest bruitée (161 flux)"
+}

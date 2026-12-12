@@ -33,6 +33,7 @@ ESTIMATIONS_MIN = {
     "regime_reduit": (25, "6 runs (A + variante × 1/5/10 %) + mesures DCR/copies"),
     "comparaison_finale": (20, "tâche 8 sur seeds 42 et 43 (tableaux, figures)"),
     "recapitulatif": (1, "choix et empreinte de chaque run"),
+    "complement_seed43": (9, "3 runs seed 43 (B, C_aux λ_cls 0,1 et 1,0) + 4 mesures de fidélité ; HORS règle de sélection"),
 }
 
 
@@ -353,6 +354,22 @@ def etape_comparaison_finale(ctx: Contexte) -> dict[str, Any]:
     r = cf.comparer([42, 43], ref, run_root=ctx.runs, sortie=cf.SORTIE, device="cpu")
     print((cf.SORTIE / "resume.md").read_text(encoding="utf-8")[:2500])
     return r
+
+
+@etape("complement_seed43")
+def etape_complement_seed43(ctx: Contexte) -> dict[str, Any]:
+    """Complément de confirmation, hors règle de sélection : B, C_aux λ_cls 0,1 et 1,0 en seed 43. Aucun choix modifié."""
+    import complement_seed43 as c43
+    ecarter_runs_sans_checkpoint(ctx.runs)
+    avant = c43.empreintes_fichiers()
+    c43.lancer_complement(ctx.runs, critic_updates=ctx.critic_updates, device=ctx.device)
+    _mesurer_fidelite(ctx, c43.noms_a_mesurer())
+    t = c43.ecrire(ctx.runs, c43.SORTIE)
+    assert c43.empreintes_fichiers() == avant, "un fichier de choix a changé : interdit"
+    print(f"({c43.ETIQUETTE} ; choix.json et variante_retenue.json inchangés : SHA-256 identiques avant/après)")
+    print(t[["seed", "modele", "distance_finale", "distance_sur_A", "penalite_validation", "penalite_sur_B",
+             "diversite_rare_moyenne", "rappel_rare_moyen"]].to_string(index=False))
+    return {"tableau": t.to_dict("records"), "fichiers_figes": avant}
 
 
 @etape("recapitulatif")
