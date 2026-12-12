@@ -1,0 +1,6 @@
+# A-C2 pour le régime réduit (tâche 10) : config commune C2 sans aucune clé P3 (λ_plaus = 0, λ_cls = 0 par défaut) ;
+# seuls le nom du projet et (par surcharge, regime_reduit.py) le dossier des données d'entraînement changent.
+herite_de: cybervision_gan/configs/model_a_calibration_small.yaml
+
+project:
+  name: p3-A-c2-reduit

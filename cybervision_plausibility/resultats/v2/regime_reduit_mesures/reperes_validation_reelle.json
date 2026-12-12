@@ -1,0 +1,82 @@
+{
+  "plein": {
+    "Bot": {
+      "n_val": 212,
+      "n_train_reduit": 991,
+      "dcr_mediane_validation_reelle": 0.016357027925550938,
+      "quasi_copies_validation_reelle": 0.014150943396226415
+    },
+    "PortScan": {
+      "n_val": 388,
+      "n_train_reduit": 1209,
+      "dcr_mediane_validation_reelle": 0.011640794575214386,
+      "quasi_copies_validation_reelle": 0.010309278350515464
+    },
+    "DoS Slowhttptest": {
+      "n_val": 161,
+      "n_train_reduit": 3976,
+      "dcr_mediane_validation_reelle": 0.0006788949831388891,
+      "quasi_copies_validation_reelle": 0.037267080745341616
+    }
+  },
+  "frac0p01": {
+    "Bot": {
+      "n_val": 212,
+      "n_train_reduit": 20,
+      "dcr_mediane_validation_reelle": 0.12785564363002777,
+      "quasi_copies_validation_reelle": 0.0
+    },
+    "PortScan": {
+      "n_val": 388,
+      "n_train_reduit": 20,
+      "dcr_mediane_validation_reelle": 0.13952559232711792,
+      "quasi_copies_validation_reelle": 0.0
+    },
+    "DoS Slowhttptest": {
+      "n_val": 161,
+      "n_train_reduit": 40,
+      "dcr_mediane_validation_reelle": 0.6215727925300598,
+      "quasi_copies_validation_reelle": 0.0
+    }
+  },
+  "frac0p05": {
+    "Bot": {
+      "n_val": 212,
+      "n_train_reduit": 50,
+      "dcr_mediane_validation_reelle": 0.12785564363002777,
+      "quasi_copies_validation_reelle": 0.0
+    },
+    "PortScan": {
+      "n_val": 388,
+      "n_train_reduit": 60,
+      "dcr_mediane_validation_reelle": 0.09759902581572533,
+      "quasi_copies_validation_reelle": 0.0
+    },
+    "DoS Slowhttptest": {
+      "n_val": 161,
+      "n_train_reduit": 199,
+      "dcr_mediane_validation_reelle": 0.44610360264778137,
+      "quasi_copies_validation_reelle": 0.0
+    }
+  },
+  "frac0p1": {
+    "Bot": {
+      "n_val": 212,
+      "n_train_reduit": 99,
+      "dcr_mediane_validation_reelle": 0.07013826444745064,
+      "quasi_copies_validation_reelle": 0.0
+    },
+    "PortScan": {
+      "n_val": 388,
+      "n_train_reduit": 121,
+      "dcr_mediane_validation_reelle": 0.046961819753050804,
+      "quasi_copies_validation_reelle": 0.0
+    },
+    "DoS Slowhttptest": {
+      "n_val": 161,
+      "n_train_reduit": 398,
+      "dcr_mediane_validation_reelle": 0.446088969707489,
+      "quasi_copies_validation_reelle": 0.0
+    }
+  }
+}

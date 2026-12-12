@@ -2,7 +2,11 @@
 
 Idée : le générateur sort 63 valeurs dans [-1, 1]. On les ramène en unités réelles
 (inverse du scaler de la Personne 1, réécrit en PyTorch pour que le gradient passe),
-puis on mesure DE COMBIEN chaque règle gardée à l'étape 1 est cassée.
+puis on mesure DE COMBIEN chaque règle imposée est cassée.
+
+Règles imposées (v2) : `decision == "gardee"` ET `imposee_modele_B` dans le fichier commun
+P1/P3 `contraintes_harmonisees.json` (voir contraintes.py) ; ce sont les mêmes 144 règles
+que le catalogue v1.
 
     pénalité = 0  si toutes les règles sont respectées
     pénalité > 0  sinon, d'autant plus grande que l'erreur est grande
@@ -22,13 +26,12 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-import pandas as pd
 import torch
 from torch import nn
 
+from contraintes import ARTEFACTS, CONTRAINTES, regles_imposees
+
 DOSSIER = Path(__file__).resolve().parent
-ARTEFACTS = DOSSIER.parent / "cybervision_data" / "artifacts"
-CATALOGUE = DOSSIER / "resultats" / "catalogue_contraintes.csv"
 
 
 def slog(x: torch.Tensor) -> torch.Tensor:
@@ -47,6 +50,7 @@ class PenalitesPlausibilite(nn.Module):
         if variables != [f["name"] for f in schema["features"]]:
             raise ValueError("scaler.json et feature_schema.json n'ont pas le même ordre de variables.")
         self.variables = variables
+        self.regles = list(regles)
         col = {nom: i for i, nom in enumerate(variables)}
         p = scaler["params"]
 
@@ -104,14 +108,12 @@ class PenalitesPlausibilite(nn.Module):
         self.n_regles = len(regles)
 
     @classmethod
-    def depuis_fichiers(cls, catalogue: str | Path = CATALOGUE, artefacts: str | Path = ARTEFACTS):
-        """Construit les pénalités à partir des fichiers de l'étape 1 et de la Personne 1."""
+    def depuis_fichiers(cls, contraintes: str | Path = CONTRAINTES, artefacts: str | Path = ARTEFACTS):
+        """Construit les pénalités à partir des artefacts de la Personne 1 (scaler, schéma, contraintes)."""
         artefacts = Path(artefacts)
         scaler = json.loads((artefacts / "scaler.json").read_text(encoding="utf-8"))
         schema = json.loads((artefacts / "feature_schema.json").read_text(encoding="utf-8"))
-        cat = pd.read_csv(catalogue)
-        regles = cat.loc[cat["decision"] == "gardée", "regle"].tolist()
-        return cls(scaler, schema, regles)
+        return cls(scaler, schema, regles_imposees(contraintes))
 
     def inverse(self, y: torch.Tensor) -> torch.Tensor:
         """[-1, 1] -> unités réelles (même formule que FlowScaler.inverse_transform)."""

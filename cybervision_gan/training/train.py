@@ -4,6 +4,7 @@ from __future__ import annotations
 import json
 import random
 import time
+from collections.abc import Callable
 from pathlib import Path
 from typing import Any
 
@@ -14,6 +15,10 @@ from torch.utils.data import DataLoader, TensorDataset, WeightedRandomSampler
 from .gradient_penalty import gradient_penalty
 from .instrumentation import RunInstrumentation
 from .validation import ValidationProtocol, evaluate_validation_protocol
+
+# Terme optionnel ajouté à la perte du générateur (point d'extension, ex. plausibilité P3) :
+# (generated, labels) -> (tenseur scalaire différentiable, {nom: valeur à journaliser}).
+GeneratorLossExtra = Callable[[torch.Tensor, torch.Tensor], tuple[torch.Tensor, dict[str, Any]]]
 
 
 def set_seed(seed: int, deterministic: bool = True) -> None:
@@ -229,8 +234,14 @@ def train_wgan_gp(
     artifact_dir: str | Path | None = None,
     run_id: str | None = None,
     validation_protocol: ValidationProtocol | None = None,
+    generator_loss_extra: GeneratorLossExtra | None = None,
 ) -> list[dict[str, Any]]:
     """Entraîne le modèle A et sélectionne ``best.pt`` uniquement sur validation.
+
+    ``generator_loss_extra`` (optionnel) ajoute un terme à la perte du générateur, et
+    seulement à elle : le critique, le budget, la validation et la sélection ne changent
+    pas. Ses détails sont moyennés par update G dans ``training_metrics.json``. Avec
+    ``None`` (défaut), l'entraînement est bit à bit identique au modèle A.
 
     Si ``training.critic_updates_budget`` est nul ou absent, le comportement historique
     par époques est conservé. Sinon, le compteur global du critique s'arrête exactement
@@ -356,12 +367,17 @@ def train_wgan_gp(
         "generator_observations": 0,
     }
     loss_accumulator = dict(empty_loss_accumulator)
+    extra_sums: dict[str, float] = {}
     if resume_from is not None:
         restored_accumulator = state.get("loss_accumulator")
         if isinstance(restored_accumulator, dict):
             for key in empty_loss_accumulator:
                 if key in restored_accumulator:
                     loss_accumulator[key] = restored_accumulator[key]
+            extra_sums = {
+                str(name): float(value)
+                for name, value in restored_accumulator.get("generator_extra_sums", {}).items()
+            }
 
     checkpoint_dir.mkdir(parents=True, exist_ok=True)
     training_metrics_path = checkpoint_dir / "training_metrics.json"
@@ -370,12 +386,12 @@ def train_wgan_gp(
         _atomic_write_json(training_metrics_path, training_history)
 
     def flush_training_losses() -> None:
-        nonlocal loss_accumulator
+        nonlocal loss_accumulator, extra_sums
         critic_observations = int(loss_accumulator["critic_observations"])
         if critic_observations == 0:
             return
         generator_observations = int(loss_accumulator["generator_observations"])
-        training_history.append(
+        record = (
             {
                 "epoch": float(epoch),
                 "critic_updates": critic_updates,
@@ -392,7 +408,11 @@ def train_wgan_gp(
                 "generator_observations": generator_observations,
             }
         )
+        for name, total in extra_sums.items():
+            record[name] = total / generator_observations if generator_observations else None
+        training_history.append(record)
         loss_accumulator = dict(empty_loss_accumulator)
+        extra_sums = {}
         write_training_history()
 
     write_training_history()
@@ -440,7 +460,10 @@ def train_wgan_gp(
                 "critic_updates_budget": critic_budget,
                 "n_critic": n_critic,
             },
-            "loss_accumulator": dict(loss_accumulator),
+            "loss_accumulator": (
+                {**loss_accumulator, "generator_extra_sums": dict(extra_sums)}
+                if generator_loss_extra is not None else dict(loss_accumulator)
+            ),
             "validation_protocol": (
                 validation_protocol.metadata if validation_protocol is not None else None
             ),
@@ -602,6 +625,11 @@ def train_wgan_gp(
                     opt_g.zero_grad(set_to_none=True)
                     generated = generator(torch.randn(batch_size, latent_dim, device=device), labels)
                     generator_loss = -critic(generated, labels).mean()
+                    if generator_loss_extra is not None:
+                        extra, extra_details = generator_loss_extra(generated, labels)
+                        generator_loss = generator_loss + extra
+                        for name, value in extra_details.items():
+                            extra_sums[name] = extra_sums.get(name, 0.0) + float(value)
                     generator_loss.backward()
                     _ensure_finite_gradients(generator, "le générateur")
                     opt_g.step()

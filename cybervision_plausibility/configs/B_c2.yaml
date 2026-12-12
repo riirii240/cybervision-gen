@@ -1,0 +1,10 @@
+# Modèle B sur la config commune C2 de P2 : A-C2 + λ_plaus × pénalité de plausibilité.
+# Même budget (10 000 C / 2 000 G), même validation (seed 20261209, 161/classe), mêmes données.
+# λ est calibré à la tâche 3 (0,03 / 0,1 / 0,3) avec --lambda ; 0,1 = valeur du rapport v1.
+herite_de: cybervision_gan/configs/model_a_calibration_small.yaml
+
+project:
+  name: p3-B-c2
+
+plausibilite:
+  lambda: 0.1

@@ -26,7 +26,7 @@ DATA = RACINE / "cybervision_data"
 sys.path.insert(0, str(DATA))
 from cvgen_data.constraints import check_rows  # noqa: E402  (code de la Personne 1)
 
-SORTIE = Path(__file__).resolve().parent / "resultats"
+SORTIE = Path(__file__).resolve().parent / "resultats" / "v1"
 
 
 def milliers(n: int) -> str:

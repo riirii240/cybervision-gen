@@ -1,0 +1,62 @@
+{
+  "plan": "B",
+  "condition": {
+    "contenu_valeurs_nous": "2489329be5136ee9f44e99ecfb8d1bbc972a440a9157cf64943797608f920926",
+    "contenu_labels_nous": "032d82c9f442cd6bc27eb242a735756efa52c42ec57922f54935fa2e0f8aafb6",
+    "contenu_valeurs_p2": null,
+    "contenu_labels_p2": null,
+    "condition_ordre_seul": "non vérifiée"
+  },
+  "protocole": {
+    "version": 1,
+    "method": "balanced_fixed_per_class",
+    "seed": 20261209,
+    "latent_seed": 20261210,
+    "samples_per_class": 161,
+    "batch_size": 512,
+    "latent_dim": 128,
+    "n_classes": 11,
+    "interval_critic_updates": 1000,
+    "total_selected": 1771,
+    "total_distinct": 1771,
+    "total_repeated": 0,
+    "fingerprint_sha256": "91d9107be13190985efeafb06376cfeb49bb2b1ad07a37f984a58bd403db1028"
+  },
+  "empreinte_validation_p2_attendue": "82563aecd418b50a3a3cc3d971132e3fb4a7ef324d05282bfb079d08931ff3be",
+  "references": [
+    {
+      "checkpoint": "CyberVision_P2_Final/Resultats_Complets_V4/experiments/calibration_10k/calibration_c2/checkpoints/latest.pt",
+      "checkpoint_sha256": "652fabe6e4edf3f02bf6bdd5a2d66cb5aeace7e3772c0df007492893dd378a47",
+      "seed": 42,
+      "critic_updates": 10000,
+      "generator_updates": 2000,
+      "distance_publiee_p2": 0.10477417707443237,
+      "empreinte_validation_p2": "82563aecd418b50a3a3cc3d971132e3fb4a7ef324d05282bfb079d08931ff3be",
+      "val_distribution_distance": 0.10477416962385178,
+      "validation_protocol_sha256": "91d9107be13190985efeafb06376cfeb49bb2b1ad07a37f984a58bd403db1028",
+      "penalite_plausibilite": 0.20627562701702118,
+      "penalite_positivite": 0.0,
+      "penalite_ordre": 0.1063457578420639,
+      "penalite_relation": 0.9114634990692139,
+      "penalite_entier": 0.006078670732676983,
+      "penalite_binaire": 0.007490165065973997
+    },
+    {
+      "checkpoint": "CyberVision_P2_Final/Resultats_Complets_V4/experiments/final_models/c2_seed_43_10k/checkpoints/latest.pt",
+      "checkpoint_sha256": "60082ca7e5f42eec1395bec8d644070be576673601a2f961f17cfd7bd76b8a5c",
+      "seed": 43,
+      "critic_updates": 10000,
+      "generator_updates": 2000,
+      "distance_publiee_p2": 0.11375826597213745,
+      "empreinte_validation_p2": "82563aecd418b50a3a3cc3d971132e3fb4a7ef324d05282bfb079d08931ff3be",
+      "val_distribution_distance": 0.11375824920833111,
+      "validation_protocol_sha256": "91d9107be13190985efeafb06376cfeb49bb2b1ad07a37f984a58bd403db1028",
+      "penalite_plausibilite": 0.22264547646045685,
+      "penalite_positivite": 0.0,
+      "penalite_ordre": 0.13042061030864716,
+      "penalite_relation": 0.9676891565322876,
+      "penalite_entier": 0.006991657428443432,
+      "penalite_binaire": 0.008125978522002697
+    }
+  ]
+}

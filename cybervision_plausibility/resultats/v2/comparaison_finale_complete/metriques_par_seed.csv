@@ -1,0 +1,1809 @@
+modele,seed,classe,metrique,valeur
+A,42,Bot,viol_taux_imposees_144,1
+A,42,Bot,viol_taux_egalites_imposees,0.9946
+A,42,Bot,viol_gt10_egalites_imposees,0.9996
+A,42,Bot,viol_exces_median_egalites_imposees,0.56323139
+A,42,Bot,viol_taux_inegalites_imposees,0.9998
+A,42,Bot,viol_gt10_inegalites_imposees,0.929
+A,42,Bot,viol_exces_median_inegalites_imposees,0.093671537
+A,42,Bot,viol_taux_surveiller,0.6136
+A,42,Bot,viol_gt10_surveiller,0.5808
+A,42,Bot,viol_exces_median_surveiller,1.2080563
+A,42,Bot,viol_taux_surveiller[flow_iat_max<=flow_duration],0.4112
+A,42,Bot,viol_taux_surveiller[bwd_iat_total<=flow_duration],0.3486
+A,42,Bot,iat_taux[flow_iat_max<=flow_duration],0.4112
+A,42,Bot,iat_taux[fwd_iat_total<=flow_duration],0.4012
+A,42,Bot,iat_taux[bwd_iat_total<=flow_duration],0.3486
+A,42,Bot,iat_taux_any,0.6806
+A,42,PortScan,viol_taux_imposees_144,1
+A,42,PortScan,viol_taux_egalites_imposees,0.5816
+A,42,PortScan,viol_gt10_egalites_imposees,0.9902
+A,42,PortScan,viol_exces_median_egalites_imposees,0.51681267
+A,42,PortScan,viol_taux_inegalites_imposees,0.9996
+A,42,PortScan,viol_gt10_inegalites_imposees,0.9916
+A,42,PortScan,viol_exces_median_inegalites_imposees,0.17363542
+A,42,PortScan,viol_taux_surveiller,0.5506
+A,42,PortScan,viol_gt10_surveiller,0.5144
+A,42,PortScan,viol_exces_median_surveiller,1.1456287
+A,42,PortScan,viol_taux_surveiller[flow_iat_max<=flow_duration],0.5404
+A,42,PortScan,viol_taux_surveiller[bwd_iat_total<=flow_duration],0.0424
+A,42,PortScan,iat_taux[flow_iat_max<=flow_duration],0.5404
+A,42,PortScan,iat_taux[fwd_iat_total<=flow_duration],0.3254
+A,42,PortScan,iat_taux[bwd_iat_total<=flow_duration],0.0424
+A,42,PortScan,iat_taux_any,0.6134
+A,42,DoS Slowhttptest,viol_taux_imposees_144,1
+A,42,DoS Slowhttptest,viol_taux_egalites_imposees,0.542
+A,42,DoS Slowhttptest,viol_gt10_egalites_imposees,0.8278
+A,42,DoS Slowhttptest,viol_exces_median_egalites_imposees,0.74312015
+A,42,DoS Slowhttptest,viol_taux_inegalites_imposees,0.9998
+A,42,DoS Slowhttptest,viol_gt10_inegalites_imposees,0.9862
+A,42,DoS Slowhttptest,viol_exces_median_inegalites_imposees,0.24910663
+A,42,DoS Slowhttptest,viol_taux_surveiller,0.5118
+A,42,DoS Slowhttptest,viol_gt10_surveiller,0.4408
+A,42,DoS Slowhttptest,viol_exces_median_surveiller,0.47738934
+A,42,DoS Slowhttptest,viol_taux_surveiller[flow_iat_max<=flow_duration],0.4872
+A,42,DoS Slowhttptest,viol_taux_surveiller[bwd_iat_total<=flow_duration],0.0558
+A,42,DoS Slowhttptest,iat_taux[flow_iat_max<=flow_duration],0.4872
+A,42,DoS Slowhttptest,iat_taux[fwd_iat_total<=flow_duration],0.583
+A,42,DoS Slowhttptest,iat_taux[bwd_iat_total<=flow_duration],0.0558
+A,42,DoS Slowhttptest,iat_taux_any,0.77
+A,42,toutes_classes,viol_taux_imposees_144,1
+A,42,toutes_classes,viol_taux_egalites_imposees,0.74143478
+A,42,toutes_classes,viol_gt10_egalites_imposees,0.93495652
+A,42,toutes_classes,viol_exces_median_egalites_imposees,0.58738819
+A,42,toutes_classes,viol_taux_inegalites_imposees,0.99930435
+A,42,toutes_classes,viol_gt10_inegalites_imposees,0.95830435
+A,42,toutes_classes,viol_exces_median_inegalites_imposees,0.19186146
+A,42,toutes_classes,viol_taux_surveiller,0.54721739
+A,42,toutes_classes,viol_gt10_surveiller,0.50208696
+A,42,toutes_classes,viol_exces_median_surveiller,0.88160787
+A,42,toutes_classes,viol_taux_surveiller[flow_iat_max<=flow_duration],0.43047826
+A,42,toutes_classes,viol_taux_surveiller[bwd_iat_total<=flow_duration],0.18521739
+A,42,toutes_classes,iat_taux[flow_iat_max<=flow_duration],0.43047826
+A,42,toutes_classes,iat_taux[fwd_iat_total<=flow_duration],0.40617391
+A,42,toutes_classes,iat_taux[bwd_iat_total<=flow_duration],0.18521739
+A,42,toutes_classes,iat_taux_any,0.67595652
+A,42,Bot,apres_reparation_taux_imposees_144,0
+A,42,PortScan,apres_reparation_taux_imposees_144,0
+A,42,DoS Slowhttptest,apres_reparation_taux_imposees_144,0
+A,42,Bot,fidelite_rf_avant,0.004
+A,42,Bot,fidelite_rf_naturelle_avant,0
+A,42,Bot,diversite_avant,0.79733819
+A,42,PortScan,fidelite_rf_avant,0.7324
+A,42,PortScan,fidelite_rf_naturelle_avant,0.032
+A,42,PortScan,diversite_avant,0.57992816
+A,42,DoS Slowhttptest,fidelite_rf_avant,0.2602
+A,42,DoS Slowhttptest,fidelite_rf_naturelle_avant,0.012
+A,42,DoS Slowhttptest,diversite_avant,0.56843162
+A,42,Bot,copies_exactes_avant,0
+A,42,Bot,quasi_copies_avant,0
+A,42,Bot,dcr_mediane_avant,1.0307773
+A,42,Bot,wasserstein_avant,0.11831227
+A,42,Bot,ecart_correlations_avant,0.23148224
+A,42,PortScan,copies_exactes_avant,0
+A,42,PortScan,quasi_copies_avant,0
+A,42,PortScan,dcr_mediane_avant,1.2889196
+A,42,PortScan,wasserstein_avant,0.12767293
+A,42,PortScan,ecart_correlations_avant,0.32981856
+A,42,DoS Slowhttptest,copies_exactes_avant,0
+A,42,DoS Slowhttptest,quasi_copies_avant,0
+A,42,DoS Slowhttptest,dcr_mediane_avant,1.3989758
+A,42,DoS Slowhttptest,wasserstein_avant,0.16010268
+A,42,DoS Slowhttptest,ecart_correlations_avant,0.39703991
+A,42,Bot,fidelite_rf_apres,0.005
+A,42,Bot,fidelite_rf_naturelle_apres,0
+A,42,Bot,diversite_apres,0.80825859
+A,42,PortScan,fidelite_rf_apres,0.7324
+A,42,PortScan,fidelite_rf_naturelle_apres,0.031
+A,42,PortScan,diversite_apres,0.60020947
+A,42,DoS Slowhttptest,fidelite_rf_apres,0.268
+A,42,DoS Slowhttptest,fidelite_rf_naturelle_apres,0.0138
+A,42,DoS Slowhttptest,diversite_apres,0.57572532
+A,42,Bot,copies_exactes_apres,0
+A,42,Bot,quasi_copies_apres,0
+A,42,Bot,dcr_mediane_apres,1.0110279
+A,42,Bot,wasserstein_apres,0.11371844
+A,42,Bot,ecart_correlations_apres,0.2343557
+A,42,PortScan,copies_exactes_apres,0
+A,42,PortScan,quasi_copies_apres,0
+A,42,PortScan,dcr_mediane_apres,1.2812183
+A,42,PortScan,wasserstein_apres,0.12671632
+A,42,PortScan,ecart_correlations_apres,0.30690943
+A,42,DoS Slowhttptest,copies_exactes_apres,0
+A,42,DoS Slowhttptest,quasi_copies_apres,0
+A,42,DoS Slowhttptest,dcr_mediane_apres,1.3558155
+A,42,DoS Slowhttptest,wasserstein_apres,0.16040749
+A,42,DoS Slowhttptest,ecart_correlations_apres,0.40818695
+A,42,moyenne_rares,apres_reparation_taux_imposees_144,0
+A,42,moyenne_rares,copies_exactes_apres,0
+A,42,moyenne_rares,copies_exactes_avant,0
+A,42,moyenne_rares,dcr_mediane_apres,1.2160206
+A,42,moyenne_rares,dcr_mediane_avant,1.2395576
+A,42,moyenne_rares,diversite_apres,0.66139779
+A,42,moyenne_rares,diversite_avant,0.64856599
+A,42,moyenne_rares,ecart_correlations_apres,0.31648402
+A,42,moyenne_rares,ecart_correlations_avant,0.3194469
+A,42,moyenne_rares,fidelite_rf_apres,0.33513333
+A,42,moyenne_rares,fidelite_rf_avant,0.3322
+A,42,moyenne_rares,fidelite_rf_naturelle_apres,0.014933333
+A,42,moyenne_rares,fidelite_rf_naturelle_avant,0.014666667
+A,42,moyenne_rares,iat_taux[bwd_iat_total<=flow_duration],0.14893333
+A,42,moyenne_rares,iat_taux[flow_iat_max<=flow_duration],0.4796
+A,42,moyenne_rares,iat_taux[fwd_iat_total<=flow_duration],0.43653333
+A,42,moyenne_rares,iat_taux_any,0.688
+A,42,moyenne_rares,quasi_copies_apres,0
+A,42,moyenne_rares,quasi_copies_avant,0
+A,42,moyenne_rares,viol_exces_median_egalites_imposees,0.6077214
+A,42,moyenne_rares,viol_exces_median_inegalites_imposees,0.17213786
+A,42,moyenne_rares,viol_exces_median_surveiller,0.94369143
+A,42,moyenne_rares,viol_gt10_egalites_imposees,0.9392
+A,42,moyenne_rares,viol_gt10_inegalites_imposees,0.96893333
+A,42,moyenne_rares,viol_gt10_surveiller,0.512
+A,42,moyenne_rares,viol_taux_egalites_imposees,0.70606667
+A,42,moyenne_rares,viol_taux_imposees_144,1
+A,42,moyenne_rares,viol_taux_inegalites_imposees,0.99973333
+A,42,moyenne_rares,viol_taux_surveiller,0.55866667
+A,42,moyenne_rares,viol_taux_surveiller[bwd_iat_total<=flow_duration],0.14893333
+A,42,moyenne_rares,viol_taux_surveiller[flow_iat_max<=flow_duration],0.4796
+A,42,moyenne_rares,wasserstein_apres,0.13361408
+A,42,moyenne_rares,wasserstein_avant,0.13536262
+B,42,Bot,viol_taux_imposees_144,1
+B,42,Bot,viol_taux_egalites_imposees,0.982
+B,42,Bot,viol_gt10_egalites_imposees,0.9932
+B,42,Bot,viol_exces_median_egalites_imposees,0.28415242
+B,42,Bot,viol_taux_inegalites_imposees,0.9796
+B,42,Bot,viol_gt10_inegalites_imposees,0.8802
+B,42,Bot,viol_exces_median_inegalites_imposees,0.19934662
+B,42,Bot,viol_taux_surveiller,0.6444
+B,42,Bot,viol_gt10_surveiller,0.6082
+B,42,Bot,viol_exces_median_surveiller,1.1311636
+B,42,Bot,viol_taux_surveiller[flow_iat_max<=flow_duration],0.3898
+B,42,Bot,viol_taux_surveiller[bwd_iat_total<=flow_duration],0.4134
+B,42,Bot,iat_taux[flow_iat_max<=flow_duration],0.3898
+B,42,Bot,iat_taux[fwd_iat_total<=flow_duration],0.3874
+B,42,Bot,iat_taux[bwd_iat_total<=flow_duration],0.4134
+B,42,Bot,iat_taux_any,0.6996
+B,42,PortScan,viol_taux_imposees_144,1
+B,42,PortScan,viol_taux_egalites_imposees,0.549
+B,42,PortScan,viol_gt10_egalites_imposees,0.9914
+B,42,PortScan,viol_exces_median_egalites_imposees,0.34555818
+B,42,PortScan,viol_taux_inegalites_imposees,0.9998
+B,42,PortScan,viol_gt10_inegalites_imposees,0.9902
+B,42,PortScan,viol_exces_median_inegalites_imposees,0.19930509
+B,42,PortScan,viol_taux_surveiller,0.508
+B,42,PortScan,viol_gt10_surveiller,0.4728
+B,42,PortScan,viol_exces_median_surveiller,0.99751954
+B,42,PortScan,viol_taux_surveiller[flow_iat_max<=flow_duration],0.5038
+B,42,PortScan,viol_taux_surveiller[bwd_iat_total<=flow_duration],0.0192
+B,42,PortScan,iat_taux[flow_iat_max<=flow_duration],0.5038
+B,42,PortScan,iat_taux[fwd_iat_total<=flow_duration],0.3442
+B,42,PortScan,iat_taux[bwd_iat_total<=flow_duration],0.0192
+B,42,PortScan,iat_taux_any,0.6128
+B,42,DoS Slowhttptest,viol_taux_imposees_144,1
+B,42,DoS Slowhttptest,viol_taux_egalites_imposees,0.4392
+B,42,DoS Slowhttptest,viol_gt10_egalites_imposees,0.8942
+B,42,DoS Slowhttptest,viol_exces_median_egalites_imposees,0.47300903
+B,42,DoS Slowhttptest,viol_taux_inegalites_imposees,0.9996
+B,42,DoS Slowhttptest,viol_gt10_inegalites_imposees,0.9714
+B,42,DoS Slowhttptest,viol_exces_median_inegalites_imposees,0.19311376
+B,42,DoS Slowhttptest,viol_taux_surveiller,0.5146
+B,42,DoS Slowhttptest,viol_gt10_surveiller,0.462
+B,42,DoS Slowhttptest,viol_exces_median_surveiller,0.61567944
+B,42,DoS Slowhttptest,viol_taux_surveiller[flow_iat_max<=flow_duration],0.4606
+B,42,DoS Slowhttptest,viol_taux_surveiller[bwd_iat_total<=flow_duration],0.0926
+B,42,DoS Slowhttptest,iat_taux[flow_iat_max<=flow_duration],0.4606
+B,42,DoS Slowhttptest,iat_taux[fwd_iat_total<=flow_duration],0.4962
+B,42,DoS Slowhttptest,iat_taux[bwd_iat_total<=flow_duration],0.0926
+B,42,DoS Slowhttptest,iat_taux_any,0.7276
+B,42,toutes_classes,viol_taux_imposees_144,1
+B,42,toutes_classes,viol_taux_egalites_imposees,0.69052174
+B,42,toutes_classes,viol_gt10_egalites_imposees,0.94604348
+B,42,toutes_classes,viol_exces_median_egalites_imposees,0.31672621
+B,42,toutes_classes,viol_taux_inegalites_imposees,0.99378261
+B,42,toutes_classes,viol_gt10_inegalites_imposees,0.93908696
+B,42,toutes_classes,viol_exces_median_inegalites_imposees,0.20044579
+B,42,toutes_classes,viol_taux_surveiller,0.5323913
+B,42,toutes_classes,viol_gt10_surveiller,0.49086957
+B,42,toutes_classes,viol_exces_median_surveiller,0.90403862
+B,42,toutes_classes,viol_taux_surveiller[flow_iat_max<=flow_duration],0.39678261
+B,42,toutes_classes,viol_taux_surveiller[bwd_iat_total<=flow_duration],0.19621739
+B,42,toutes_classes,iat_taux[flow_iat_max<=flow_duration],0.39678261
+B,42,toutes_classes,iat_taux[fwd_iat_total<=flow_duration],0.38465217
+B,42,toutes_classes,iat_taux[bwd_iat_total<=flow_duration],0.19621739
+B,42,toutes_classes,iat_taux_any,0.65891304
+B,42,Bot,apres_reparation_taux_imposees_144,0
+B,42,PortScan,apres_reparation_taux_imposees_144,0
+B,42,DoS Slowhttptest,apres_reparation_taux_imposees_144,0
+B,42,Bot,fidelite_rf_avant,0.0024
+B,42,Bot,fidelite_rf_naturelle_avant,0
+B,42,Bot,diversite_avant,0.82271314
+B,42,PortScan,fidelite_rf_avant,0.7076
+B,42,PortScan,fidelite_rf_naturelle_avant,0.0272
+B,42,PortScan,diversite_avant,0.61296463
+B,42,DoS Slowhttptest,fidelite_rf_avant,0.1978
+B,42,DoS Slowhttptest,fidelite_rf_naturelle_avant,0.005
+B,42,DoS Slowhttptest,diversite_avant,0.61707693
+B,42,Bot,copies_exactes_avant,0
+B,42,Bot,quasi_copies_avant,0
+B,42,Bot,dcr_mediane_avant,1.060993
+B,42,Bot,wasserstein_avant,0.12166502
+B,42,Bot,ecart_correlations_avant,0.22828627
+B,42,PortScan,copies_exactes_avant,0
+B,42,PortScan,quasi_copies_avant,0
+B,42,PortScan,dcr_mediane_avant,1.3202141
+B,42,PortScan,wasserstein_avant,0.12839215
+B,42,PortScan,ecart_correlations_avant,0.34112239
+B,42,DoS Slowhttptest,copies_exactes_avant,0
+B,42,DoS Slowhttptest,quasi_copies_avant,0
+B,42,DoS Slowhttptest,dcr_mediane_avant,1.470057
+B,42,DoS Slowhttptest,wasserstein_avant,0.15091901
+B,42,DoS Slowhttptest,ecart_correlations_avant,0.36587044
+B,42,Bot,fidelite_rf_apres,0.0024
+B,42,Bot,fidelite_rf_naturelle_apres,0
+B,42,Bot,diversite_apres,0.83348691
+B,42,PortScan,fidelite_rf_apres,0.7052
+B,42,PortScan,fidelite_rf_naturelle_apres,0.0244
+B,42,PortScan,diversite_apres,0.63223982
+B,42,DoS Slowhttptest,fidelite_rf_apres,0.209
+B,42,DoS Slowhttptest,fidelite_rf_naturelle_apres,0.0064
+B,42,DoS Slowhttptest,diversite_apres,0.62196612
+B,42,Bot,copies_exactes_apres,0
+B,42,Bot,quasi_copies_apres,0
+B,42,Bot,dcr_mediane_apres,1.0468431
+B,42,Bot,wasserstein_apres,0.11867583
+B,42,Bot,ecart_correlations_apres,0.23212923
+B,42,PortScan,copies_exactes_apres,0
+B,42,PortScan,quasi_copies_apres,0
+B,42,PortScan,dcr_mediane_apres,1.3064674
+B,42,PortScan,wasserstein_apres,0.12809448
+B,42,PortScan,ecart_correlations_apres,0.33117544
+B,42,DoS Slowhttptest,copies_exactes_apres,0
+B,42,DoS Slowhttptest,quasi_copies_apres,0
+B,42,DoS Slowhttptest,dcr_mediane_apres,1.4075232
+B,42,DoS Slowhttptest,wasserstein_apres,0.15183982
+B,42,DoS Slowhttptest,ecart_correlations_apres,0.38322461
+B,42,moyenne_rares,apres_reparation_taux_imposees_144,0
+B,42,moyenne_rares,copies_exactes_apres,0
+B,42,moyenne_rares,copies_exactes_avant,0
+B,42,moyenne_rares,dcr_mediane_apres,1.2536112
+B,42,moyenne_rares,dcr_mediane_avant,1.2837547
+B,42,moyenne_rares,diversite_apres,0.69589762
+B,42,moyenne_rares,diversite_avant,0.68425157
+B,42,moyenne_rares,ecart_correlations_apres,0.31550976
+B,42,moyenne_rares,ecart_correlations_avant,0.3117597
+B,42,moyenne_rares,fidelite_rf_apres,0.30553333
+B,42,moyenne_rares,fidelite_rf_avant,0.3026
+B,42,moyenne_rares,fidelite_rf_naturelle_apres,0.010266667
+B,42,moyenne_rares,fidelite_rf_naturelle_avant,0.010733333
+B,42,moyenne_rares,iat_taux[bwd_iat_total<=flow_duration],0.17506667
+B,42,moyenne_rares,iat_taux[flow_iat_max<=flow_duration],0.4514
+B,42,moyenne_rares,iat_taux[fwd_iat_total<=flow_duration],0.40926667
+B,42,moyenne_rares,iat_taux_any,0.68
+B,42,moyenne_rares,quasi_copies_apres,0
+B,42,moyenne_rares,quasi_copies_avant,0
+B,42,moyenne_rares,viol_exces_median_egalites_imposees,0.36757321
+B,42,moyenne_rares,viol_exces_median_inegalites_imposees,0.19725516
+B,42,moyenne_rares,viol_exces_median_surveiller,0.91478752
+B,42,moyenne_rares,viol_gt10_egalites_imposees,0.9596
+B,42,moyenne_rares,viol_gt10_inegalites_imposees,0.94726667
+B,42,moyenne_rares,viol_gt10_surveiller,0.51433333
+B,42,moyenne_rares,viol_taux_egalites_imposees,0.65673333
+B,42,moyenne_rares,viol_taux_imposees_144,1
+B,42,moyenne_rares,viol_taux_inegalites_imposees,0.993
+B,42,moyenne_rares,viol_taux_surveiller,0.55566667
+B,42,moyenne_rares,viol_taux_surveiller[bwd_iat_total<=flow_duration],0.17506667
+B,42,moyenne_rares,viol_taux_surveiller[flow_iat_max<=flow_duration],0.4514
+B,42,moyenne_rares,wasserstein_apres,0.13287004
+B,42,moyenne_rares,wasserstein_avant,0.13365873
+C_proj,42,Bot,viol_taux_imposees_144,1
+C_proj,42,Bot,viol_taux_egalites_imposees,0.9902
+C_proj,42,Bot,viol_gt10_egalites_imposees,0.996
+C_proj,42,Bot,viol_exces_median_egalites_imposees,0.34725896
+C_proj,42,Bot,viol_taux_inegalites_imposees,0.9828
+C_proj,42,Bot,viol_gt10_inegalites_imposees,0.8474
+C_proj,42,Bot,viol_exces_median_inegalites_imposees,0.061284064
+C_proj,42,Bot,viol_taux_surveiller,0.4962
+C_proj,42,Bot,viol_gt10_surveiller,0.461
+C_proj,42,Bot,viol_exces_median_surveiller,0.92684388
+C_proj,42,Bot,viol_taux_surveiller[flow_iat_max<=flow_duration],0.2454
+C_proj,42,Bot,viol_taux_surveiller[bwd_iat_total<=flow_duration],0.3016
+C_proj,42,Bot,iat_taux[flow_iat_max<=flow_duration],0.2454
+C_proj,42,Bot,iat_taux[fwd_iat_total<=flow_duration],0.279
+C_proj,42,Bot,iat_taux[bwd_iat_total<=flow_duration],0.3016
+C_proj,42,Bot,iat_taux_any,0.5684
+C_proj,42,PortScan,viol_taux_imposees_144,1
+C_proj,42,PortScan,viol_taux_egalites_imposees,0.6326
+C_proj,42,PortScan,viol_gt10_egalites_imposees,0.99
+C_proj,42,PortScan,viol_exces_median_egalites_imposees,0.38908103
+C_proj,42,PortScan,viol_taux_inegalites_imposees,1
+C_proj,42,PortScan,viol_gt10_inegalites_imposees,0.9888
+C_proj,42,PortScan,viol_exces_median_inegalites_imposees,0.12932423
+C_proj,42,PortScan,viol_taux_surveiller,0.3584
+C_proj,42,PortScan,viol_gt10_surveiller,0.3232
+C_proj,42,PortScan,viol_exces_median_surveiller,0.64991708
+C_proj,42,PortScan,viol_taux_surveiller[flow_iat_max<=flow_duration],0.3574
+C_proj,42,PortScan,viol_taux_surveiller[bwd_iat_total<=flow_duration],0.0026
+C_proj,42,PortScan,iat_taux[flow_iat_max<=flow_duration],0.3574
+C_proj,42,PortScan,iat_taux[fwd_iat_total<=flow_duration],0.3398
+C_proj,42,PortScan,iat_taux[bwd_iat_total<=flow_duration],0.0026
+C_proj,42,PortScan,iat_taux_any,0.567
+C_proj,42,DoS Slowhttptest,viol_taux_imposees_144,1
+C_proj,42,DoS Slowhttptest,viol_taux_egalites_imposees,0.4446
+C_proj,42,DoS Slowhttptest,viol_gt10_egalites_imposees,0.8684
+C_proj,42,DoS Slowhttptest,viol_exces_median_egalites_imposees,0.44387012
+C_proj,42,DoS Slowhttptest,viol_taux_inegalites_imposees,0.9998
+C_proj,42,DoS Slowhttptest,viol_gt10_inegalites_imposees,0.9486
+C_proj,42,DoS Slowhttptest,viol_exces_median_inegalites_imposees,0.20923884
+C_proj,42,DoS Slowhttptest,viol_taux_surveiller,0.4644
+C_proj,42,DoS Slowhttptest,viol_gt10_surveiller,0.394
+C_proj,42,DoS Slowhttptest,viol_exces_median_surveiller,0.39364516
+C_proj,42,DoS Slowhttptest,viol_taux_surveiller[flow_iat_max<=flow_duration],0.4514
+C_proj,42,DoS Slowhttptest,viol_taux_surveiller[bwd_iat_total<=flow_duration],0.0418
+C_proj,42,DoS Slowhttptest,iat_taux[flow_iat_max<=flow_duration],0.4514
+C_proj,42,DoS Slowhttptest,iat_taux[fwd_iat_total<=flow_duration],0.4678
+C_proj,42,DoS Slowhttptest,iat_taux[bwd_iat_total<=flow_duration],0.0418
+C_proj,42,DoS Slowhttptest,iat_taux_any,0.6858
+C_proj,42,toutes_classes,viol_taux_imposees_144,1
+C_proj,42,toutes_classes,viol_taux_egalites_imposees,0.72221739
+C_proj,42,toutes_classes,viol_gt10_egalites_imposees,0.94478261
+C_proj,42,toutes_classes,viol_exces_median_egalites_imposees,0.37499289
+C_proj,42,toutes_classes,viol_taux_inegalites_imposees,0.9943913
+C_proj,42,toutes_classes,viol_gt10_inegalites_imposees,0.92678261
+C_proj,42,toutes_classes,viol_exces_median_inegalites_imposees,0.15612631
+C_proj,42,toutes_classes,viol_taux_surveiller,0.44621739
+C_proj,42,toutes_classes,viol_gt10_surveiller,0.40078261
+C_proj,42,toutes_classes,viol_exces_median_surveiller,0.65041835
+C_proj,42,toutes_classes,viol_taux_surveiller[flow_iat_max<=flow_duration],0.31556522
+C_proj,42,toutes_classes,viol_taux_surveiller[bwd_iat_total<=flow_duration],0.15756522
+C_proj,42,toutes_classes,iat_taux[flow_iat_max<=flow_duration],0.31556522
+C_proj,42,toutes_classes,iat_taux[fwd_iat_total<=flow_duration],0.35091304
+C_proj,42,toutes_classes,iat_taux[bwd_iat_total<=flow_duration],0.15756522
+C_proj,42,toutes_classes,iat_taux_any,0.60043478
+C_proj,42,Bot,apres_reparation_taux_imposees_144,0
+C_proj,42,PortScan,apres_reparation_taux_imposees_144,0
+C_proj,42,DoS Slowhttptest,apres_reparation_taux_imposees_144,0
+C_proj,42,Bot,fidelite_rf_avant,0.0002
+C_proj,42,Bot,fidelite_rf_naturelle_avant,0
+C_proj,42,Bot,diversite_avant,0.77471912
+C_proj,42,PortScan,fidelite_rf_avant,0.7022
+C_proj,42,PortScan,fidelite_rf_naturelle_avant,0.0422
+C_proj,42,PortScan,diversite_avant,0.5741601
+C_proj,42,DoS Slowhttptest,fidelite_rf_avant,0.2662
+C_proj,42,DoS Slowhttptest,fidelite_rf_naturelle_avant,0.0116
+C_proj,42,DoS Slowhttptest,diversite_avant,0.59202123
+C_proj,42,Bot,copies_exactes_avant,0
+C_proj,42,Bot,quasi_copies_avant,0
+C_proj,42,Bot,dcr_mediane_avant,1.077282
+C_proj,42,Bot,wasserstein_avant,0.1304442
+C_proj,42,Bot,ecart_correlations_avant,0.2419199
+C_proj,42,PortScan,copies_exactes_avant,0
+C_proj,42,PortScan,quasi_copies_avant,0
+C_proj,42,PortScan,dcr_mediane_avant,1.3218321
+C_proj,42,PortScan,wasserstein_avant,0.13086309
+C_proj,42,PortScan,ecart_correlations_avant,0.37359167
+C_proj,42,DoS Slowhttptest,copies_exactes_avant,0
+C_proj,42,DoS Slowhttptest,quasi_copies_avant,0
+C_proj,42,DoS Slowhttptest,dcr_mediane_avant,1.3856618
+C_proj,42,DoS Slowhttptest,wasserstein_avant,0.15896841
+C_proj,42,DoS Slowhttptest,ecart_correlations_avant,0.41298158
+C_proj,42,Bot,fidelite_rf_apres,0
+C_proj,42,Bot,fidelite_rf_naturelle_apres,0
+C_proj,42,Bot,diversite_apres,0.78307414
+C_proj,42,PortScan,fidelite_rf_apres,0.701
+C_proj,42,PortScan,fidelite_rf_naturelle_apres,0.035
+C_proj,42,PortScan,diversite_apres,0.60480589
+C_proj,42,DoS Slowhttptest,fidelite_rf_apres,0.284
+C_proj,42,DoS Slowhttptest,fidelite_rf_naturelle_apres,0.019
+C_proj,42,DoS Slowhttptest,diversite_apres,0.59670788
+C_proj,42,Bot,copies_exactes_apres,0
+C_proj,42,Bot,quasi_copies_apres,0
+C_proj,42,Bot,dcr_mediane_apres,1.0664487
+C_proj,42,Bot,wasserstein_apres,0.12703814
+C_proj,42,Bot,ecart_correlations_apres,0.24043627
+C_proj,42,PortScan,copies_exactes_apres,0
+C_proj,42,PortScan,quasi_copies_apres,0
+C_proj,42,PortScan,dcr_mediane_apres,1.3445098
+C_proj,42,PortScan,wasserstein_apres,0.12862938
+C_proj,42,PortScan,ecart_correlations_apres,0.33972431
+C_proj,42,DoS Slowhttptest,copies_exactes_apres,0
+C_proj,42,DoS Slowhttptest,quasi_copies_apres,0
+C_proj,42,DoS Slowhttptest,dcr_mediane_apres,1.3357951
+C_proj,42,DoS Slowhttptest,wasserstein_apres,0.15828199
+C_proj,42,DoS Slowhttptest,ecart_correlations_apres,0.42368364
+C_proj,42,moyenne_rares,apres_reparation_taux_imposees_144,0
+C_proj,42,moyenne_rares,copies_exactes_apres,0
+C_proj,42,moyenne_rares,copies_exactes_avant,0
+C_proj,42,moyenne_rares,dcr_mediane_apres,1.2489179
+C_proj,42,moyenne_rares,dcr_mediane_avant,1.261592
+C_proj,42,moyenne_rares,diversite_apres,0.6615293
+C_proj,42,moyenne_rares,diversite_avant,0.64696681
+C_proj,42,moyenne_rares,ecart_correlations_apres,0.33461474
+C_proj,42,moyenne_rares,ecart_correlations_avant,0.34283105
+C_proj,42,moyenne_rares,fidelite_rf_apres,0.32833333
+C_proj,42,moyenne_rares,fidelite_rf_avant,0.32286667
+C_proj,42,moyenne_rares,fidelite_rf_naturelle_apres,0.018
+C_proj,42,moyenne_rares,fidelite_rf_naturelle_avant,0.017933333
+C_proj,42,moyenne_rares,iat_taux[bwd_iat_total<=flow_duration],0.11533333
+C_proj,42,moyenne_rares,iat_taux[flow_iat_max<=flow_duration],0.3514
+C_proj,42,moyenne_rares,iat_taux[fwd_iat_total<=flow_duration],0.3622
+C_proj,42,moyenne_rares,iat_taux_any,0.60706667
+C_proj,42,moyenne_rares,quasi_copies_apres,0
+C_proj,42,moyenne_rares,quasi_copies_avant,0
+C_proj,42,moyenne_rares,viol_exces_median_egalites_imposees,0.39340337
+C_proj,42,moyenne_rares,viol_exces_median_inegalites_imposees,0.13328238
+C_proj,42,moyenne_rares,viol_exces_median_surveiller,0.65680204
+C_proj,42,moyenne_rares,viol_gt10_egalites_imposees,0.95146667
+C_proj,42,moyenne_rares,viol_gt10_inegalites_imposees,0.92826667
+C_proj,42,moyenne_rares,viol_gt10_surveiller,0.39273333
+C_proj,42,moyenne_rares,viol_taux_egalites_imposees,0.68913333
+C_proj,42,moyenne_rares,viol_taux_imposees_144,1
+C_proj,42,moyenne_rares,viol_taux_inegalites_imposees,0.9942
+C_proj,42,moyenne_rares,viol_taux_surveiller,0.43966667
+C_proj,42,moyenne_rares,viol_taux_surveiller[bwd_iat_total<=flow_duration],0.11533333
+C_proj,42,moyenne_rares,viol_taux_surveiller[flow_iat_max<=flow_duration],0.3514
+C_proj,42,moyenne_rares,wasserstein_apres,0.13798317
+C_proj,42,moyenne_rares,wasserstein_avant,0.1400919
+B_recon,42,Bot,viol_taux_imposees_144,1
+B_recon,42,Bot,viol_taux_egalites_imposees,0
+B_recon,42,Bot,viol_gt10_egalites_imposees,0
+B_recon,42,Bot,viol_exces_median_egalites_imposees,0
+B_recon,42,Bot,viol_taux_inegalites_imposees,0.9946
+B_recon,42,Bot,viol_gt10_inegalites_imposees,0.9304
+B_recon,42,Bot,viol_exces_median_inegalites_imposees,0.15978927
+B_recon,42,Bot,viol_taux_surveiller,0.6088
+B_recon,42,Bot,viol_gt10_surveiller,0.5718
+B_recon,42,Bot,viol_exces_median_surveiller,1.0909382
+B_recon,42,Bot,viol_taux_surveiller[flow_iat_max<=flow_duration],0.3446
+B_recon,42,Bot,viol_taux_surveiller[bwd_iat_total<=flow_duration],0.381
+B_recon,42,Bot,iat_taux[flow_iat_max<=flow_duration],0.3446
+B_recon,42,Bot,iat_taux[fwd_iat_total<=flow_duration],0.4344
+B_recon,42,Bot,iat_taux[bwd_iat_total<=flow_duration],0.381
+B_recon,42,Bot,iat_taux_any,0.6936
+B_recon,42,PortScan,viol_taux_imposees_144,1
+B_recon,42,PortScan,viol_taux_egalites_imposees,0
+B_recon,42,PortScan,viol_gt10_egalites_imposees,0
+B_recon,42,PortScan,viol_exces_median_egalites_imposees,0
+B_recon,42,PortScan,viol_taux_inegalites_imposees,1
+B_recon,42,PortScan,viol_gt10_inegalites_imposees,0.9878
+B_recon,42,PortScan,viol_exces_median_inegalites_imposees,0.21273275
+B_recon,42,PortScan,viol_taux_surveiller,0.4312
+B_recon,42,PortScan,viol_gt10_surveiller,0.3998
+B_recon,42,PortScan,viol_exces_median_surveiller,1.0524275
+B_recon,42,PortScan,viol_taux_surveiller[flow_iat_max<=flow_duration],0.4054
+B_recon,42,PortScan,viol_taux_surveiller[bwd_iat_total<=flow_duration],0.04
+B_recon,42,PortScan,iat_taux[flow_iat_max<=flow_duration],0.4054
+B_recon,42,PortScan,iat_taux[fwd_iat_total<=flow_duration],0.3326
+B_recon,42,PortScan,iat_taux[bwd_iat_total<=flow_duration],0.04
+B_recon,42,PortScan,iat_taux_any,0.5958
+B_recon,42,DoS Slowhttptest,viol_taux_imposees_144,1
+B_recon,42,DoS Slowhttptest,viol_taux_egalites_imposees,0
+B_recon,42,DoS Slowhttptest,viol_gt10_egalites_imposees,0
+B_recon,42,DoS Slowhttptest,viol_exces_median_egalites_imposees,0
+B_recon,42,DoS Slowhttptest,viol_taux_inegalites_imposees,0.9988
+B_recon,42,DoS Slowhttptest,viol_gt10_inegalites_imposees,0.9526
+B_recon,42,DoS Slowhttptest,viol_exces_median_inegalites_imposees,0.12804763
+B_recon,42,DoS Slowhttptest,viol_taux_surveiller,0.3736
+B_recon,42,DoS Slowhttptest,viol_gt10_surveiller,0.3216
+B_recon,42,DoS Slowhttptest,viol_exces_median_surveiller,0.45568815
+B_recon,42,DoS Slowhttptest,viol_taux_surveiller[flow_iat_max<=flow_duration],0.3302
+B_recon,42,DoS Slowhttptest,viol_taux_surveiller[bwd_iat_total<=flow_duration],0.0884
+B_recon,42,DoS Slowhttptest,iat_taux[flow_iat_max<=flow_duration],0.3302
+B_recon,42,DoS Slowhttptest,iat_taux[fwd_iat_total<=flow_duration],0.5324
+B_recon,42,DoS Slowhttptest,iat_taux[bwd_iat_total<=flow_duration],0.0884
+B_recon,42,DoS Slowhttptest,iat_taux_any,0.684
+B_recon,42,toutes_classes,viol_taux_imposees_144,1
+B_recon,42,toutes_classes,viol_taux_egalites_imposees,0
+B_recon,42,toutes_classes,viol_gt10_egalites_imposees,0
+B_recon,42,toutes_classes,viol_exces_median_egalites_imposees,0
+B_recon,42,toutes_classes,viol_taux_inegalites_imposees,0.99782609
+B_recon,42,toutes_classes,viol_gt10_inegalites_imposees,0.9413913
+B_recon,42,toutes_classes,viol_exces_median_inegalites_imposees,0.17527233
+B_recon,42,toutes_classes,viol_taux_surveiller,0.49330435
+B_recon,42,toutes_classes,viol_gt10_surveiller,0.45243478
+B_recon,42,toutes_classes,viol_exces_median_surveiller,0.88996393
+B_recon,42,toutes_classes,viol_taux_surveiller[flow_iat_max<=flow_duration],0.35273913
+B_recon,42,toutes_classes,viol_taux_surveiller[bwd_iat_total<=flow_duration],0.19886957
+B_recon,42,toutes_classes,iat_taux[flow_iat_max<=flow_duration],0.35273913
+B_recon,42,toutes_classes,iat_taux[fwd_iat_total<=flow_duration],0.40282609
+B_recon,42,toutes_classes,iat_taux[bwd_iat_total<=flow_duration],0.19886957
+B_recon,42,toutes_classes,iat_taux_any,0.66530435
+B_recon,42,Bot,apres_reparation_taux_imposees_144,0
+B_recon,42,PortScan,apres_reparation_taux_imposees_144,0
+B_recon,42,DoS Slowhttptest,apres_reparation_taux_imposees_144,0
+B_recon,42,Bot,fidelite_rf_avant,0.0034
+B_recon,42,Bot,fidelite_rf_naturelle_avant,0
+B_recon,42,Bot,diversite_avant,0.83264112
+B_recon,42,PortScan,fidelite_rf_avant,0.7314
+B_recon,42,PortScan,fidelite_rf_naturelle_avant,0.047
+B_recon,42,PortScan,diversite_avant,0.57911664
+B_recon,42,DoS Slowhttptest,fidelite_rf_avant,0.1942
+B_recon,42,DoS Slowhttptest,fidelite_rf_naturelle_avant,0.015
+B_recon,42,DoS Slowhttptest,diversite_avant,0.58297449
+B_recon,42,Bot,copies_exactes_avant,0
+B_recon,42,Bot,quasi_copies_avant,0
+B_recon,42,Bot,dcr_mediane_avant,1.0651877
+B_recon,42,Bot,wasserstein_avant,0.12127568
+B_recon,42,Bot,ecart_correlations_avant,0.212624
+B_recon,42,PortScan,copies_exactes_avant,0
+B_recon,42,PortScan,quasi_copies_avant,0
+B_recon,42,PortScan,dcr_mediane_avant,1.2839916
+B_recon,42,PortScan,wasserstein_avant,0.12479811
+B_recon,42,PortScan,ecart_correlations_avant,0.32701685
+B_recon,42,DoS Slowhttptest,copies_exactes_avant,0
+B_recon,42,DoS Slowhttptest,quasi_copies_avant,0
+B_recon,42,DoS Slowhttptest,dcr_mediane_avant,1.4101193
+B_recon,42,DoS Slowhttptest,wasserstein_avant,0.15649641
+B_recon,42,DoS Slowhttptest,ecart_correlations_avant,0.3947824
+B_recon,42,Bot,fidelite_rf_apres,0.0036
+B_recon,42,Bot,fidelite_rf_naturelle_apres,0
+B_recon,42,Bot,diversite_apres,0.84314162
+B_recon,42,PortScan,fidelite_rf_apres,0.7298
+B_recon,42,PortScan,fidelite_rf_naturelle_apres,0.0518
+B_recon,42,PortScan,diversite_apres,0.59631765
+B_recon,42,DoS Slowhttptest,fidelite_rf_apres,0.2044
+B_recon,42,DoS Slowhttptest,fidelite_rf_naturelle_apres,0.0182
+B_recon,42,DoS Slowhttptest,diversite_apres,0.58871025
+B_recon,42,Bot,copies_exactes_apres,0
+B_recon,42,Bot,quasi_copies_apres,0
+B_recon,42,Bot,dcr_mediane_apres,1.0529704
+B_recon,42,Bot,wasserstein_apres,0.11841306
+B_recon,42,Bot,ecart_correlations_apres,0.21927221
+B_recon,42,PortScan,copies_exactes_apres,0
+B_recon,42,PortScan,quasi_copies_apres,0
+B_recon,42,PortScan,dcr_mediane_apres,1.2716693
+B_recon,42,PortScan,wasserstein_apres,0.12287823
+B_recon,42,PortScan,ecart_correlations_apres,0.3186688
+B_recon,42,DoS Slowhttptest,copies_exactes_apres,0
+B_recon,42,DoS Slowhttptest,quasi_copies_apres,0
+B_recon,42,DoS Slowhttptest,dcr_mediane_apres,1.3602163
+B_recon,42,DoS Slowhttptest,wasserstein_apres,0.15667402
+B_recon,42,DoS Slowhttptest,ecart_correlations_apres,0.40097035
+B_recon,42,Bot,taux_bornes[total_length_of_fwd_packets],0
+B_recon,42,Bot,taux_bornes[total_length_of_bwd_packets],0
+B_recon,42,Bot,taux_bornes[packet_length_variance],0
+B_recon,42,Bot,taux_bornes_max,0
+B_recon,42,PortScan,taux_bornes[total_length_of_fwd_packets],0
+B_recon,42,PortScan,taux_bornes[total_length_of_bwd_packets],0
+B_recon,42,PortScan,taux_bornes[packet_length_variance],0
+B_recon,42,PortScan,taux_bornes_max,0
+B_recon,42,DoS Slowhttptest,taux_bornes[total_length_of_fwd_packets],0
+B_recon,42,DoS Slowhttptest,taux_bornes[total_length_of_bwd_packets],0
+B_recon,42,DoS Slowhttptest,taux_bornes[packet_length_variance],0
+B_recon,42,DoS Slowhttptest,taux_bornes_max,0
+B_recon,42,moyenne_rares,apres_reparation_taux_imposees_144,0
+B_recon,42,moyenne_rares,copies_exactes_apres,0
+B_recon,42,moyenne_rares,copies_exactes_avant,0
+B_recon,42,moyenne_rares,dcr_mediane_apres,1.2282853
+B_recon,42,moyenne_rares,dcr_mediane_avant,1.2530995
+B_recon,42,moyenne_rares,diversite_apres,0.6760565
+B_recon,42,moyenne_rares,diversite_avant,0.66491075
+B_recon,42,moyenne_rares,ecart_correlations_apres,0.31297045
+B_recon,42,moyenne_rares,ecart_correlations_avant,0.31147442
+B_recon,42,moyenne_rares,fidelite_rf_apres,0.3126
+B_recon,42,moyenne_rares,fidelite_rf_avant,0.30966667
+B_recon,42,moyenne_rares,fidelite_rf_naturelle_apres,0.023333333
+B_recon,42,moyenne_rares,fidelite_rf_naturelle_avant,0.020666667
+B_recon,42,moyenne_rares,iat_taux[bwd_iat_total<=flow_duration],0.1698
+B_recon,42,moyenne_rares,iat_taux[flow_iat_max<=flow_duration],0.36006667
+B_recon,42,moyenne_rares,iat_taux[fwd_iat_total<=flow_duration],0.43313333
+B_recon,42,moyenne_rares,iat_taux_any,0.6578
+B_recon,42,moyenne_rares,quasi_copies_apres,0
+B_recon,42,moyenne_rares,quasi_copies_avant,0
+B_recon,42,moyenne_rares,taux_bornes[packet_length_variance],0
+B_recon,42,moyenne_rares,taux_bornes[total_length_of_bwd_packets],0
+B_recon,42,moyenne_rares,taux_bornes[total_length_of_fwd_packets],0
+B_recon,42,moyenne_rares,taux_bornes_max,0
+B_recon,42,moyenne_rares,viol_exces_median_egalites_imposees,0
+B_recon,42,moyenne_rares,viol_exces_median_inegalites_imposees,0.16685655
+B_recon,42,moyenne_rares,viol_exces_median_surveiller,0.86635127
+B_recon,42,moyenne_rares,viol_gt10_egalites_imposees,0
+B_recon,42,moyenne_rares,viol_gt10_inegalites_imposees,0.95693333
+B_recon,42,moyenne_rares,viol_gt10_surveiller,0.43106667
+B_recon,42,moyenne_rares,viol_taux_egalites_imposees,0
+B_recon,42,moyenne_rares,viol_taux_imposees_144,1
+B_recon,42,moyenne_rares,viol_taux_inegalites_imposees,0.9978
+B_recon,42,moyenne_rares,viol_taux_surveiller,0.4712
+B_recon,42,moyenne_rares,viol_taux_surveiller[bwd_iat_total<=flow_duration],0.1698
+B_recon,42,moyenne_rares,viol_taux_surveiller[flow_iat_max<=flow_duration],0.36006667
+B_recon,42,moyenne_rares,wasserstein_apres,0.1326551
+B_recon,42,moyenne_rares,wasserstein_avant,0.13419006
+C_aux_l0p1,42,Bot,viol_taux_imposees_144,1
+C_aux_l0p1,42,Bot,viol_taux_egalites_imposees,0.9824
+C_aux_l0p1,42,Bot,viol_gt10_egalites_imposees,0.9906
+C_aux_l0p1,42,Bot,viol_exces_median_egalites_imposees,0.24721297
+C_aux_l0p1,42,Bot,viol_taux_inegalites_imposees,1
+C_aux_l0p1,42,Bot,viol_gt10_inegalites_imposees,0.8946
+C_aux_l0p1,42,Bot,viol_exces_median_inegalites_imposees,0.033525562
+C_aux_l0p1,42,Bot,viol_taux_surveiller,0.5916
+C_aux_l0p1,42,Bot,viol_gt10_surveiller,0.5554
+C_aux_l0p1,42,Bot,viol_exces_median_surveiller,1.0980237
+C_aux_l0p1,42,Bot,viol_taux_surveiller[flow_iat_max<=flow_duration],0.4538
+C_aux_l0p1,42,Bot,viol_taux_surveiller[bwd_iat_total<=flow_duration],0.2844
+C_aux_l0p1,42,Bot,iat_taux[flow_iat_max<=flow_duration],0.4538
+C_aux_l0p1,42,Bot,iat_taux[fwd_iat_total<=flow_duration],0.4042
+C_aux_l0p1,42,Bot,iat_taux[bwd_iat_total<=flow_duration],0.2844
+C_aux_l0p1,42,Bot,iat_taux_any,0.6796
+C_aux_l0p1,42,PortScan,viol_taux_imposees_144,1
+C_aux_l0p1,42,PortScan,viol_taux_egalites_imposees,0.4486
+C_aux_l0p1,42,PortScan,viol_gt10_egalites_imposees,0.9778
+C_aux_l0p1,42,PortScan,viol_exces_median_egalites_imposees,0.31074012
+C_aux_l0p1,42,PortScan,viol_taux_inegalites_imposees,1
+C_aux_l0p1,42,PortScan,viol_gt10_inegalites_imposees,0.994
+C_aux_l0p1,42,PortScan,viol_exces_median_inegalites_imposees,0.10462202
+C_aux_l0p1,42,PortScan,viol_taux_surveiller,0.5258
+C_aux_l0p1,42,PortScan,viol_gt10_surveiller,0.4882
+C_aux_l0p1,42,PortScan,viol_exces_median_surveiller,1.0606489
+C_aux_l0p1,42,PortScan,viol_taux_surveiller[flow_iat_max<=flow_duration],0.5258
+C_aux_l0p1,42,PortScan,viol_taux_surveiller[bwd_iat_total<=flow_duration],0.002
+C_aux_l0p1,42,PortScan,iat_taux[flow_iat_max<=flow_duration],0.5258
+C_aux_l0p1,42,PortScan,iat_taux[fwd_iat_total<=flow_duration],0.3646
+C_aux_l0p1,42,PortScan,iat_taux[bwd_iat_total<=flow_duration],0.002
+C_aux_l0p1,42,PortScan,iat_taux_any,0.615
+C_aux_l0p1,42,DoS Slowhttptest,viol_taux_imposees_144,1
+C_aux_l0p1,42,DoS Slowhttptest,viol_taux_egalites_imposees,0.5052
+C_aux_l0p1,42,DoS Slowhttptest,viol_gt10_egalites_imposees,0.7956
+C_aux_l0p1,42,DoS Slowhttptest,viol_exces_median_egalites_imposees,0.46109659
+C_aux_l0p1,42,DoS Slowhttptest,viol_taux_inegalites_imposees,0.9998
+C_aux_l0p1,42,DoS Slowhttptest,viol_gt10_inegalites_imposees,0.9892
+C_aux_l0p1,42,DoS Slowhttptest,viol_exces_median_inegalites_imposees,0.18745054
+C_aux_l0p1,42,DoS Slowhttptest,viol_taux_surveiller,0.583
+C_aux_l0p1,42,DoS Slowhttptest,viol_gt10_surveiller,0.5306
+C_aux_l0p1,42,DoS Slowhttptest,viol_exces_median_surveiller,0.73239963
+C_aux_l0p1,42,DoS Slowhttptest,viol_taux_surveiller[flow_iat_max<=flow_duration],0.5598
+C_aux_l0p1,42,DoS Slowhttptest,viol_taux_surveiller[bwd_iat_total<=flow_duration],0.056
+C_aux_l0p1,42,DoS Slowhttptest,iat_taux[flow_iat_max<=flow_duration],0.5598
+C_aux_l0p1,42,DoS Slowhttptest,iat_taux[fwd_iat_total<=flow_duration],0.5322
+C_aux_l0p1,42,DoS Slowhttptest,iat_taux[bwd_iat_total<=flow_duration],0.056
+C_aux_l0p1,42,DoS Slowhttptest,iat_taux_any,0.7804
+C_aux_l0p1,42,toutes_classes,viol_taux_imposees_144,1
+C_aux_l0p1,42,toutes_classes,viol_taux_egalites_imposees,0.69021739
+C_aux_l0p1,42,toutes_classes,viol_gt10_egalites_imposees,0.91213043
+C_aux_l0p1,42,toutes_classes,viol_exces_median_egalites_imposees,0.29613816
+C_aux_l0p1,42,toutes_classes,viol_taux_inegalites_imposees,0.99908696
+C_aux_l0p1,42,toutes_classes,viol_gt10_inegalites_imposees,0.93856522
+C_aux_l0p1,42,toutes_classes,viol_exces_median_inegalites_imposees,0.1324275
+C_aux_l0p1,42,toutes_classes,viol_taux_surveiller,0.53952174
+C_aux_l0p1,42,toutes_classes,viol_gt10_surveiller,0.49865217
+C_aux_l0p1,42,toutes_classes,viol_exces_median_surveiller,0.93203695
+C_aux_l0p1,42,toutes_classes,viol_taux_surveiller[flow_iat_max<=flow_duration],0.42443478
+C_aux_l0p1,42,toutes_classes,viol_taux_surveiller[bwd_iat_total<=flow_duration],0.16452174
+C_aux_l0p1,42,toutes_classes,iat_taux[flow_iat_max<=flow_duration],0.42443478
+C_aux_l0p1,42,toutes_classes,iat_taux[fwd_iat_total<=flow_duration],0.42343478
+C_aux_l0p1,42,toutes_classes,iat_taux[bwd_iat_total<=flow_duration],0.16452174
+C_aux_l0p1,42,toutes_classes,iat_taux_any,0.67630435
+C_aux_l0p1,42,Bot,apres_reparation_taux_imposees_144,0
+C_aux_l0p1,42,PortScan,apres_reparation_taux_imposees_144,0
+C_aux_l0p1,42,DoS Slowhttptest,apres_reparation_taux_imposees_144,0
+C_aux_l0p1,42,Bot,fidelite_rf_avant,0.011
+C_aux_l0p1,42,Bot,fidelite_rf_naturelle_avant,0
+C_aux_l0p1,42,Bot,diversite_avant,0.74866968
+C_aux_l0p1,42,PortScan,fidelite_rf_avant,0.7412
+C_aux_l0p1,42,PortScan,fidelite_rf_naturelle_avant,0.0378
+C_aux_l0p1,42,PortScan,diversite_avant,0.53444916
+C_aux_l0p1,42,DoS Slowhttptest,fidelite_rf_avant,0.0952
+C_aux_l0p1,42,DoS Slowhttptest,fidelite_rf_naturelle_avant,0
+C_aux_l0p1,42,DoS Slowhttptest,diversite_avant,0.65277535
+C_aux_l0p1,42,Bot,copies_exactes_avant,0
+C_aux_l0p1,42,Bot,quasi_copies_avant,0
+C_aux_l0p1,42,Bot,dcr_mediane_avant,0.94073313
+C_aux_l0p1,42,Bot,wasserstein_avant,0.11120567
+C_aux_l0p1,42,Bot,ecart_correlations_avant,0.24709714
+C_aux_l0p1,42,PortScan,copies_exactes_avant,0
+C_aux_l0p1,42,PortScan,quasi_copies_avant,0
+C_aux_l0p1,42,PortScan,dcr_mediane_avant,1.2438614
+C_aux_l0p1,42,PortScan,wasserstein_avant,0.13436865
+C_aux_l0p1,42,PortScan,ecart_correlations_avant,0.37189953
+C_aux_l0p1,42,DoS Slowhttptest,copies_exactes_avant,0
+C_aux_l0p1,42,DoS Slowhttptest,quasi_copies_avant,0
+C_aux_l0p1,42,DoS Slowhttptest,dcr_mediane_avant,1.7103206
+C_aux_l0p1,42,DoS Slowhttptest,wasserstein_avant,0.1463615
+C_aux_l0p1,42,DoS Slowhttptest,ecart_correlations_avant,0.37512884
+C_aux_l0p1,42,Bot,fidelite_rf_apres,0.0122
+C_aux_l0p1,42,Bot,fidelite_rf_naturelle_apres,0
+C_aux_l0p1,42,Bot,diversite_apres,0.76416534
+C_aux_l0p1,42,PortScan,fidelite_rf_apres,0.7406
+C_aux_l0p1,42,PortScan,fidelite_rf_naturelle_apres,0.0418
+C_aux_l0p1,42,PortScan,diversite_apres,0.55948639
+C_aux_l0p1,42,DoS Slowhttptest,fidelite_rf_apres,0.1032
+C_aux_l0p1,42,DoS Slowhttptest,fidelite_rf_naturelle_apres,0
+C_aux_l0p1,42,DoS Slowhttptest,diversite_apres,0.66145617
+C_aux_l0p1,42,Bot,copies_exactes_apres,0
+C_aux_l0p1,42,Bot,quasi_copies_apres,0
+C_aux_l0p1,42,Bot,dcr_mediane_apres,0.92296514
+C_aux_l0p1,42,Bot,wasserstein_apres,0.10567869
+C_aux_l0p1,42,Bot,ecart_correlations_apres,0.2483355
+C_aux_l0p1,42,PortScan,copies_exactes_apres,0
+C_aux_l0p1,42,PortScan,quasi_copies_apres,0
+C_aux_l0p1,42,PortScan,dcr_mediane_apres,1.252413
+C_aux_l0p1,42,PortScan,wasserstein_apres,0.13359504
+C_aux_l0p1,42,PortScan,ecart_correlations_apres,0.36694995
+C_aux_l0p1,42,DoS Slowhttptest,copies_exactes_apres,0
+C_aux_l0p1,42,DoS Slowhttptest,quasi_copies_apres,0
+C_aux_l0p1,42,DoS Slowhttptest,dcr_mediane_apres,1.6460099
+C_aux_l0p1,42,DoS Slowhttptest,wasserstein_apres,0.14349787
+C_aux_l0p1,42,DoS Slowhttptest,ecart_correlations_apres,0.38267447
+C_aux_l0p1,42,moyenne_rares,apres_reparation_taux_imposees_144,0
+C_aux_l0p1,42,moyenne_rares,copies_exactes_apres,0
+C_aux_l0p1,42,moyenne_rares,copies_exactes_avant,0
+C_aux_l0p1,42,moyenne_rares,dcr_mediane_apres,1.273796
+C_aux_l0p1,42,moyenne_rares,dcr_mediane_avant,1.298305
+C_aux_l0p1,42,moyenne_rares,diversite_apres,0.66170263
+C_aux_l0p1,42,moyenne_rares,diversite_avant,0.64529806
+C_aux_l0p1,42,moyenne_rares,ecart_correlations_apres,0.3326533
+C_aux_l0p1,42,moyenne_rares,ecart_correlations_avant,0.33137517
+C_aux_l0p1,42,moyenne_rares,fidelite_rf_apres,0.28533333
+C_aux_l0p1,42,moyenne_rares,fidelite_rf_avant,0.28246667
+C_aux_l0p1,42,moyenne_rares,fidelite_rf_naturelle_apres,0.013933333
+C_aux_l0p1,42,moyenne_rares,fidelite_rf_naturelle_avant,0.0126
+C_aux_l0p1,42,moyenne_rares,iat_taux[bwd_iat_total<=flow_duration],0.11413333
+C_aux_l0p1,42,moyenne_rares,iat_taux[flow_iat_max<=flow_duration],0.51313333
+C_aux_l0p1,42,moyenne_rares,iat_taux[fwd_iat_total<=flow_duration],0.43366667
+C_aux_l0p1,42,moyenne_rares,iat_taux_any,0.69166667
+C_aux_l0p1,42,moyenne_rares,quasi_copies_apres,0
+C_aux_l0p1,42,moyenne_rares,quasi_copies_avant,0
+C_aux_l0p1,42,moyenne_rares,viol_exces_median_egalites_imposees,0.33968322
+C_aux_l0p1,42,moyenne_rares,viol_exces_median_inegalites_imposees,0.10853271
+C_aux_l0p1,42,moyenne_rares,viol_exces_median_surveiller,0.96369074
+C_aux_l0p1,42,moyenne_rares,viol_gt10_egalites_imposees,0.92133333
+C_aux_l0p1,42,moyenne_rares,viol_gt10_inegalites_imposees,0.95926667
+C_aux_l0p1,42,moyenne_rares,viol_gt10_surveiller,0.52473333
+C_aux_l0p1,42,moyenne_rares,viol_taux_egalites_imposees,0.6454
+C_aux_l0p1,42,moyenne_rares,viol_taux_imposees_144,1
+C_aux_l0p1,42,moyenne_rares,viol_taux_inegalites_imposees,0.99993333
+C_aux_l0p1,42,moyenne_rares,viol_taux_surveiller,0.5668
+C_aux_l0p1,42,moyenne_rares,viol_taux_surveiller[bwd_iat_total<=flow_duration],0.11413333
+C_aux_l0p1,42,moyenne_rares,viol_taux_surveiller[flow_iat_max<=flow_duration],0.51313333
+C_aux_l0p1,42,moyenne_rares,wasserstein_apres,0.12759053
+C_aux_l0p1,42,moyenne_rares,wasserstein_avant,0.13064528
+C_aux_l0p5,42,Bot,viol_taux_imposees_144,1
+C_aux_l0p5,42,Bot,viol_taux_egalites_imposees,0.9878
+C_aux_l0p5,42,Bot,viol_gt10_egalites_imposees,0.9962
+C_aux_l0p5,42,Bot,viol_exces_median_egalites_imposees,0.31958441
+C_aux_l0p5,42,Bot,viol_taux_inegalites_imposees,0.9946
+C_aux_l0p5,42,Bot,viol_gt10_inegalites_imposees,0.9144
+C_aux_l0p5,42,Bot,viol_exces_median_inegalites_imposees,0.12900378
+C_aux_l0p5,42,Bot,viol_taux_surveiller,0.7538
+C_aux_l0p5,42,Bot,viol_gt10_surveiller,0.7322
+C_aux_l0p5,42,Bot,viol_exces_median_surveiller,2.3255169
+C_aux_l0p5,42,Bot,viol_taux_surveiller[flow_iat_max<=flow_duration],0.6092
+C_aux_l0p5,42,Bot,viol_taux_surveiller[bwd_iat_total<=flow_duration],0.4794
+C_aux_l0p5,42,Bot,iat_taux[flow_iat_max<=flow_duration],0.6092
+C_aux_l0p5,42,Bot,iat_taux[fwd_iat_total<=flow_duration],0.2978
+C_aux_l0p5,42,Bot,iat_taux[bwd_iat_total<=flow_duration],0.4794
+C_aux_l0p5,42,Bot,iat_taux_any,0.7728
+C_aux_l0p5,42,PortScan,viol_taux_imposees_144,1
+C_aux_l0p5,42,PortScan,viol_taux_egalites_imposees,0.395
+C_aux_l0p5,42,PortScan,viol_gt10_egalites_imposees,0.9664
+C_aux_l0p5,42,PortScan,viol_exces_median_egalites_imposees,0.33036521
+C_aux_l0p5,42,PortScan,viol_taux_inegalites_imposees,1
+C_aux_l0p5,42,PortScan,viol_gt10_inegalites_imposees,0.9956
+C_aux_l0p5,42,PortScan,viol_exces_median_inegalites_imposees,0.16584815
+C_aux_l0p5,42,PortScan,viol_taux_surveiller,0.4638
+C_aux_l0p5,42,PortScan,viol_gt10_surveiller,0.4272
+C_aux_l0p5,42,PortScan,viol_exces_median_surveiller,1.0520528
+C_aux_l0p5,42,PortScan,viol_taux_surveiller[flow_iat_max<=flow_duration],0.4638
+C_aux_l0p5,42,PortScan,viol_taux_surveiller[bwd_iat_total<=flow_duration],0
+C_aux_l0p5,42,PortScan,iat_taux[flow_iat_max<=flow_duration],0.4638
+C_aux_l0p5,42,PortScan,iat_taux[fwd_iat_total<=flow_duration],0.266
+C_aux_l0p5,42,PortScan,iat_taux[bwd_iat_total<=flow_duration],0
+C_aux_l0p5,42,PortScan,iat_taux_any,0.5366
+C_aux_l0p5,42,DoS Slowhttptest,viol_taux_imposees_144,1
+C_aux_l0p5,42,DoS Slowhttptest,viol_taux_egalites_imposees,0.588
+C_aux_l0p5,42,DoS Slowhttptest,viol_gt10_egalites_imposees,0.8574
+C_aux_l0p5,42,DoS Slowhttptest,viol_exces_median_egalites_imposees,0.53410431
+C_aux_l0p5,42,DoS Slowhttptest,viol_taux_inegalites_imposees,0.9998
+C_aux_l0p5,42,DoS Slowhttptest,viol_gt10_inegalites_imposees,0.9982
+C_aux_l0p5,42,DoS Slowhttptest,viol_exces_median_inegalites_imposees,0.27940061
+C_aux_l0p5,42,DoS Slowhttptest,viol_taux_surveiller,0.7756
+C_aux_l0p5,42,DoS Slowhttptest,viol_gt10_surveiller,0.7254
+C_aux_l0p5,42,DoS Slowhttptest,viol_exces_median_surveiller,0.78075805
+C_aux_l0p5,42,DoS Slowhttptest,viol_taux_surveiller[flow_iat_max<=flow_duration],0.7756
+C_aux_l0p5,42,DoS Slowhttptest,viol_taux_surveiller[bwd_iat_total<=flow_duration],0.0082
+C_aux_l0p5,42,DoS Slowhttptest,iat_taux[flow_iat_max<=flow_duration],0.7756
+C_aux_l0p5,42,DoS Slowhttptest,iat_taux[fwd_iat_total<=flow_duration],0.5154
+C_aux_l0p5,42,DoS Slowhttptest,iat_taux[bwd_iat_total<=flow_duration],0.0082
+C_aux_l0p5,42,DoS Slowhttptest,iat_taux_any,0.8312
+C_aux_l0p5,42,toutes_classes,viol_taux_imposees_144,1
+C_aux_l0p5,42,toutes_classes,viol_taux_egalites_imposees,0.71530435
+C_aux_l0p5,42,toutes_classes,viol_gt10_egalites_imposees,0.93547826
+C_aux_l0p5,42,toutes_classes,viol_exces_median_egalites_imposees,0.3562018
+C_aux_l0p5,42,toutes_classes,viol_taux_inegalites_imposees,0.9953913
+C_aux_l0p5,42,toutes_classes,viol_gt10_inegalites_imposees,0.96186957
+C_aux_l0p5,42,toutes_classes,viol_exces_median_inegalites_imposees,0.20995777
+C_aux_l0p5,42,toutes_classes,viol_taux_surveiller,0.5643913
+C_aux_l0p5,42,toutes_classes,viol_gt10_surveiller,0.53052174
+C_aux_l0p5,42,toutes_classes,viol_exces_median_surveiller,1.2127694
+C_aux_l0p5,42,toutes_classes,viol_taux_surveiller[flow_iat_max<=flow_duration],0.49117391
+C_aux_l0p5,42,toutes_classes,viol_taux_surveiller[bwd_iat_total<=flow_duration],0.16291304
+C_aux_l0p5,42,toutes_classes,iat_taux[flow_iat_max<=flow_duration],0.49117391
+C_aux_l0p5,42,toutes_classes,iat_taux[fwd_iat_total<=flow_duration],0.36269565
+C_aux_l0p5,42,toutes_classes,iat_taux[bwd_iat_total<=flow_duration],0.16291304
+C_aux_l0p5,42,toutes_classes,iat_taux_any,0.66017391
+C_aux_l0p5,42,Bot,apres_reparation_taux_imposees_144,0
+C_aux_l0p5,42,PortScan,apres_reparation_taux_imposees_144,0
+C_aux_l0p5,42,DoS Slowhttptest,apres_reparation_taux_imposees_144,0
+C_aux_l0p5,42,Bot,fidelite_rf_avant,0.0008
+C_aux_l0p5,42,Bot,fidelite_rf_naturelle_avant,0
+C_aux_l0p5,42,Bot,diversite_avant,0.77721655
+C_aux_l0p5,42,PortScan,fidelite_rf_avant,0.8178
+C_aux_l0p5,42,PortScan,fidelite_rf_naturelle_avant,0.011
+C_aux_l0p5,42,PortScan,diversite_avant,0.49741757
+C_aux_l0p5,42,DoS Slowhttptest,fidelite_rf_avant,0.1768
+C_aux_l0p5,42,DoS Slowhttptest,fidelite_rf_naturelle_avant,0
+C_aux_l0p5,42,DoS Slowhttptest,diversite_avant,0.60223687
+C_aux_l0p5,42,Bot,copies_exactes_avant,0
+C_aux_l0p5,42,Bot,quasi_copies_avant,0
+C_aux_l0p5,42,Bot,dcr_mediane_avant,1.127544
+C_aux_l0p5,42,Bot,wasserstein_avant,0.12183244
+C_aux_l0p5,42,Bot,ecart_correlations_avant,0.274603
+C_aux_l0p5,42,PortScan,copies_exactes_avant,0
+C_aux_l0p5,42,PortScan,quasi_copies_avant,0
+C_aux_l0p5,42,PortScan,dcr_mediane_avant,1.2662752
+C_aux_l0p5,42,PortScan,wasserstein_avant,0.15510588
+C_aux_l0p5,42,PortScan,ecart_correlations_avant,0.40074815
+C_aux_l0p5,42,DoS Slowhttptest,copies_exactes_avant,0
+C_aux_l0p5,42,DoS Slowhttptest,quasi_copies_avant,0
+C_aux_l0p5,42,DoS Slowhttptest,dcr_mediane_avant,2.1050931
+C_aux_l0p5,42,DoS Slowhttptest,wasserstein_avant,0.17085049
+C_aux_l0p5,42,DoS Slowhttptest,ecart_correlations_avant,0.38871215
+C_aux_l0p5,42,Bot,fidelite_rf_apres,0.0022
+C_aux_l0p5,42,Bot,fidelite_rf_naturelle_apres,0
+C_aux_l0p5,42,Bot,diversite_apres,0.7839762
+C_aux_l0p5,42,PortScan,fidelite_rf_apres,0.8182
+C_aux_l0p5,42,PortScan,fidelite_rf_naturelle_apres,0.0152
+C_aux_l0p5,42,PortScan,diversite_apres,0.49505833
+C_aux_l0p5,42,DoS Slowhttptest,fidelite_rf_apres,0.1838
+C_aux_l0p5,42,DoS Slowhttptest,fidelite_rf_naturelle_apres,0
+C_aux_l0p5,42,DoS Slowhttptest,diversite_apres,0.60276693
+C_aux_l0p5,42,Bot,copies_exactes_apres,0
+C_aux_l0p5,42,Bot,quasi_copies_apres,0
+C_aux_l0p5,42,Bot,dcr_mediane_apres,1.0878922
+C_aux_l0p5,42,Bot,wasserstein_apres,0.11087992
+C_aux_l0p5,42,Bot,ecart_correlations_apres,0.26401106
+C_aux_l0p5,42,PortScan,copies_exactes_apres,0
+C_aux_l0p5,42,PortScan,quasi_copies_apres,0
+C_aux_l0p5,42,PortScan,dcr_mediane_apres,1.2424955
+C_aux_l0p5,42,PortScan,wasserstein_apres,0.15052265
+C_aux_l0p5,42,PortScan,ecart_correlations_apres,0.35622547
+C_aux_l0p5,42,DoS Slowhttptest,copies_exactes_apres,0
+C_aux_l0p5,42,DoS Slowhttptest,quasi_copies_apres,0
+C_aux_l0p5,42,DoS Slowhttptest,dcr_mediane_apres,2.0853907
+C_aux_l0p5,42,DoS Slowhttptest,wasserstein_apres,0.16523446
+C_aux_l0p5,42,DoS Slowhttptest,ecart_correlations_apres,0.37898421
+C_aux_l0p5,42,moyenne_rares,apres_reparation_taux_imposees_144,0
+C_aux_l0p5,42,moyenne_rares,copies_exactes_apres,0
+C_aux_l0p5,42,moyenne_rares,copies_exactes_avant,0
+C_aux_l0p5,42,moyenne_rares,dcr_mediane_apres,1.4719262
+C_aux_l0p5,42,moyenne_rares,dcr_mediane_avant,1.4996374
+C_aux_l0p5,42,moyenne_rares,diversite_apres,0.62726715
+C_aux_l0p5,42,moyenne_rares,diversite_avant,0.62562366
+C_aux_l0p5,42,moyenne_rares,ecart_correlations_apres,0.33307358
+C_aux_l0p5,42,moyenne_rares,ecart_correlations_avant,0.35468777
+C_aux_l0p5,42,moyenne_rares,fidelite_rf_apres,0.33473333
+C_aux_l0p5,42,moyenne_rares,fidelite_rf_avant,0.3318
+C_aux_l0p5,42,moyenne_rares,fidelite_rf_naturelle_apres,0.0050666667
+C_aux_l0p5,42,moyenne_rares,fidelite_rf_naturelle_avant,0.0036666667
+C_aux_l0p5,42,moyenne_rares,iat_taux[bwd_iat_total<=flow_duration],0.16253333
+C_aux_l0p5,42,moyenne_rares,iat_taux[flow_iat_max<=flow_duration],0.6162
+C_aux_l0p5,42,moyenne_rares,iat_taux[fwd_iat_total<=flow_duration],0.35973333
+C_aux_l0p5,42,moyenne_rares,iat_taux_any,0.71353333
+C_aux_l0p5,42,moyenne_rares,quasi_copies_apres,0
+C_aux_l0p5,42,moyenne_rares,quasi_copies_avant,0
+C_aux_l0p5,42,moyenne_rares,viol_exces_median_egalites_imposees,0.39468464
+C_aux_l0p5,42,moyenne_rares,viol_exces_median_inegalites_imposees,0.19141751
+C_aux_l0p5,42,moyenne_rares,viol_exces_median_surveiller,1.3861093
+C_aux_l0p5,42,moyenne_rares,viol_gt10_egalites_imposees,0.94
+C_aux_l0p5,42,moyenne_rares,viol_gt10_inegalites_imposees,0.9694
+C_aux_l0p5,42,moyenne_rares,viol_gt10_surveiller,0.62826667
+C_aux_l0p5,42,moyenne_rares,viol_taux_egalites_imposees,0.65693333
+C_aux_l0p5,42,moyenne_rares,viol_taux_imposees_144,1
+C_aux_l0p5,42,moyenne_rares,viol_taux_inegalites_imposees,0.99813333
+C_aux_l0p5,42,moyenne_rares,viol_taux_surveiller,0.6644
+C_aux_l0p5,42,moyenne_rares,viol_taux_surveiller[bwd_iat_total<=flow_duration],0.16253333
+C_aux_l0p5,42,moyenne_rares,viol_taux_surveiller[flow_iat_max<=flow_duration],0.6162
+C_aux_l0p5,42,moyenne_rares,wasserstein_apres,0.14221234
+C_aux_l0p5,42,moyenne_rares,wasserstein_avant,0.14926294
+C_aux_l1p0,42,Bot,viol_taux_imposees_144,1
+C_aux_l1p0,42,Bot,viol_taux_egalites_imposees,0.9878
+C_aux_l1p0,42,Bot,viol_gt10_egalites_imposees,0.9944
+C_aux_l1p0,42,Bot,viol_exces_median_egalites_imposees,0.36057766
+C_aux_l1p0,42,Bot,viol_taux_inegalites_imposees,0.9998
+C_aux_l1p0,42,Bot,viol_gt10_inegalites_imposees,0.9786
+C_aux_l1p0,42,Bot,viol_exces_median_inegalites_imposees,0.22014144
+C_aux_l1p0,42,Bot,viol_taux_surveiller,0.6126
+C_aux_l1p0,42,Bot,viol_gt10_surveiller,0.5932
+C_aux_l1p0,42,Bot,viol_exces_median_surveiller,2.4304151
+C_aux_l1p0,42,Bot,viol_taux_surveiller[flow_iat_max<=flow_duration],0.4764
+C_aux_l1p0,42,Bot,viol_taux_surveiller[bwd_iat_total<=flow_duration],0.4146
+C_aux_l1p0,42,Bot,iat_taux[flow_iat_max<=flow_duration],0.4764
+C_aux_l1p0,42,Bot,iat_taux[fwd_iat_total<=flow_duration],0.2134
+C_aux_l1p0,42,Bot,iat_taux[bwd_iat_total<=flow_duration],0.4146
+C_aux_l1p0,42,Bot,iat_taux_any,0.6394
+C_aux_l1p0,42,PortScan,viol_taux_imposees_144,1
+C_aux_l1p0,42,PortScan,viol_taux_egalites_imposees,0.5174
+C_aux_l1p0,42,PortScan,viol_gt10_egalites_imposees,0.9822
+C_aux_l1p0,42,PortScan,viol_exces_median_egalites_imposees,0.33816035
+C_aux_l1p0,42,PortScan,viol_taux_inegalites_imposees,1
+C_aux_l1p0,42,PortScan,viol_gt10_inegalites_imposees,0.9652
+C_aux_l1p0,42,PortScan,viol_exces_median_inegalites_imposees,0.10044708
+C_aux_l1p0,42,PortScan,viol_taux_surveiller,0.4502
+C_aux_l1p0,42,PortScan,viol_gt10_surveiller,0.4282
+C_aux_l1p0,42,PortScan,viol_exces_median_surveiller,1.5491283
+C_aux_l1p0,42,PortScan,viol_taux_surveiller[flow_iat_max<=flow_duration],0.4502
+C_aux_l1p0,42,PortScan,viol_taux_surveiller[bwd_iat_total<=flow_duration],0
+C_aux_l1p0,42,PortScan,iat_taux[flow_iat_max<=flow_duration],0.4502
+C_aux_l1p0,42,PortScan,iat_taux[fwd_iat_total<=flow_duration],0.2858
+C_aux_l1p0,42,PortScan,iat_taux[bwd_iat_total<=flow_duration],0
+C_aux_l1p0,42,PortScan,iat_taux_any,0.5172
+C_aux_l1p0,42,DoS Slowhttptest,viol_taux_imposees_144,1
+C_aux_l1p0,42,DoS Slowhttptest,viol_taux_egalites_imposees,0.6604
+C_aux_l1p0,42,DoS Slowhttptest,viol_gt10_egalites_imposees,0.9526
+C_aux_l1p0,42,DoS Slowhttptest,viol_exces_median_egalites_imposees,0.5774865
+C_aux_l1p0,42,DoS Slowhttptest,viol_taux_inegalites_imposees,0.9998
+C_aux_l1p0,42,DoS Slowhttptest,viol_gt10_inegalites_imposees,0.9998
+C_aux_l1p0,42,DoS Slowhttptest,viol_exces_median_inegalites_imposees,0.40987578
+C_aux_l1p0,42,DoS Slowhttptest,viol_taux_surveiller,0.6938
+C_aux_l1p0,42,DoS Slowhttptest,viol_gt10_surveiller,0.6112
+C_aux_l1p0,42,DoS Slowhttptest,viol_exces_median_surveiller,0.40280007
+C_aux_l1p0,42,DoS Slowhttptest,viol_taux_surveiller[flow_iat_max<=flow_duration],0.6938
+C_aux_l1p0,42,DoS Slowhttptest,viol_taux_surveiller[bwd_iat_total<=flow_duration],0
+C_aux_l1p0,42,DoS Slowhttptest,iat_taux[flow_iat_max<=flow_duration],0.6938
+C_aux_l1p0,42,DoS Slowhttptest,iat_taux[fwd_iat_total<=flow_duration],0.4542
+C_aux_l1p0,42,DoS Slowhttptest,iat_taux[bwd_iat_total<=flow_duration],0
+C_aux_l1p0,42,DoS Slowhttptest,iat_taux_any,0.7452
+C_aux_l1p0,42,toutes_classes,viol_taux_imposees_144,1
+C_aux_l1p0,42,toutes_classes,viol_taux_egalites_imposees,0.77082609
+C_aux_l1p0,42,toutes_classes,viol_gt10_egalites_imposees,0.97143478
+C_aux_l1p0,42,toutes_classes,viol_exces_median_egalites_imposees,0.38538768
+C_aux_l1p0,42,toutes_classes,viol_taux_inegalites_imposees,0.99926087
+C_aux_l1p0,42,toutes_classes,viol_gt10_inegalites_imposees,0.98095652
+C_aux_l1p0,42,toutes_classes,viol_exces_median_inegalites_imposees,0.25785512
+C_aux_l1p0,42,toutes_classes,viol_taux_surveiller,0.55743478
+C_aux_l1p0,42,toutes_classes,viol_gt10_surveiller,0.51895652
+C_aux_l1p0,42,toutes_classes,viol_exces_median_surveiller,1.1181877
+C_aux_l1p0,42,toutes_classes,viol_taux_surveiller[flow_iat_max<=flow_duration],0.51491304
+C_aux_l1p0,42,toutes_classes,viol_taux_surveiller[bwd_iat_total<=flow_duration],0.14104348
+C_aux_l1p0,42,toutes_classes,iat_taux[flow_iat_max<=flow_duration],0.51491304
+C_aux_l1p0,42,toutes_classes,iat_taux[fwd_iat_total<=flow_duration],0.36465217
+C_aux_l1p0,42,toutes_classes,iat_taux[bwd_iat_total<=flow_duration],0.14104348
+C_aux_l1p0,42,toutes_classes,iat_taux_any,0.62656522
+C_aux_l1p0,42,Bot,apres_reparation_taux_imposees_144,0
+C_aux_l1p0,42,PortScan,apres_reparation_taux_imposees_144,0
+C_aux_l1p0,42,DoS Slowhttptest,apres_reparation_taux_imposees_144,0
+C_aux_l1p0,42,Bot,fidelite_rf_avant,0.0046
+C_aux_l1p0,42,Bot,fidelite_rf_naturelle_avant,0
+C_aux_l1p0,42,Bot,diversite_avant,0.86896086
+C_aux_l1p0,42,PortScan,fidelite_rf_avant,0.7876
+C_aux_l1p0,42,PortScan,fidelite_rf_naturelle_avant,0.002
+C_aux_l1p0,42,PortScan,diversite_avant,0.5367226
+C_aux_l1p0,42,DoS Slowhttptest,fidelite_rf_avant,0.2334
+C_aux_l1p0,42,DoS Slowhttptest,fidelite_rf_naturelle_avant,0
+C_aux_l1p0,42,DoS Slowhttptest,diversite_avant,0.51559794
+C_aux_l1p0,42,Bot,copies_exactes_avant,0
+C_aux_l1p0,42,Bot,quasi_copies_avant,0
+C_aux_l1p0,42,Bot,dcr_mediane_avant,1.4453998
+C_aux_l1p0,42,Bot,wasserstein_avant,0.13218806
+C_aux_l1p0,42,Bot,ecart_correlations_avant,0.30830788
+C_aux_l1p0,42,PortScan,copies_exactes_avant,0
+C_aux_l1p0,42,PortScan,quasi_copies_avant,0
+C_aux_l1p0,42,PortScan,dcr_mediane_avant,1.3047179
+C_aux_l1p0,42,PortScan,wasserstein_avant,0.16844643
+C_aux_l1p0,42,PortScan,ecart_correlations_avant,0.38811208
+C_aux_l1p0,42,DoS Slowhttptest,copies_exactes_avant,0
+C_aux_l1p0,42,DoS Slowhttptest,quasi_copies_avant,0
+C_aux_l1p0,42,DoS Slowhttptest,dcr_mediane_avant,2.2300385
+C_aux_l1p0,42,DoS Slowhttptest,wasserstein_avant,0.19789717
+C_aux_l1p0,42,DoS Slowhttptest,ecart_correlations_avant,0.36736583
+C_aux_l1p0,42,Bot,fidelite_rf_apres,0.0062
+C_aux_l1p0,42,Bot,fidelite_rf_naturelle_apres,0
+C_aux_l1p0,42,Bot,diversite_apres,0.86398357
+C_aux_l1p0,42,PortScan,fidelite_rf_apres,0.7912
+C_aux_l1p0,42,PortScan,fidelite_rf_naturelle_apres,0.0038
+C_aux_l1p0,42,PortScan,diversite_apres,0.52876329
+C_aux_l1p0,42,DoS Slowhttptest,fidelite_rf_apres,0.242
+C_aux_l1p0,42,DoS Slowhttptest,fidelite_rf_naturelle_apres,0
+C_aux_l1p0,42,DoS Slowhttptest,diversite_apres,0.51381135
+C_aux_l1p0,42,Bot,copies_exactes_apres,0
+C_aux_l1p0,42,Bot,quasi_copies_apres,0
+C_aux_l1p0,42,Bot,dcr_mediane_apres,1.3518642
+C_aux_l1p0,42,Bot,wasserstein_apres,0.11734861
+C_aux_l1p0,42,Bot,ecart_correlations_apres,0.27906438
+C_aux_l1p0,42,PortScan,copies_exactes_apres,0
+C_aux_l1p0,42,PortScan,quasi_copies_apres,0
+C_aux_l1p0,42,PortScan,dcr_mediane_apres,1.2611691
+C_aux_l1p0,42,PortScan,wasserstein_apres,0.16321992
+C_aux_l1p0,42,PortScan,ecart_correlations_apres,0.33925382
+C_aux_l1p0,42,DoS Slowhttptest,copies_exactes_apres,0
+C_aux_l1p0,42,DoS Slowhttptest,quasi_copies_apres,0
+C_aux_l1p0,42,DoS Slowhttptest,dcr_mediane_apres,2.265985
+C_aux_l1p0,42,DoS Slowhttptest,wasserstein_apres,0.19216268
+C_aux_l1p0,42,DoS Slowhttptest,ecart_correlations_apres,0.35329869
+C_aux_l1p0,42,moyenne_rares,apres_reparation_taux_imposees_144,0
+C_aux_l1p0,42,moyenne_rares,copies_exactes_apres,0
+C_aux_l1p0,42,moyenne_rares,copies_exactes_avant,0
+C_aux_l1p0,42,moyenne_rares,dcr_mediane_apres,1.6263394
+C_aux_l1p0,42,moyenne_rares,dcr_mediane_avant,1.6600521
+C_aux_l1p0,42,moyenne_rares,diversite_apres,0.63551941
+C_aux_l1p0,42,moyenne_rares,diversite_avant,0.64042713
+C_aux_l1p0,42,moyenne_rares,ecart_correlations_apres,0.3238723
+C_aux_l1p0,42,moyenne_rares,ecart_correlations_avant,0.35459526
+C_aux_l1p0,42,moyenne_rares,fidelite_rf_apres,0.34646667
+C_aux_l1p0,42,moyenne_rares,fidelite_rf_avant,0.34186667
+C_aux_l1p0,42,moyenne_rares,fidelite_rf_naturelle_apres,0.0012666667
+C_aux_l1p0,42,moyenne_rares,fidelite_rf_naturelle_avant,0.00066666667
+C_aux_l1p0,42,moyenne_rares,iat_taux[bwd_iat_total<=flow_duration],0.1382
+C_aux_l1p0,42,moyenne_rares,iat_taux[flow_iat_max<=flow_duration],0.54013333
+C_aux_l1p0,42,moyenne_rares,iat_taux[fwd_iat_total<=flow_duration],0.3178
+C_aux_l1p0,42,moyenne_rares,iat_taux_any,0.63393333
+C_aux_l1p0,42,moyenne_rares,quasi_copies_apres,0
+C_aux_l1p0,42,moyenne_rares,quasi_copies_avant,0
+C_aux_l1p0,42,moyenne_rares,viol_exces_median_egalites_imposees,0.42540817
+C_aux_l1p0,42,moyenne_rares,viol_exces_median_inegalites_imposees,0.2434881
+C_aux_l1p0,42,moyenne_rares,viol_exces_median_surveiller,1.4607812
+C_aux_l1p0,42,moyenne_rares,viol_gt10_egalites_imposees,0.9764
+C_aux_l1p0,42,moyenne_rares,viol_gt10_inegalites_imposees,0.9812
+C_aux_l1p0,42,moyenne_rares,viol_gt10_surveiller,0.5442
+C_aux_l1p0,42,moyenne_rares,viol_taux_egalites_imposees,0.72186667
+C_aux_l1p0,42,moyenne_rares,viol_taux_imposees_144,1
+C_aux_l1p0,42,moyenne_rares,viol_taux_inegalites_imposees,0.99986667
+C_aux_l1p0,42,moyenne_rares,viol_taux_surveiller,0.58553333
+C_aux_l1p0,42,moyenne_rares,viol_taux_surveiller[bwd_iat_total<=flow_duration],0.1382
+C_aux_l1p0,42,moyenne_rares,viol_taux_surveiller[flow_iat_max<=flow_duration],0.54013333
+C_aux_l1p0,42,moyenne_rares,wasserstein_apres,0.15757707
+C_aux_l1p0,42,moyenne_rares,wasserstein_avant,0.16617722
+A,43,Bot,viol_taux_imposees_144,1
+A,43,Bot,viol_taux_egalites_imposees,0.991
+A,43,Bot,viol_gt10_egalites_imposees,0.9992
+A,43,Bot,viol_exces_median_egalites_imposees,0.5125157
+A,43,Bot,viol_taux_inegalites_imposees,0.9996
+A,43,Bot,viol_gt10_inegalites_imposees,0.8868
+A,43,Bot,viol_exces_median_inegalites_imposees,0.063236677
+A,43,Bot,viol_taux_surveiller,0.68
+A,43,Bot,viol_gt10_surveiller,0.65
+A,43,Bot,viol_exces_median_surveiller,1.8105213
+A,43,Bot,viol_taux_surveiller[flow_iat_max<=flow_duration],0.4812
+A,43,Bot,viol_taux_surveiller[bwd_iat_total<=flow_duration],0.36
+A,43,Bot,iat_taux[flow_iat_max<=flow_duration],0.4812
+A,43,Bot,iat_taux[fwd_iat_total<=flow_duration],0.2806
+A,43,Bot,iat_taux[bwd_iat_total<=flow_duration],0.36
+A,43,Bot,iat_taux_any,0.7396
+A,43,PortScan,viol_taux_imposees_144,1
+A,43,PortScan,viol_taux_egalites_imposees,0.7024
+A,43,PortScan,viol_gt10_egalites_imposees,0.9954
+A,43,PortScan,viol_exces_median_egalites_imposees,0.53402796
+A,43,PortScan,viol_taux_inegalites_imposees,1
+A,43,PortScan,viol_gt10_inegalites_imposees,0.9966
+A,43,PortScan,viol_exces_median_inegalites_imposees,0.13217926
+A,43,PortScan,viol_taux_surveiller,0.5844
+A,43,PortScan,viol_gt10_surveiller,0.5474
+A,43,PortScan,viol_exces_median_surveiller,1.0120665
+A,43,PortScan,viol_taux_surveiller[flow_iat_max<=flow_duration],0.5774
+A,43,PortScan,viol_taux_surveiller[bwd_iat_total<=flow_duration],0.0342
+A,43,PortScan,iat_taux[flow_iat_max<=flow_duration],0.5774
+A,43,PortScan,iat_taux[fwd_iat_total<=flow_duration],0.2788
+A,43,PortScan,iat_taux[bwd_iat_total<=flow_duration],0.0342
+A,43,PortScan,iat_taux_any,0.6476
+A,43,DoS Slowhttptest,viol_taux_imposees_144,1
+A,43,DoS Slowhttptest,viol_taux_egalites_imposees,0.7062
+A,43,DoS Slowhttptest,viol_gt10_egalites_imposees,0.9742
+A,43,DoS Slowhttptest,viol_exces_median_egalites_imposees,0.75694759
+A,43,DoS Slowhttptest,viol_taux_inegalites_imposees,0.997
+A,43,DoS Slowhttptest,viol_gt10_inegalites_imposees,0.9828
+A,43,DoS Slowhttptest,viol_exces_median_inegalites_imposees,0.15441458
+A,43,DoS Slowhttptest,viol_taux_surveiller,0.6072
+A,43,DoS Slowhttptest,viol_gt10_surveiller,0.5244
+A,43,DoS Slowhttptest,viol_exces_median_surveiller,0.46579939
+A,43,DoS Slowhttptest,viol_taux_surveiller[flow_iat_max<=flow_duration],0.5424
+A,43,DoS Slowhttptest,viol_taux_surveiller[bwd_iat_total<=flow_duration],0.1272
+A,43,DoS Slowhttptest,iat_taux[flow_iat_max<=flow_duration],0.5424
+A,43,DoS Slowhttptest,iat_taux[fwd_iat_total<=flow_duration],0.5066
+A,43,DoS Slowhttptest,iat_taux[bwd_iat_total<=flow_duration],0.1272
+A,43,DoS Slowhttptest,iat_taux_any,0.7284
+A,43,toutes_classes,viol_taux_imposees_144,1
+A,43,toutes_classes,viol_taux_egalites_imposees,0.81126087
+A,43,toutes_classes,viol_gt10_egalites_imposees,0.98891304
+A,43,toutes_classes,viol_exces_median_egalites_imposees,0.58094654
+A,43,toutes_classes,viol_taux_inegalites_imposees,0.999
+A,43,toutes_classes,viol_gt10_inegalites_imposees,0.93926087
+A,43,toutes_classes,viol_exces_median_inegalites_imposees,0.1511244
+A,43,toutes_classes,viol_taux_surveiller,0.59821739
+A,43,toutes_classes,viol_gt10_surveiller,0.54652174
+A,43,toutes_classes,viol_exces_median_surveiller,0.90381632
+A,43,toutes_classes,viol_taux_surveiller[flow_iat_max<=flow_duration],0.45956522
+A,43,toutes_classes,viol_taux_surveiller[bwd_iat_total<=flow_duration],0.21134783
+A,43,toutes_classes,iat_taux[flow_iat_max<=flow_duration],0.45956522
+A,43,toutes_classes,iat_taux[fwd_iat_total<=flow_duration],0.34313043
+A,43,toutes_classes,iat_taux[bwd_iat_total<=flow_duration],0.21134783
+A,43,toutes_classes,iat_taux_any,0.692
+A,43,Bot,apres_reparation_taux_imposees_144,0
+A,43,PortScan,apres_reparation_taux_imposees_144,0
+A,43,DoS Slowhttptest,apres_reparation_taux_imposees_144,0
+A,43,Bot,fidelite_rf_avant,0.0142
+A,43,Bot,fidelite_rf_naturelle_avant,0
+A,43,Bot,diversite_avant,0.8405425
+A,43,PortScan,fidelite_rf_avant,0.7488
+A,43,PortScan,fidelite_rf_naturelle_avant,0.0514
+A,43,PortScan,diversite_avant,0.60287452
+A,43,DoS Slowhttptest,fidelite_rf_avant,0.1652
+A,43,DoS Slowhttptest,fidelite_rf_naturelle_avant,0.0144
+A,43,DoS Slowhttptest,diversite_avant,0.65881073
+A,43,Bot,copies_exactes_avant,0
+A,43,Bot,quasi_copies_avant,0
+A,43,Bot,dcr_mediane_avant,1.012804
+A,43,Bot,wasserstein_avant,0.11597767
+A,43,Bot,ecart_correlations_avant,0.21889849
+A,43,PortScan,copies_exactes_avant,0
+A,43,PortScan,quasi_copies_avant,0
+A,43,PortScan,dcr_mediane_avant,1.3692732
+A,43,PortScan,wasserstein_avant,0.12719874
+A,43,PortScan,ecart_correlations_avant,0.34002239
+A,43,DoS Slowhttptest,copies_exactes_avant,0
+A,43,DoS Slowhttptest,quasi_copies_avant,0
+A,43,DoS Slowhttptest,dcr_mediane_avant,1.6154426
+A,43,DoS Slowhttptest,wasserstein_avant,0.15275914
+A,43,DoS Slowhttptest,ecart_correlations_avant,0.36726438
+A,43,Bot,fidelite_rf_apres,0.0136
+A,43,Bot,fidelite_rf_naturelle_apres,0
+A,43,Bot,diversite_apres,0.85445321
+A,43,PortScan,fidelite_rf_apres,0.7516
+A,43,PortScan,fidelite_rf_naturelle_apres,0.0524
+A,43,PortScan,diversite_apres,0.61913991
+A,43,DoS Slowhttptest,fidelite_rf_apres,0.1708
+A,43,DoS Slowhttptest,fidelite_rf_naturelle_apres,0.022
+A,43,DoS Slowhttptest,diversite_apres,0.64752108
+A,43,Bot,copies_exactes_apres,0
+A,43,Bot,quasi_copies_apres,0
+A,43,Bot,dcr_mediane_apres,1.0036497
+A,43,Bot,wasserstein_apres,0.11017021
+A,43,Bot,ecart_correlations_apres,0.21758133
+A,43,PortScan,copies_exactes_apres,0
+A,43,PortScan,quasi_copies_apres,0
+A,43,PortScan,dcr_mediane_apres,1.3510031
+A,43,PortScan,wasserstein_apres,0.1214351
+A,43,PortScan,ecart_correlations_apres,0.30468989
+A,43,DoS Slowhttptest,copies_exactes_apres,0
+A,43,DoS Slowhttptest,quasi_copies_apres,0
+A,43,DoS Slowhttptest,dcr_mediane_apres,1.5945397
+A,43,DoS Slowhttptest,wasserstein_apres,0.15328408
+A,43,DoS Slowhttptest,ecart_correlations_apres,0.36668115
+A,43,moyenne_rares,apres_reparation_taux_imposees_144,0
+A,43,moyenne_rares,copies_exactes_apres,0
+A,43,moyenne_rares,copies_exactes_avant,0
+A,43,moyenne_rares,dcr_mediane_apres,1.3163975
+A,43,moyenne_rares,dcr_mediane_avant,1.3325066
+A,43,moyenne_rares,diversite_apres,0.70703806
+A,43,moyenne_rares,diversite_avant,0.70074258
+A,43,moyenne_rares,ecart_correlations_apres,0.29631746
+A,43,moyenne_rares,ecart_correlations_avant,0.30872842
+A,43,moyenne_rares,fidelite_rf_apres,0.312
+A,43,moyenne_rares,fidelite_rf_avant,0.3094
+A,43,moyenne_rares,fidelite_rf_naturelle_apres,0.0248
+A,43,moyenne_rares,fidelite_rf_naturelle_avant,0.021933333
+A,43,moyenne_rares,iat_taux[bwd_iat_total<=flow_duration],0.1738
+A,43,moyenne_rares,iat_taux[flow_iat_max<=flow_duration],0.53366667
+A,43,moyenne_rares,iat_taux[fwd_iat_total<=flow_duration],0.35533333
+A,43,moyenne_rares,iat_taux_any,0.7052
+A,43,moyenne_rares,quasi_copies_apres,0
+A,43,moyenne_rares,quasi_copies_avant,0
+A,43,moyenne_rares,viol_exces_median_egalites_imposees,0.60116375
+A,43,moyenne_rares,viol_exces_median_inegalites_imposees,0.11661017
+A,43,moyenne_rares,viol_exces_median_surveiller,1.0961291
+A,43,moyenne_rares,viol_gt10_egalites_imposees,0.9896
+A,43,moyenne_rares,viol_gt10_inegalites_imposees,0.9554
+A,43,moyenne_rares,viol_gt10_surveiller,0.57393333
+A,43,moyenne_rares,viol_taux_egalites_imposees,0.79986667
+A,43,moyenne_rares,viol_taux_imposees_144,1
+A,43,moyenne_rares,viol_taux_inegalites_imposees,0.99886667
+A,43,moyenne_rares,viol_taux_surveiller,0.62386667
+A,43,moyenne_rares,viol_taux_surveiller[bwd_iat_total<=flow_duration],0.1738
+A,43,moyenne_rares,viol_taux_surveiller[flow_iat_max<=flow_duration],0.53366667
+A,43,moyenne_rares,wasserstein_apres,0.12829646
+A,43,moyenne_rares,wasserstein_avant,0.13197852
+B,43,Bot,viol_taux_imposees_144,1
+B,43,Bot,viol_taux_egalites_imposees,0.99
+B,43,Bot,viol_gt10_egalites_imposees,0.9974
+B,43,Bot,viol_exces_median_egalites_imposees,0.37583581
+B,43,Bot,viol_taux_inegalites_imposees,0.8846
+B,43,Bot,viol_gt10_inegalites_imposees,0.792
+B,43,Bot,viol_exces_median_inegalites_imposees,0.23296529
+B,43,Bot,viol_taux_surveiller,0.6326
+B,43,Bot,viol_gt10_surveiller,0.6012
+B,43,Bot,viol_exces_median_surveiller,1.4031011
+B,43,Bot,viol_taux_surveiller[flow_iat_max<=flow_duration],0.4048
+B,43,Bot,viol_taux_surveiller[bwd_iat_total<=flow_duration],0.381
+B,43,Bot,iat_taux[flow_iat_max<=flow_duration],0.4048
+B,43,Bot,iat_taux[fwd_iat_total<=flow_duration],0.2746
+B,43,Bot,iat_taux[bwd_iat_total<=flow_duration],0.381
+B,43,Bot,iat_taux_any,0.715
+B,43,PortScan,viol_taux_imposees_144,1
+B,43,PortScan,viol_taux_egalites_imposees,0.556
+B,43,PortScan,viol_gt10_egalites_imposees,0.9886
+B,43,PortScan,viol_exces_median_egalites_imposees,0.39752033
+B,43,PortScan,viol_taux_inegalites_imposees,1
+B,43,PortScan,viol_gt10_inegalites_imposees,0.9958
+B,43,PortScan,viol_exces_median_inegalites_imposees,0.17014911
+B,43,PortScan,viol_taux_surveiller,0.582
+B,43,PortScan,viol_gt10_surveiller,0.5432
+B,43,PortScan,viol_exces_median_surveiller,1.1510013
+B,43,PortScan,viol_taux_surveiller[flow_iat_max<=flow_duration],0.579
+B,43,PortScan,viol_taux_surveiller[bwd_iat_total<=flow_duration],0.0166
+B,43,PortScan,iat_taux[flow_iat_max<=flow_duration],0.579
+B,43,PortScan,iat_taux[fwd_iat_total<=flow_duration],0.3324
+B,43,PortScan,iat_taux[bwd_iat_total<=flow_duration],0.0166
+B,43,PortScan,iat_taux_any,0.6564
+B,43,DoS Slowhttptest,viol_taux_imposees_144,1
+B,43,DoS Slowhttptest,viol_taux_egalites_imposees,0.5256
+B,43,DoS Slowhttptest,viol_gt10_egalites_imposees,0.875
+B,43,DoS Slowhttptest,viol_exces_median_egalites_imposees,0.49684836
+B,43,DoS Slowhttptest,viol_taux_inegalites_imposees,0.995
+B,43,DoS Slowhttptest,viol_gt10_inegalites_imposees,0.9652
+B,43,DoS Slowhttptest,viol_exces_median_inegalites_imposees,0.16464213
+B,43,DoS Slowhttptest,viol_taux_surveiller,0.4956
+B,43,DoS Slowhttptest,viol_gt10_surveiller,0.4286
+B,43,DoS Slowhttptest,viol_exces_median_surveiller,0.4570209
+B,43,DoS Slowhttptest,viol_taux_surveiller[flow_iat_max<=flow_duration],0.4204
+B,43,DoS Slowhttptest,viol_taux_surveiller[bwd_iat_total<=flow_duration],0.1308
+B,43,DoS Slowhttptest,iat_taux[flow_iat_max<=flow_duration],0.4204
+B,43,DoS Slowhttptest,iat_taux[fwd_iat_total<=flow_duration],0.36
+B,43,DoS Slowhttptest,iat_taux[bwd_iat_total<=flow_duration],0.1308
+B,43,DoS Slowhttptest,iat_taux_any,0.5948
+B,43,toutes_classes,viol_taux_imposees_144,1
+B,43,toutes_classes,viol_taux_egalites_imposees,0.727
+B,43,toutes_classes,viol_gt10_egalites_imposees,0.95221739
+B,43,toutes_classes,viol_exces_median_egalites_imposees,0.38500571
+B,43,toutes_classes,viol_taux_inegalites_imposees,0.96234783
+B,43,toutes_classes,viol_gt10_inegalites_imposees,0.90691304
+B,43,toutes_classes,viol_exces_median_inegalites_imposees,0.19338906
+B,43,toutes_classes,viol_taux_surveiller,0.56491304
+B,43,toutes_classes,viol_gt10_surveiller,0.5173913
+B,43,toutes_classes,viol_exces_median_surveiller,0.89360889
+B,43,toutes_classes,viol_taux_surveiller[flow_iat_max<=flow_duration],0.41626087
+B,43,toutes_classes,viol_taux_surveiller[bwd_iat_total<=flow_duration],0.21082609
+B,43,toutes_classes,iat_taux[flow_iat_max<=flow_duration],0.41626087
+B,43,toutes_classes,iat_taux[fwd_iat_total<=flow_duration],0.33552174
+B,43,toutes_classes,iat_taux[bwd_iat_total<=flow_duration],0.21082609
+B,43,toutes_classes,iat_taux_any,0.65908696
+B,43,Bot,apres_reparation_taux_imposees_144,0
+B,43,PortScan,apres_reparation_taux_imposees_144,0
+B,43,DoS Slowhttptest,apres_reparation_taux_imposees_144,0
+B,43,Bot,fidelite_rf_avant,0.0038
+B,43,Bot,fidelite_rf_naturelle_avant,0
+B,43,Bot,diversite_avant,0.81758177
+B,43,PortScan,fidelite_rf_avant,0.7236
+B,43,PortScan,fidelite_rf_naturelle_avant,0.0342
+B,43,PortScan,diversite_avant,0.6005137
+B,43,DoS Slowhttptest,fidelite_rf_avant,0.079
+B,43,DoS Slowhttptest,fidelite_rf_naturelle_avant,0.0046
+B,43,DoS Slowhttptest,diversite_avant,0.65186429
+B,43,Bot,copies_exactes_avant,0
+B,43,Bot,quasi_copies_avant,0
+B,43,Bot,dcr_mediane_avant,1.0139855
+B,43,Bot,wasserstein_avant,0.11543306
+B,43,Bot,ecart_correlations_avant,0.23235034
+B,43,PortScan,copies_exactes_avant,0
+B,43,PortScan,quasi_copies_avant,0
+B,43,PortScan,dcr_mediane_avant,1.3180288
+B,43,PortScan,wasserstein_avant,0.12940235
+B,43,PortScan,ecart_correlations_avant,0.34751537
+B,43,DoS Slowhttptest,copies_exactes_avant,0
+B,43,DoS Slowhttptest,quasi_copies_avant,0
+B,43,DoS Slowhttptest,dcr_mediane_avant,1.6868316
+B,43,DoS Slowhttptest,wasserstein_avant,0.15057023
+B,43,DoS Slowhttptest,ecart_correlations_avant,0.37380345
+B,43,Bot,fidelite_rf_apres,0.0048
+B,43,Bot,fidelite_rf_naturelle_apres,0
+B,43,Bot,diversite_apres,0.8266992
+B,43,PortScan,fidelite_rf_apres,0.7192
+B,43,PortScan,fidelite_rf_naturelle_apres,0.0336
+B,43,PortScan,diversite_apres,0.61948848
+B,43,DoS Slowhttptest,fidelite_rf_apres,0.0842
+B,43,DoS Slowhttptest,fidelite_rf_naturelle_apres,0.0066
+B,43,DoS Slowhttptest,diversite_apres,0.65381932
+B,43,Bot,copies_exactes_apres,0
+B,43,Bot,quasi_copies_apres,0
+B,43,Bot,dcr_mediane_apres,1.0040265
+B,43,Bot,wasserstein_apres,0.11093677
+B,43,Bot,ecart_correlations_apres,0.22634566
+B,43,PortScan,copies_exactes_apres,0
+B,43,PortScan,quasi_copies_apres,0
+B,43,PortScan,dcr_mediane_apres,1.3216001
+B,43,PortScan,wasserstein_apres,0.12503865
+B,43,PortScan,ecart_correlations_apres,0.32763968
+B,43,DoS Slowhttptest,copies_exactes_apres,0
+B,43,DoS Slowhttptest,quasi_copies_apres,0
+B,43,DoS Slowhttptest,dcr_mediane_apres,1.6354612
+B,43,DoS Slowhttptest,wasserstein_apres,0.15077572
+B,43,DoS Slowhttptest,ecart_correlations_apres,0.37835778
+B,43,moyenne_rares,apres_reparation_taux_imposees_144,0
+B,43,moyenne_rares,copies_exactes_apres,0
+B,43,moyenne_rares,copies_exactes_avant,0
+B,43,moyenne_rares,dcr_mediane_apres,1.3203626
+B,43,moyenne_rares,dcr_mediane_avant,1.3396153
+B,43,moyenne_rares,diversite_apres,0.70000233
+B,43,moyenne_rares,diversite_avant,0.68998659
+B,43,moyenne_rares,ecart_correlations_apres,0.31078104
+B,43,moyenne_rares,ecart_correlations_avant,0.31788972
+B,43,moyenne_rares,fidelite_rf_apres,0.2694
+B,43,moyenne_rares,fidelite_rf_avant,0.2688
+B,43,moyenne_rares,fidelite_rf_naturelle_apres,0.0134
+B,43,moyenne_rares,fidelite_rf_naturelle_avant,0.012933333
+B,43,moyenne_rares,iat_taux[bwd_iat_total<=flow_duration],0.17613333
+B,43,moyenne_rares,iat_taux[flow_iat_max<=flow_duration],0.46806667
+B,43,moyenne_rares,iat_taux[fwd_iat_total<=flow_duration],0.32233333
+B,43,moyenne_rares,iat_taux_any,0.6554
+B,43,moyenne_rares,quasi_copies_apres,0
+B,43,moyenne_rares,quasi_copies_avant,0
+B,43,moyenne_rares,viol_exces_median_egalites_imposees,0.4234015
+B,43,moyenne_rares,viol_exces_median_inegalites_imposees,0.18925218
+B,43,moyenne_rares,viol_exces_median_surveiller,1.0037078
+B,43,moyenne_rares,viol_gt10_egalites_imposees,0.95366667
+B,43,moyenne_rares,viol_gt10_inegalites_imposees,0.91766667
+B,43,moyenne_rares,viol_gt10_surveiller,0.52433333
+B,43,moyenne_rares,viol_taux_egalites_imposees,0.69053333
+B,43,moyenne_rares,viol_taux_imposees_144,1
+B,43,moyenne_rares,viol_taux_inegalites_imposees,0.95986667
+B,43,moyenne_rares,viol_taux_surveiller,0.57006667
+B,43,moyenne_rares,viol_taux_surveiller[bwd_iat_total<=flow_duration],0.17613333
+B,43,moyenne_rares,viol_taux_surveiller[flow_iat_max<=flow_duration],0.46806667
+B,43,moyenne_rares,wasserstein_apres,0.12891704
+B,43,moyenne_rares,wasserstein_avant,0.13180188
+B_recon,43,Bot,viol_taux_imposees_144,1
+B_recon,43,Bot,viol_taux_egalites_imposees,0
+B_recon,43,Bot,viol_gt10_egalites_imposees,0
+B_recon,43,Bot,viol_exces_median_egalites_imposees,0
+B_recon,43,Bot,viol_taux_inegalites_imposees,0.982
+B_recon,43,Bot,viol_gt10_inegalites_imposees,0.8176
+B_recon,43,Bot,viol_exces_median_inegalites_imposees,0.14208075
+B_recon,43,Bot,viol_taux_surveiller,0.6802
+B_recon,43,Bot,viol_gt10_surveiller,0.6506
+B_recon,43,Bot,viol_exces_median_surveiller,1.3654381
+B_recon,43,Bot,viol_taux_surveiller[flow_iat_max<=flow_duration],0.4506
+B_recon,43,Bot,viol_taux_surveiller[bwd_iat_total<=flow_duration],0.3682
+B_recon,43,Bot,iat_taux[flow_iat_max<=flow_duration],0.4506
+B_recon,43,Bot,iat_taux[fwd_iat_total<=flow_duration],0.2592
+B_recon,43,Bot,iat_taux[bwd_iat_total<=flow_duration],0.3682
+B_recon,43,Bot,iat_taux_any,0.736
+B_recon,43,PortScan,viol_taux_imposees_144,1
+B_recon,43,PortScan,viol_taux_egalites_imposees,0
+B_recon,43,PortScan,viol_gt10_egalites_imposees,0
+B_recon,43,PortScan,viol_exces_median_egalites_imposees,0
+B_recon,43,PortScan,viol_taux_inegalites_imposees,0.9998
+B_recon,43,PortScan,viol_gt10_inegalites_imposees,0.995
+B_recon,43,PortScan,viol_exces_median_inegalites_imposees,0.16172633
+B_recon,43,PortScan,viol_taux_surveiller,0.4802
+B_recon,43,PortScan,viol_gt10_surveiller,0.4402
+B_recon,43,PortScan,viol_exces_median_surveiller,0.87250628
+B_recon,43,PortScan,viol_taux_surveiller[flow_iat_max<=flow_duration],0.48
+B_recon,43,PortScan,viol_taux_surveiller[bwd_iat_total<=flow_duration],0.0032
+B_recon,43,PortScan,iat_taux[flow_iat_max<=flow_duration],0.48
+B_recon,43,PortScan,iat_taux[fwd_iat_total<=flow_duration],0.2592
+B_recon,43,PortScan,iat_taux[bwd_iat_total<=flow_duration],0.0032
+B_recon,43,PortScan,iat_taux_any,0.5768
+B_recon,43,DoS Slowhttptest,viol_taux_imposees_144,1
+B_recon,43,DoS Slowhttptest,viol_taux_egalites_imposees,0
+B_recon,43,DoS Slowhttptest,viol_gt10_egalites_imposees,0
+B_recon,43,DoS Slowhttptest,viol_exces_median_egalites_imposees,0
+B_recon,43,DoS Slowhttptest,viol_taux_inegalites_imposees,0.998
+B_recon,43,DoS Slowhttptest,viol_gt10_inegalites_imposees,0.9702
+B_recon,43,DoS Slowhttptest,viol_exces_median_inegalites_imposees,0.109911
+B_recon,43,DoS Slowhttptest,viol_taux_surveiller,0.5344
+B_recon,43,DoS Slowhttptest,viol_gt10_surveiller,0.4464
+B_recon,43,DoS Slowhttptest,viol_exces_median_surveiller,0.38673322
+B_recon,43,DoS Slowhttptest,viol_taux_surveiller[flow_iat_max<=flow_duration],0.4796
+B_recon,43,DoS Slowhttptest,viol_taux_surveiller[bwd_iat_total<=flow_duration],0.1014
+B_recon,43,DoS Slowhttptest,iat_taux[flow_iat_max<=flow_duration],0.4796
+B_recon,43,DoS Slowhttptest,iat_taux[fwd_iat_total<=flow_duration],0.7622
+B_recon,43,DoS Slowhttptest,iat_taux[bwd_iat_total<=flow_duration],0.1014
+B_recon,43,DoS Slowhttptest,iat_taux_any,0.8526
+B_recon,43,toutes_classes,viol_taux_imposees_144,1
+B_recon,43,toutes_classes,viol_taux_egalites_imposees,0
+B_recon,43,toutes_classes,viol_gt10_egalites_imposees,0
+B_recon,43,toutes_classes,viol_exces_median_egalites_imposees,0
+B_recon,43,toutes_classes,viol_taux_inegalites_imposees,0.99373913
+B_recon,43,toutes_classes,viol_gt10_inegalites_imposees,0.92508696
+B_recon,43,toutes_classes,viol_exces_median_inegalites_imposees,0.16261012
+B_recon,43,toutes_classes,viol_taux_surveiller,0.5596087
+B_recon,43,toutes_classes,viol_gt10_surveiller,0.50147826
+B_recon,43,toutes_classes,viol_exces_median_surveiller,0.75734904
+B_recon,43,toutes_classes,viol_taux_surveiller[flow_iat_max<=flow_duration],0.42278261
+B_recon,43,toutes_classes,viol_taux_surveiller[bwd_iat_total<=flow_duration],0.19513043
+B_recon,43,toutes_classes,iat_taux[flow_iat_max<=flow_duration],0.42278261
+B_recon,43,toutes_classes,iat_taux[fwd_iat_total<=flow_duration],0.39382609
+B_recon,43,toutes_classes,iat_taux[bwd_iat_total<=flow_duration],0.19513043
+B_recon,43,toutes_classes,iat_taux_any,0.70034783
+B_recon,43,Bot,apres_reparation_taux_imposees_144,0
+B_recon,43,PortScan,apres_reparation_taux_imposees_144,0
+B_recon,43,DoS Slowhttptest,apres_reparation_taux_imposees_144,0
+B_recon,43,Bot,fidelite_rf_avant,0.0104
+B_recon,43,Bot,fidelite_rf_naturelle_avant,0
+B_recon,43,Bot,diversite_avant,0.81666106
+B_recon,43,PortScan,fidelite_rf_avant,0.7426
+B_recon,43,PortScan,fidelite_rf_naturelle_avant,0.0268
+B_recon,43,PortScan,diversite_avant,0.56793225
+B_recon,43,DoS Slowhttptest,fidelite_rf_avant,0.1758
+B_recon,43,DoS Slowhttptest,fidelite_rf_naturelle_avant,0.0216
+B_recon,43,DoS Slowhttptest,diversite_avant,0.65794808
+B_recon,43,Bot,copies_exactes_avant,0
+B_recon,43,Bot,quasi_copies_avant,0
+B_recon,43,Bot,dcr_mediane_avant,0.97693685
+B_recon,43,Bot,wasserstein_avant,0.11086171
+B_recon,43,Bot,ecart_correlations_avant,0.21721803
+B_recon,43,PortScan,copies_exactes_avant,0
+B_recon,43,PortScan,quasi_copies_avant,0
+B_recon,43,PortScan,dcr_mediane_avant,1.334597
+B_recon,43,PortScan,wasserstein_avant,0.12894807
+B_recon,43,PortScan,ecart_correlations_avant,0.33938203
+B_recon,43,DoS Slowhttptest,copies_exactes_avant,0
+B_recon,43,DoS Slowhttptest,quasi_copies_avant,0
+B_recon,43,DoS Slowhttptest,dcr_mediane_avant,1.6607987
+B_recon,43,DoS Slowhttptest,wasserstein_avant,0.15187597
+B_recon,43,DoS Slowhttptest,ecart_correlations_avant,0.36236009
+B_recon,43,Bot,fidelite_rf_apres,0.0112
+B_recon,43,Bot,fidelite_rf_naturelle_apres,0
+B_recon,43,Bot,diversite_apres,0.83042341
+B_recon,43,PortScan,fidelite_rf_apres,0.7458
+B_recon,43,PortScan,fidelite_rf_naturelle_apres,0.034
+B_recon,43,PortScan,diversite_apres,0.58148903
+B_recon,43,DoS Slowhttptest,fidelite_rf_apres,0.1834
+B_recon,43,DoS Slowhttptest,fidelite_rf_naturelle_apres,0.0232
+B_recon,43,DoS Slowhttptest,diversite_apres,0.64857131
+B_recon,43,Bot,copies_exactes_apres,0
+B_recon,43,Bot,quasi_copies_apres,0
+B_recon,43,Bot,dcr_mediane_apres,0.96928138
+B_recon,43,Bot,wasserstein_apres,0.10534728
+B_recon,43,Bot,ecart_correlations_apres,0.21998432
+B_recon,43,PortScan,copies_exactes_apres,0
+B_recon,43,PortScan,quasi_copies_apres,0
+B_recon,43,PortScan,dcr_mediane_apres,1.3248703
+B_recon,43,PortScan,wasserstein_apres,0.12454074
+B_recon,43,PortScan,ecart_correlations_apres,0.31582438
+B_recon,43,DoS Slowhttptest,copies_exactes_apres,0
+B_recon,43,DoS Slowhttptest,quasi_copies_apres,0
+B_recon,43,DoS Slowhttptest,dcr_mediane_apres,1.6333285
+B_recon,43,DoS Slowhttptest,wasserstein_apres,0.15260229
+B_recon,43,DoS Slowhttptest,ecart_correlations_apres,0.35826835
+B_recon,43,Bot,taux_bornes[total_length_of_fwd_packets],0
+B_recon,43,Bot,taux_bornes[total_length_of_bwd_packets],0
+B_recon,43,Bot,taux_bornes[packet_length_variance],0
+B_recon,43,Bot,taux_bornes_max,0
+B_recon,43,PortScan,taux_bornes[total_length_of_fwd_packets],0
+B_recon,43,PortScan,taux_bornes[total_length_of_bwd_packets],0
+B_recon,43,PortScan,taux_bornes[packet_length_variance],0
+B_recon,43,PortScan,taux_bornes_max,0
+B_recon,43,DoS Slowhttptest,taux_bornes[total_length_of_fwd_packets],0
+B_recon,43,DoS Slowhttptest,taux_bornes[total_length_of_bwd_packets],0
+B_recon,43,DoS Slowhttptest,taux_bornes[packet_length_variance],0
+B_recon,43,DoS Slowhttptest,taux_bornes_max,0
+B_recon,43,moyenne_rares,apres_reparation_taux_imposees_144,0
+B_recon,43,moyenne_rares,copies_exactes_apres,0
+B_recon,43,moyenne_rares,copies_exactes_avant,0
+B_recon,43,moyenne_rares,dcr_mediane_apres,1.3091601
+B_recon,43,moyenne_rares,dcr_mediane_avant,1.3241109
+B_recon,43,moyenne_rares,diversite_apres,0.68682792
+B_recon,43,moyenne_rares,diversite_avant,0.68084713
+B_recon,43,moyenne_rares,ecart_correlations_apres,0.29802568
+B_recon,43,moyenne_rares,ecart_correlations_avant,0.30632005
+B_recon,43,moyenne_rares,fidelite_rf_apres,0.31346667
+B_recon,43,moyenne_rares,fidelite_rf_avant,0.3096
+B_recon,43,moyenne_rares,fidelite_rf_naturelle_apres,0.019066667
+B_recon,43,moyenne_rares,fidelite_rf_naturelle_avant,0.016133333
+B_recon,43,moyenne_rares,iat_taux[bwd_iat_total<=flow_duration],0.1576
+B_recon,43,moyenne_rares,iat_taux[flow_iat_max<=flow_duration],0.47006667
+B_recon,43,moyenne_rares,iat_taux[fwd_iat_total<=flow_duration],0.42686667
+B_recon,43,moyenne_rares,iat_taux_any,0.7218
+B_recon,43,moyenne_rares,quasi_copies_apres,0
+B_recon,43,moyenne_rares,quasi_copies_avant,0
+B_recon,43,moyenne_rares,taux_bornes[packet_length_variance],0
+B_recon,43,moyenne_rares,taux_bornes[total_length_of_bwd_packets],0
+B_recon,43,moyenne_rares,taux_bornes[total_length_of_fwd_packets],0
+B_recon,43,moyenne_rares,taux_bornes_max,0
+B_recon,43,moyenne_rares,viol_exces_median_egalites_imposees,0
+B_recon,43,moyenne_rares,viol_exces_median_inegalites_imposees,0.13790603
+B_recon,43,moyenne_rares,viol_exces_median_surveiller,0.87489253
+B_recon,43,moyenne_rares,viol_gt10_egalites_imposees,0
+B_recon,43,moyenne_rares,viol_gt10_inegalites_imposees,0.9276
+B_recon,43,moyenne_rares,viol_gt10_surveiller,0.5124
+B_recon,43,moyenne_rares,viol_taux_egalites_imposees,0
+B_recon,43,moyenne_rares,viol_taux_imposees_144,1
+B_recon,43,moyenne_rares,viol_taux_inegalites_imposees,0.99326667
+B_recon,43,moyenne_rares,viol_taux_surveiller,0.56493333
+B_recon,43,moyenne_rares,viol_taux_surveiller[bwd_iat_total<=flow_duration],0.1576
+B_recon,43,moyenne_rares,viol_taux_surveiller[flow_iat_max<=flow_duration],0.47006667
+B_recon,43,moyenne_rares,wasserstein_apres,0.12749677
+B_recon,43,moyenne_rares,wasserstein_avant,0.13056192
+C_aux_l0p1,43,Bot,viol_taux_imposees_144,1
+C_aux_l0p1,43,Bot,viol_taux_egalites_imposees,0.996
+C_aux_l0p1,43,Bot,viol_gt10_egalites_imposees,0.9918
+C_aux_l0p1,43,Bot,viol_exces_median_egalites_imposees,0.28045973
+C_aux_l0p1,43,Bot,viol_taux_inegalites_imposees,0.9752
+C_aux_l0p1,43,Bot,viol_gt10_inegalites_imposees,0.8752
+C_aux_l0p1,43,Bot,viol_exces_median_inegalites_imposees,0.18869856
+C_aux_l0p1,43,Bot,viol_taux_surveiller,0.792
+C_aux_l0p1,43,Bot,viol_gt10_surveiller,0.7622
+C_aux_l0p1,43,Bot,viol_exces_median_surveiller,1.4687088
+C_aux_l0p1,43,Bot,viol_taux_surveiller[flow_iat_max<=flow_duration],0.5702
+C_aux_l0p1,43,Bot,viol_taux_surveiller[bwd_iat_total<=flow_duration],0.5458
+C_aux_l0p1,43,Bot,iat_taux[flow_iat_max<=flow_duration],0.5702
+C_aux_l0p1,43,Bot,iat_taux[fwd_iat_total<=flow_duration],0.3162
+C_aux_l0p1,43,Bot,iat_taux[bwd_iat_total<=flow_duration],0.5458
+C_aux_l0p1,43,Bot,iat_taux_any,0.8152
+C_aux_l0p1,43,PortScan,viol_taux_imposees_144,1
+C_aux_l0p1,43,PortScan,viol_taux_egalites_imposees,0.5756
+C_aux_l0p1,43,PortScan,viol_gt10_egalites_imposees,0.9748
+C_aux_l0p1,43,PortScan,viol_exces_median_egalites_imposees,0.32122515
+C_aux_l0p1,43,PortScan,viol_taux_inegalites_imposees,1
+C_aux_l0p1,43,PortScan,viol_gt10_inegalites_imposees,0.9946
+C_aux_l0p1,43,PortScan,viol_exces_median_inegalites_imposees,0.099734148
+C_aux_l0p1,43,PortScan,viol_taux_surveiller,0.6332
+C_aux_l0p1,43,PortScan,viol_gt10_surveiller,0.613
+C_aux_l0p1,43,PortScan,viol_exces_median_surveiller,2.207163
+C_aux_l0p1,43,PortScan,viol_taux_surveiller[flow_iat_max<=flow_duration],0.633
+C_aux_l0p1,43,PortScan,viol_taux_surveiller[bwd_iat_total<=flow_duration],0.0154
+C_aux_l0p1,43,PortScan,iat_taux[flow_iat_max<=flow_duration],0.633
+C_aux_l0p1,43,PortScan,iat_taux[fwd_iat_total<=flow_duration],0.3272
+C_aux_l0p1,43,PortScan,iat_taux[bwd_iat_total<=flow_duration],0.0154
+C_aux_l0p1,43,PortScan,iat_taux_any,0.6634
+C_aux_l0p1,43,DoS Slowhttptest,viol_taux_imposees_144,1
+C_aux_l0p1,43,DoS Slowhttptest,viol_taux_egalites_imposees,0.5308
+C_aux_l0p1,43,DoS Slowhttptest,viol_gt10_egalites_imposees,0.8726
+C_aux_l0p1,43,DoS Slowhttptest,viol_exces_median_egalites_imposees,0.49847413
+C_aux_l0p1,43,DoS Slowhttptest,viol_taux_inegalites_imposees,0.9954
+C_aux_l0p1,43,DoS Slowhttptest,viol_gt10_inegalites_imposees,0.9896
+C_aux_l0p1,43,DoS Slowhttptest,viol_exces_median_inegalites_imposees,0.24493422
+C_aux_l0p1,43,DoS Slowhttptest,viol_taux_surveiller,0.6314
+C_aux_l0p1,43,DoS Slowhttptest,viol_gt10_surveiller,0.573
+C_aux_l0p1,43,DoS Slowhttptest,viol_exces_median_surveiller,0.58063603
+C_aux_l0p1,43,DoS Slowhttptest,viol_taux_surveiller[flow_iat_max<=flow_duration],0.5796
+C_aux_l0p1,43,DoS Slowhttptest,viol_taux_surveiller[bwd_iat_total<=flow_duration],0.0732
+C_aux_l0p1,43,DoS Slowhttptest,iat_taux[flow_iat_max<=flow_duration],0.5796
+C_aux_l0p1,43,DoS Slowhttptest,iat_taux[fwd_iat_total<=flow_duration],0.2984
+C_aux_l0p1,43,DoS Slowhttptest,iat_taux[bwd_iat_total<=flow_duration],0.0732
+C_aux_l0p1,43,DoS Slowhttptest,iat_taux_any,0.6602
+C_aux_l0p1,43,toutes_classes,viol_taux_imposees_144,1
+C_aux_l0p1,43,toutes_classes,viol_taux_egalites_imposees,0.73978261
+C_aux_l0p1,43,toutes_classes,viol_gt10_egalites_imposees,0.94108696
+C_aux_l0p1,43,toutes_classes,viol_exces_median_egalites_imposees,0.33254437
+C_aux_l0p1,43,toutes_classes,viol_taux_inegalites_imposees,0.98521739
+C_aux_l0p1,43,toutes_classes,viol_gt10_inegalites_imposees,0.9356087
+C_aux_l0p1,43,toutes_classes,viol_exces_median_inegalites_imposees,0.17502028
+C_aux_l0p1,43,toutes_classes,viol_taux_surveiller,0.62947826
+C_aux_l0p1,43,toutes_classes,viol_gt10_surveiller,0.59252174
+C_aux_l0p1,43,toutes_classes,viol_exces_median_surveiller,1.1273005
+C_aux_l0p1,43,toutes_classes,viol_taux_surveiller[flow_iat_max<=flow_duration],0.50086957
+C_aux_l0p1,43,toutes_classes,viol_taux_surveiller[bwd_iat_total<=flow_duration],0.22608696
+C_aux_l0p1,43,toutes_classes,iat_taux[flow_iat_max<=flow_duration],0.50086957
+C_aux_l0p1,43,toutes_classes,iat_taux[fwd_iat_total<=flow_duration],0.33043478
+C_aux_l0p1,43,toutes_classes,iat_taux[bwd_iat_total<=flow_duration],0.22608696
+C_aux_l0p1,43,toutes_classes,iat_taux_any,0.68356522
+C_aux_l0p1,43,Bot,apres_reparation_taux_imposees_144,0
+C_aux_l0p1,43,PortScan,apres_reparation_taux_imposees_144,0
+C_aux_l0p1,43,DoS Slowhttptest,apres_reparation_taux_imposees_144,0
+C_aux_l0p1,43,Bot,fidelite_rf_avant,0.0108
+C_aux_l0p1,43,Bot,fidelite_rf_naturelle_avant,0
+C_aux_l0p1,43,Bot,diversite_avant,0.73649657
+C_aux_l0p1,43,PortScan,fidelite_rf_avant,0.7438
+C_aux_l0p1,43,PortScan,fidelite_rf_naturelle_avant,0.017
+C_aux_l0p1,43,PortScan,diversite_avant,0.54469675
+C_aux_l0p1,43,DoS Slowhttptest,fidelite_rf_avant,0.0412
+C_aux_l0p1,43,DoS Slowhttptest,fidelite_rf_naturelle_avant,0
+C_aux_l0p1,43,DoS Slowhttptest,diversite_avant,0.64149779
+C_aux_l0p1,43,Bot,copies_exactes_avant,0
+C_aux_l0p1,43,Bot,quasi_copies_avant,0
+C_aux_l0p1,43,Bot,dcr_mediane_avant,0.96819803
+C_aux_l0p1,43,Bot,wasserstein_avant,0.11608136
+C_aux_l0p1,43,Bot,ecart_correlations_avant,0.25696851
+C_aux_l0p1,43,PortScan,copies_exactes_avant,0
+C_aux_l0p1,43,PortScan,quasi_copies_avant,0
+C_aux_l0p1,43,PortScan,dcr_mediane_avant,1.2922733
+C_aux_l0p1,43,PortScan,wasserstein_avant,0.13840775
+C_aux_l0p1,43,PortScan,ecart_correlations_avant,0.33736044
+C_aux_l0p1,43,DoS Slowhttptest,copies_exactes_avant,0
+C_aux_l0p1,43,DoS Slowhttptest,quasi_copies_avant,0
+C_aux_l0p1,43,DoS Slowhttptest,dcr_mediane_avant,1.933135
+C_aux_l0p1,43,DoS Slowhttptest,wasserstein_avant,0.1595498
+C_aux_l0p1,43,DoS Slowhttptest,ecart_correlations_avant,0.3866306
+C_aux_l0p1,43,Bot,fidelite_rf_apres,0.0136
+C_aux_l0p1,43,Bot,fidelite_rf_naturelle_apres,0
+C_aux_l0p1,43,Bot,diversite_apres,0.74462384
+C_aux_l0p1,43,PortScan,fidelite_rf_apres,0.7396
+C_aux_l0p1,43,PortScan,fidelite_rf_naturelle_apres,0.0232
+C_aux_l0p1,43,PortScan,diversite_apres,0.55748492
+C_aux_l0p1,43,DoS Slowhttptest,fidelite_rf_apres,0.0426
+C_aux_l0p1,43,DoS Slowhttptest,fidelite_rf_naturelle_apres,0
+C_aux_l0p1,43,DoS Slowhttptest,diversite_apres,0.64417994
+C_aux_l0p1,43,Bot,copies_exactes_apres,0
+C_aux_l0p1,43,Bot,quasi_copies_apres,0
+C_aux_l0p1,43,Bot,dcr_mediane_apres,0.94812459
+C_aux_l0p1,43,Bot,wasserstein_apres,0.10946365
+C_aux_l0p1,43,Bot,ecart_correlations_apres,0.24798399
+C_aux_l0p1,43,PortScan,copies_exactes_apres,0
+C_aux_l0p1,43,PortScan,quasi_copies_apres,0
+C_aux_l0p1,43,PortScan,dcr_mediane_apres,1.2783908
+C_aux_l0p1,43,PortScan,wasserstein_apres,0.13566094
+C_aux_l0p1,43,PortScan,ecart_correlations_apres,0.32086686
+C_aux_l0p1,43,DoS Slowhttptest,copies_exactes_apres,0
+C_aux_l0p1,43,DoS Slowhttptest,quasi_copies_apres,0
+C_aux_l0p1,43,DoS Slowhttptest,dcr_mediane_apres,1.9017386
+C_aux_l0p1,43,DoS Slowhttptest,wasserstein_apres,0.15776008
+C_aux_l0p1,43,DoS Slowhttptest,ecart_correlations_apres,0.39387002
+C_aux_l0p1,43,moyenne_rares,apres_reparation_taux_imposees_144,0
+C_aux_l0p1,43,moyenne_rares,copies_exactes_apres,0
+C_aux_l0p1,43,moyenne_rares,copies_exactes_avant,0
+C_aux_l0p1,43,moyenne_rares,dcr_mediane_apres,1.3760847
+C_aux_l0p1,43,moyenne_rares,dcr_mediane_avant,1.3978688
+C_aux_l0p1,43,moyenne_rares,diversite_apres,0.6487629
+C_aux_l0p1,43,moyenne_rares,diversite_avant,0.64089704
+C_aux_l0p1,43,moyenne_rares,ecart_correlations_apres,0.32090696
+C_aux_l0p1,43,moyenne_rares,ecart_correlations_avant,0.32698652
+C_aux_l0p1,43,moyenne_rares,fidelite_rf_apres,0.26526667
+C_aux_l0p1,43,moyenne_rares,fidelite_rf_avant,0.26526667
+C_aux_l0p1,43,moyenne_rares,fidelite_rf_naturelle_apres,0.0077333333
+C_aux_l0p1,43,moyenne_rares,fidelite_rf_naturelle_avant,0.0056666667
+C_aux_l0p1,43,moyenne_rares,iat_taux[bwd_iat_total<=flow_duration],0.21146667
+C_aux_l0p1,43,moyenne_rares,iat_taux[flow_iat_max<=flow_duration],0.59426667
+C_aux_l0p1,43,moyenne_rares,iat_taux[fwd_iat_total<=flow_duration],0.31393333
+C_aux_l0p1,43,moyenne_rares,iat_taux_any,0.71293333
+C_aux_l0p1,43,moyenne_rares,quasi_copies_apres,0
+C_aux_l0p1,43,moyenne_rares,quasi_copies_avant,0
+C_aux_l0p1,43,moyenne_rares,viol_exces_median_egalites_imposees,0.36671967
+C_aux_l0p1,43,moyenne_rares,viol_exces_median_inegalites_imposees,0.17778898
+C_aux_l0p1,43,moyenne_rares,viol_exces_median_surveiller,1.4188359
+C_aux_l0p1,43,moyenne_rares,viol_gt10_egalites_imposees,0.9464
+C_aux_l0p1,43,moyenne_rares,viol_gt10_inegalites_imposees,0.95313333
+C_aux_l0p1,43,moyenne_rares,viol_gt10_surveiller,0.6494
+C_aux_l0p1,43,moyenne_rares,viol_taux_egalites_imposees,0.7008
+C_aux_l0p1,43,moyenne_rares,viol_taux_imposees_144,1
+C_aux_l0p1,43,moyenne_rares,viol_taux_inegalites_imposees,0.9902
+C_aux_l0p1,43,moyenne_rares,viol_taux_surveiller,0.68553333
+C_aux_l0p1,43,moyenne_rares,viol_taux_surveiller[bwd_iat_total<=flow_duration],0.21146667
+C_aux_l0p1,43,moyenne_rares,viol_taux_surveiller[flow_iat_max<=flow_duration],0.59426667
+C_aux_l0p1,43,moyenne_rares,wasserstein_apres,0.13429489
+C_aux_l0p1,43,moyenne_rares,wasserstein_avant,0.13801297
+C_aux_l1p0,43,Bot,viol_taux_imposees_144,1
+C_aux_l1p0,43,Bot,viol_taux_egalites_imposees,0.9938
+C_aux_l1p0,43,Bot,viol_gt10_egalites_imposees,0.9978
+C_aux_l1p0,43,Bot,viol_exces_median_egalites_imposees,0.39686079
+C_aux_l1p0,43,Bot,viol_taux_inegalites_imposees,0.9984
+C_aux_l1p0,43,Bot,viol_gt10_inegalites_imposees,0.9922
+C_aux_l1p0,43,Bot,viol_exces_median_inegalites_imposees,0.60708806
+C_aux_l1p0,43,Bot,viol_taux_surveiller,0.8038
+C_aux_l1p0,43,Bot,viol_gt10_surveiller,0.7882
+C_aux_l1p0,43,Bot,viol_exces_median_surveiller,5.0437055
+C_aux_l1p0,43,Bot,viol_taux_surveiller[flow_iat_max<=flow_duration],0.5508
+C_aux_l1p0,43,Bot,viol_taux_surveiller[bwd_iat_total<=flow_duration],0.6544
+C_aux_l1p0,43,Bot,iat_taux[flow_iat_max<=flow_duration],0.5508
+C_aux_l1p0,43,Bot,iat_taux[fwd_iat_total<=flow_duration],0.2086
+C_aux_l1p0,43,Bot,iat_taux[bwd_iat_total<=flow_duration],0.6544
+C_aux_l1p0,43,Bot,iat_taux_any,0.8188
+C_aux_l1p0,43,PortScan,viol_taux_imposees_144,1
+C_aux_l1p0,43,PortScan,viol_taux_egalites_imposees,0.582
+C_aux_l1p0,43,PortScan,viol_gt10_egalites_imposees,0.9798
+C_aux_l1p0,43,PortScan,viol_exces_median_egalites_imposees,0.31624216
+C_aux_l1p0,43,PortScan,viol_taux_inegalites_imposees,1
+C_aux_l1p0,43,PortScan,viol_gt10_inegalites_imposees,0.9978
+C_aux_l1p0,43,PortScan,viol_exces_median_inegalites_imposees,0.2079874
+C_aux_l1p0,43,PortScan,viol_taux_surveiller,0.7558
+C_aux_l1p0,43,PortScan,viol_gt10_surveiller,0.7334
+C_aux_l1p0,43,PortScan,viol_exces_median_surveiller,2.7216203
+C_aux_l1p0,43,PortScan,viol_taux_surveiller[flow_iat_max<=flow_duration],0.7556
+C_aux_l1p0,43,PortScan,viol_taux_surveiller[bwd_iat_total<=flow_duration],0.0024
+C_aux_l1p0,43,PortScan,iat_taux[flow_iat_max<=flow_duration],0.7556
+C_aux_l1p0,43,PortScan,iat_taux[fwd_iat_total<=flow_duration],0.4936
+C_aux_l1p0,43,PortScan,iat_taux[bwd_iat_total<=flow_duration],0.0024
+C_aux_l1p0,43,PortScan,iat_taux_any,0.8216
+C_aux_l1p0,43,DoS Slowhttptest,viol_taux_imposees_144,1
+C_aux_l1p0,43,DoS Slowhttptest,viol_taux_egalites_imposees,0.8518
+C_aux_l1p0,43,DoS Slowhttptest,viol_gt10_egalites_imposees,0.9976
+C_aux_l1p0,43,DoS Slowhttptest,viol_exces_median_egalites_imposees,0.47427166
+C_aux_l1p0,43,DoS Slowhttptest,viol_taux_inegalites_imposees,0.9996
+C_aux_l1p0,43,DoS Slowhttptest,viol_gt10_inegalites_imposees,0.9968
+C_aux_l1p0,43,DoS Slowhttptest,viol_exces_median_inegalites_imposees,0.5458736
+C_aux_l1p0,43,DoS Slowhttptest,viol_taux_surveiller,0.2642
+C_aux_l1p0,43,DoS Slowhttptest,viol_gt10_surveiller,0.1776
+C_aux_l1p0,43,DoS Slowhttptest,viol_exces_median_surveiller,0.17642475
+C_aux_l1p0,43,DoS Slowhttptest,viol_taux_surveiller[flow_iat_max<=flow_duration],0.264
+C_aux_l1p0,43,DoS Slowhttptest,viol_taux_surveiller[bwd_iat_total<=flow_duration],0.001
+C_aux_l1p0,43,DoS Slowhttptest,iat_taux[flow_iat_max<=flow_duration],0.264
+C_aux_l1p0,43,DoS Slowhttptest,iat_taux[fwd_iat_total<=flow_duration],0.3292
+C_aux_l1p0,43,DoS Slowhttptest,iat_taux[bwd_iat_total<=flow_duration],0.001
+C_aux_l1p0,43,DoS Slowhttptest,iat_taux_any,0.4652
+C_aux_l1p0,43,toutes_classes,viol_taux_imposees_144,1
+C_aux_l1p0,43,toutes_classes,viol_taux_egalites_imposees,0.84021739
+C_aux_l1p0,43,toutes_classes,viol_gt10_egalites_imposees,0.99343478
+C_aux_l1p0,43,toutes_classes,viol_exces_median_egalites_imposees,0.40272714
+C_aux_l1p0,43,toutes_classes,viol_taux_inegalites_imposees,0.999
+C_aux_l1p0,43,toutes_classes,viol_gt10_inegalites_imposees,0.99413043
+C_aux_l1p0,43,toutes_classes,viol_exces_median_inegalites_imposees,0.42313401
+C_aux_l1p0,43,toutes_classes,viol_taux_surveiller,0.59843478
+C_aux_l1p0,43,toutes_classes,viol_gt10_surveiller,0.55986957
+C_aux_l1p0,43,toutes_classes,viol_exces_median_surveiller,2.3606372
+C_aux_l1p0,43,toutes_classes,viol_taux_surveiller[flow_iat_max<=flow_duration],0.5233913
+C_aux_l1p0,43,toutes_classes,viol_taux_surveiller[bwd_iat_total<=flow_duration],0.22230435
+C_aux_l1p0,43,toutes_classes,iat_taux[flow_iat_max<=flow_duration],0.5233913
+C_aux_l1p0,43,toutes_classes,iat_taux[fwd_iat_total<=flow_duration],0.38126087
+C_aux_l1p0,43,toutes_classes,iat_taux[bwd_iat_total<=flow_duration],0.22230435
+C_aux_l1p0,43,toutes_classes,iat_taux_any,0.70382609
+C_aux_l1p0,43,Bot,apres_reparation_taux_imposees_144,0
+C_aux_l1p0,43,PortScan,apres_reparation_taux_imposees_144,0
+C_aux_l1p0,43,DoS Slowhttptest,apres_reparation_taux_imposees_144,0
+C_aux_l1p0,43,Bot,fidelite_rf_avant,0.0004
+C_aux_l1p0,43,Bot,fidelite_rf_naturelle_avant,0
+C_aux_l1p0,43,Bot,diversite_avant,0.96227944
+C_aux_l1p0,43,PortScan,fidelite_rf_avant,0.8168
+C_aux_l1p0,43,PortScan,fidelite_rf_naturelle_avant,0.0002
+C_aux_l1p0,43,PortScan,diversite_avant,0.51374406
+C_aux_l1p0,43,DoS Slowhttptest,fidelite_rf_avant,0.0594
+C_aux_l1p0,43,DoS Slowhttptest,fidelite_rf_naturelle_avant,0
+C_aux_l1p0,43,DoS Slowhttptest,diversite_avant,0.60343057
+C_aux_l1p0,43,Bot,copies_exactes_avant,0
+C_aux_l1p0,43,Bot,quasi_copies_avant,0
+C_aux_l1p0,43,Bot,dcr_mediane_avant,1.6554331
+C_aux_l1p0,43,Bot,wasserstein_avant,0.13897474
+C_aux_l1p0,43,Bot,ecart_correlations_avant,0.30052386
+C_aux_l1p0,43,PortScan,copies_exactes_avant,0
+C_aux_l1p0,43,PortScan,quasi_copies_avant,0
+C_aux_l1p0,43,PortScan,dcr_mediane_avant,1.4425458
+C_aux_l1p0,43,PortScan,wasserstein_avant,0.16715178
+C_aux_l1p0,43,PortScan,ecart_correlations_avant,0.39919384
+C_aux_l1p0,43,DoS Slowhttptest,copies_exactes_avant,0
+C_aux_l1p0,43,DoS Slowhttptest,quasi_copies_avant,0
+C_aux_l1p0,43,DoS Slowhttptest,dcr_mediane_avant,2.8822602
+C_aux_l1p0,43,DoS Slowhttptest,wasserstein_avant,0.21713493
+C_aux_l1p0,43,DoS Slowhttptest,ecart_correlations_avant,0.3864845
+C_aux_l1p0,43,Bot,fidelite_rf_apres,0.001
+C_aux_l1p0,43,Bot,fidelite_rf_naturelle_apres,0
+C_aux_l1p0,43,Bot,diversite_apres,0.94250768
+C_aux_l1p0,43,PortScan,fidelite_rf_apres,0.8218
+C_aux_l1p0,43,PortScan,fidelite_rf_naturelle_apres,0.001
+C_aux_l1p0,43,PortScan,diversite_apres,0.52527678
+C_aux_l1p0,43,DoS Slowhttptest,fidelite_rf_apres,0.0622
+C_aux_l1p0,43,DoS Slowhttptest,fidelite_rf_naturelle_apres,0
+C_aux_l1p0,43,DoS Slowhttptest,diversite_apres,0.62712348
+C_aux_l1p0,43,Bot,copies_exactes_apres,0
+C_aux_l1p0,43,Bot,quasi_copies_apres,0
+C_aux_l1p0,43,Bot,dcr_mediane_apres,1.556851
+C_aux_l1p0,43,Bot,wasserstein_apres,0.12573995
+C_aux_l1p0,43,Bot,ecart_correlations_apres,0.27998214
+C_aux_l1p0,43,PortScan,copies_exactes_apres,0
+C_aux_l1p0,43,PortScan,quasi_copies_apres,0
+C_aux_l1p0,43,PortScan,dcr_mediane_apres,1.4020073
+C_aux_l1p0,43,PortScan,wasserstein_apres,0.15964608
+C_aux_l1p0,43,PortScan,ecart_correlations_apres,0.35918791
+C_aux_l1p0,43,DoS Slowhttptest,copies_exactes_apres,0
+C_aux_l1p0,43,DoS Slowhttptest,quasi_copies_apres,0
+C_aux_l1p0,43,DoS Slowhttptest,dcr_mediane_apres,2.8690065
+C_aux_l1p0,43,DoS Slowhttptest,wasserstein_apres,0.20012333
+C_aux_l1p0,43,DoS Slowhttptest,ecart_correlations_apres,0.37612617
+C_aux_l1p0,43,moyenne_rares,apres_reparation_taux_imposees_144,0
+C_aux_l1p0,43,moyenne_rares,copies_exactes_apres,0
+C_aux_l1p0,43,moyenne_rares,copies_exactes_avant,0
+C_aux_l1p0,43,moyenne_rares,dcr_mediane_apres,1.9426216
+C_aux_l1p0,43,moyenne_rares,dcr_mediane_avant,1.993413
+C_aux_l1p0,43,moyenne_rares,diversite_apres,0.69830265
+C_aux_l1p0,43,moyenne_rares,diversite_avant,0.69315135
+C_aux_l1p0,43,moyenne_rares,ecart_correlations_apres,0.33843208
+C_aux_l1p0,43,moyenne_rares,ecart_correlations_avant,0.3620674
+C_aux_l1p0,43,moyenne_rares,fidelite_rf_apres,0.295
+C_aux_l1p0,43,moyenne_rares,fidelite_rf_avant,0.2922
+C_aux_l1p0,43,moyenne_rares,fidelite_rf_naturelle_apres,0.00033333333
+C_aux_l1p0,43,moyenne_rares,fidelite_rf_naturelle_avant,6.6666667e-05
+C_aux_l1p0,43,moyenne_rares,iat_taux[bwd_iat_total<=flow_duration],0.21926667
+C_aux_l1p0,43,moyenne_rares,iat_taux[flow_iat_max<=flow_duration],0.52346667
+C_aux_l1p0,43,moyenne_rares,iat_taux[fwd_iat_total<=flow_duration],0.3438
+C_aux_l1p0,43,moyenne_rares,iat_taux_any,0.70186667
+C_aux_l1p0,43,moyenne_rares,quasi_copies_apres,0
+C_aux_l1p0,43,moyenne_rares,quasi_copies_avant,0
+C_aux_l1p0,43,moyenne_rares,viol_exces_median_egalites_imposees,0.39579154
+C_aux_l1p0,43,moyenne_rares,viol_exces_median_inegalites_imposees,0.45364968
+C_aux_l1p0,43,moyenne_rares,viol_exces_median_surveiller,2.6472502
+C_aux_l1p0,43,moyenne_rares,viol_gt10_egalites_imposees,0.99173333
+C_aux_l1p0,43,moyenne_rares,viol_gt10_inegalites_imposees,0.9956
+C_aux_l1p0,43,moyenne_rares,viol_gt10_surveiller,0.5664
+C_aux_l1p0,43,moyenne_rares,viol_taux_egalites_imposees,0.8092
+C_aux_l1p0,43,moyenne_rares,viol_taux_imposees_144,1
+C_aux_l1p0,43,moyenne_rares,viol_taux_inegalites_imposees,0.99933333
+C_aux_l1p0,43,moyenne_rares,viol_taux_surveiller,0.60793333
+C_aux_l1p0,43,moyenne_rares,viol_taux_surveiller[bwd_iat_total<=flow_duration],0.21926667
+C_aux_l1p0,43,moyenne_rares,viol_taux_surveiller[flow_iat_max<=flow_duration],0.52346667
+C_aux_l1p0,43,moyenne_rares,wasserstein_apres,0.16183645
+C_aux_l1p0,43,moyenne_rares,wasserstein_avant,0.17442048

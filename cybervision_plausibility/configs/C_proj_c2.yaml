@@ -1,0 +1,13 @@
+# Tâche 6 — C_proj : modèle C de la v1 (B + critique à projection) adapté à C2. Variante de COMPARAISON
+# (la contribution centrale est la classification auxiliaire, pas la projection).
+# Critique à projection avec les couches cachées de C2 ([256, 256, 128]).
+# Budget, validation et données : ceux de C2 (hérités, non modifiables).
+# λ_plaus n'est PAS écrit ici : il est lu par variantes.py dans
+# resultats/v2/calibration_lambda/choix.json (tâche 3), comme pour B retenu (un facteur change : le critique).
+herite_de: cybervision_gan/configs/model_a_calibration_small.yaml
+
+project:
+  name: p3-C_proj-c2
+
+model:
+  critique: projection

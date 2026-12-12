@@ -1,0 +1,14 @@
+# Tâche 6 — ablation C_proj + aux : critique à projection + classification auxiliaire (λ_cls retenu).
+# Variante de COMPARAISON seulement. Ne contient VOLONTAIREMENT ni λ_plaus ni λ_cls ni SHA-256 :
+# variantes.py lit λ_plaus (tâche 3) et λ_cls (tâche 5) dans resultats/v2/*/choix.json et le SHA-256 du
+# classifieur gelé dans son fichier JSON ; les valeurs effectives sont dans config_effective.yaml.
+herite_de: cybervision_gan/configs/model_a_calibration_small.yaml
+
+project:
+  name: p3-C_proj-aux-c2
+
+model:
+  critique: projection
+
+classification_auxiliaire:
+  dossier: cybervision_plausibility/sorties/classifieur_auxiliaire

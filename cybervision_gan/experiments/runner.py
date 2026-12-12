@@ -6,6 +6,7 @@ import copy
 import json
 import traceback
 import uuid
+from collections.abc import Callable
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
@@ -20,7 +21,12 @@ from cybervision_gan.training.instrumentation import (
     count_trainable_parameters,
     runtime_environment,
 )
-from cybervision_gan.training.train import create_dataloader, set_seed, train_wgan_gp
+from cybervision_gan.training.train import (
+    GeneratorLossExtra,
+    create_dataloader,
+    set_seed,
+    train_wgan_gp,
+)
 from cybervision_gan.training.validation import (
     build_validation_protocol,
     save_validation_protocol,
@@ -70,16 +76,27 @@ def validate_config(config: dict[str, Any]) -> None:
             raise ValueError("validation.interval_critic_updates doit être positif ou null.")
 
 
-def build_models(config: dict[str, Any]) -> tuple[Generator, Critic]:
+# Construit un critique alternatif depuis la configuration effective (ex. projection, P3).
+CriticFactory = Callable[[dict[str, Any]], torch.nn.Module]
+# Construit le terme additionnel de la perte G depuis la configuration effective (ou None).
+GeneratorLossExtraFactory = Callable[[dict[str, Any]], GeneratorLossExtra | None]
+
+
+def build_models(
+    config: dict[str, Any], critic_factory: CriticFactory | None = None,
+) -> tuple[Generator, torch.nn.Module]:
     model = config["model"]
     generator = Generator(
         model["latent_dim"], model["n_classes"], model["n_features"],
         model["embedding_dim"], model["generator_hidden_dims"],
     )
-    critic = Critic(
-        model["n_classes"], model["n_features"], model["embedding_dim"],
-        model["critic_hidden_dims"],
-    )
+    if critic_factory is not None:
+        critic = critic_factory(config)
+    else:
+        critic = Critic(
+            model["n_classes"], model["n_features"], model["embedding_dim"],
+            model["critic_hidden_dims"],
+        )
     return generator, critic
 
 
@@ -130,7 +147,7 @@ def _write_dry_run_summary(
     run_id: str,
     config: dict[str, Any],
     generator: Generator,
-    critic: Critic,
+    critic: torch.nn.Module,
 ) -> None:
     requested_device = config.get("device", "cuda" if torch.cuda.is_available() else "cpu")
     device = torch.device(requested_device)
@@ -296,6 +313,8 @@ def run_experiment(
     critic_updates: int | None = None,
     device: str | None = None,
     dry_run: bool = False,
+    critic_factory: CriticFactory | None = None,
+    generator_loss_extra_factory: GeneratorLossExtraFactory | None = None,
 ) -> Path:
     if dry_run and resume_run is not None:
         raise ValueError("--dry-run et --resume-run sont incompatibles.")
@@ -324,7 +343,7 @@ def run_experiment(
 
     try:
         set_seed(int(config["project"]["seed"]))
-        generator, critic = build_models(config)
+        generator, critic = build_models(config, critic_factory=critic_factory)
         if dry_run:
             _write_dry_run_summary(run_dir, run_id, config, generator, critic)
             return run_dir
@@ -362,6 +381,10 @@ def run_experiment(
                 num_workers=int(training.get("num_workers", 0)),
                 drop_last=True,
             )
+        generator_loss_extra = (
+            generator_loss_extra_factory(config)
+            if generator_loss_extra_factory is not None else None
+        )
         history = train_wgan_gp(
             generator, critic, train_loader, val_loader, config,
             run_dir / "checkpoints",
@@ -369,6 +392,7 @@ def run_experiment(
             artifact_dir=run_dir,
             run_id=run_id,
             validation_protocol=validation_protocol,
+            generator_loss_extra=generator_loss_extra,
         )
         training_metrics_path = run_dir / "checkpoints" / "training_metrics.json"
         training_history = (

@@ -37,13 +37,15 @@ from cvgen_data.audit import near_duplicate_rate  # noqa: E402            (Perso
 from cvgen_data.constraints import check_rows  # noqa: E402               (Personne 1)
 from cvgen_data.scaling import FlowScaler  # noqa: E402                   (Personne 1)
 from cybervision_gan.evaluation.generate import generate_conditioned, vectors_to_matrices  # noqa: E402  (Personne 2)
+import mesures_generation  # noqa: E402                                                  (partagé tâches 5 et 8)
 from reparation import effort_reparation, reparer  # noqa: E402                                  (étape 6)
+from contraintes import regles_a_surveiller, regles_imposees  # noqa: E402   (fichier commun P1/P3, v2)
 
 DOSSIER = Path(__file__).resolve().parent
 ARTEFACTS = RACINE / "cybervision_data" / "artifacts"
 DONNEES = RACINE / "cybervision_data" / "data" / "processed"
-CATALOGUE = DOSSIER / "resultats" / "catalogue_contraintes.csv"
-SORTIE = DOSSIER / "resultats" / "comparaison"
+CATALOGUE = DOSSIER / "resultats" / "v1" / "catalogue_contraintes.csv"
+SORTIE = DOSSIER / "resultats" / "v1" / "comparaison"
 
 MODELES = {"A": "modele_A", "B": "modele_B_lambda0.1", "C": "modele_C_lambda0.1"}
 CLASSES_CIBLES = ["Bot", "PortScan", "DoS Slowhttptest"]
@@ -95,9 +97,12 @@ def generer(generateur, cfg, labels: dict, variables: list[str]) -> pd.DataFrame
 # 1 et 5. Plausibilité (outil de la Personne 1) et analyse des échecs
 # ----------------------------------------------------------------------------
 def plausibilite(brut: pd.DataFrame, cat: pd.DataFrame, schema: dict, nom: str):
-    """Taux de connexions cassant >= 1 règle : global, par famille, par classe cible + taux par règle."""
+    """Taux de connexions cassant >= 1 règle : global, par famille, par classe cible + taux par règle.
+
+    Les règles « à surveiller » (non imposées) sont mesurées à part : taux global, par règle
+    et par classe cible (colonnes `surveiller_*`)."""
     v = check_rows(brut, schema)
-    gardees = cat.index[cat["decision"] == "gardée"]
+    gardees = regles_imposees()          # v2 : fichier commun P1/P3 (mêmes 144 règles que le catalogue v1)
     fiables_p1 = [r for r, f in schema["reliability"].items() if f == "reliable"]
     ligne = {"jeu": nom, "n": len(brut),
              "taux_144_regles_gardees": v[gardees].any(axis=1).mean(),
@@ -109,6 +114,13 @@ def plausibilite(brut: pd.DataFrame, cat: pd.DataFrame, schema: dict, nom: str):
     for classe in CLASSES_CIBLES:
         masque = (brut["label"] == classe).to_numpy()
         ligne[f"classe_{classe}"] = v.loc[masque, gardees].any(axis=1).mean()
+    surveiller = regles_a_surveiller()
+    ligne["surveiller_taux_global"] = v[surveiller].any(axis=1).mean()
+    for regle in surveiller:
+        ligne[f"surveiller_{regle}"] = v[regle].mean()
+        for classe in CLASSES_CIBLES:
+            masque = (brut["label"] == classe).to_numpy()
+            ligne[f"surveiller_{regle}_{classe}"] = v.loc[masque, regle].mean()
     return ligne, v[gardees].mean().rename(nom)
 
 
@@ -159,11 +171,8 @@ def par_classe_cible(faux: pd.DataFrame, train_scaled: pd.DataFrame, variables, 
 # 6. Fidélité à la classe : Random Forest indépendant, entraîné sur le train réel
 # ----------------------------------------------------------------------------
 def entrainer_juge(train_scaled: pd.DataFrame, variables, n_par_classe: int = 3000):
-    echantillon = pd.concat([g.sample(n=min(len(g), n_par_classe), random_state=SEED)
-                             for _, g in train_scaled.groupby("label")])
-    juge = RandomForestClassifier(n_estimators=200, n_jobs=-1, random_state=SEED)
-    juge.fit(echantillon[variables].to_numpy(np.float32), echantillon["label"])
-    return juge
+    """Forêt de fidélité : définition unique dans `mesures_generation` (mêmes paramètres qu'avant)."""
+    return mesures_generation.entrainer_juge(train_scaled, variables, n_par_classe)
 
 
 def taux_reconnaissance(juge, df: pd.DataFrame, variables, nom: str) -> dict:

@@ -1,0 +1,10 @@
+{
+  "reference": "comparaison_finale_complete",
+  "autre": "comparaison_finale",
+  "paires_comparees": 1364,
+  "ecart_max_points_par_classe": 3.58,
+  "ecart_min_points_moyenne_rares": -0.36,
+  "ecart_max_points_moyenne_rares": 1.29,
+  "ecart_max_abs_points_moyenne_rares": 1.29,
+  "ecart_max_hors_rf": 0.00019999999999997797
+}

@@ -1,0 +1,31 @@
+{
+  "smoke": false,
+  "estimation_min": {
+    "donnees": 5,
+    "tests": 6,
+    "A": 5,
+    "tache3": 10,
+    "tache5": 20,
+    "variantes": 10,
+    "choix_variante": 12,
+    "seed43": 10,
+    "regime_reduit": 25,
+    "comparaison_finale": 20,
+    "recapitulatif": 1,
+    "complement_seed43": 14
+  },
+  "reelle_s": {
+    "donnees": 33.2,
+    "tests": 153.1,
+    "A": 8.8,
+    "tache3": 3.9,
+    "tache5": 3.2,
+    "variantes": 2.0,
+    "choix_variante": 0.4,
+    "seed43": 1.0,
+    "regime_reduit": 6.0,
+    "comparaison_finale": 0.0,
+    "recapitulatif": 5.2,
+    "complement_seed43": 667.6
+  }
+}

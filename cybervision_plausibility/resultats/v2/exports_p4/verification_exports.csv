@@ -1,0 +1,175 @@
+seed,ratio,export,controle,statut,detail
+42,0.5,-,effectif total = Safia,OK,3089 vs 3089
+42,0.5,-,provenance : seed de génération 4242,OK,
+42,0.5,-,provenance : effectifs,OK,"{'Bot': 496, 'PortScan': 605, 'DoS Slowhttptest': 1988}"
+42,0.5,-,provenance : 63 variables ordonnées,OK,
+42,0.5,-,provenance : règle d'arrondi,OK,
+42,0.5,scaled,"forme (n, 65)",OK,"(3089, 65)"
+42,0.5,scaled,colonnes = 63 variables ordonnées + label + label_index,OK,
+42,0.5,scaled,effectifs par classe,OK,"{'DoS Slowhttptest': 1988, 'PortScan': 605, 'Bot': 496}"
+42,0.5,scaled,label_index cohérent,OK,
+42,0.5,scaled,aucun NaN / inf,OK,
+42,0.5,scaled,mêmes étiquettes dans le même ordre que scaled,OK,
+42,0.5,scaled,SHA-256 = provenance,OK,
+42,0.5,scaled,"valeurs dans [-1, 1]",OK,min -1.0000 max 1.0000
+42,0.5,raw_inverse,"forme (n, 65)",OK,"(3089, 65)"
+42,0.5,raw_inverse,colonnes = 63 variables ordonnées + label + label_index,OK,
+42,0.5,raw_inverse,effectifs par classe,OK,"{'DoS Slowhttptest': 1988, 'PortScan': 605, 'Bot': 496}"
+42,0.5,raw_inverse,label_index cohérent,OK,
+42,0.5,raw_inverse,aucun NaN / inf,OK,
+42,0.5,raw_inverse,mêmes étiquettes dans le même ordre que scaled,OK,
+42,0.5,raw_inverse,SHA-256 = provenance,OK,
+42,0.5,postprocessed,"forme (n, 65)",OK,"(3089, 65)"
+42,0.5,postprocessed,colonnes = 63 variables ordonnées + label + label_index,OK,
+42,0.5,postprocessed,effectifs par classe,OK,"{'DoS Slowhttptest': 1988, 'PortScan': 605, 'Bot': 496}"
+42,0.5,postprocessed,label_index cohérent,OK,
+42,0.5,postprocessed,aucun NaN / inf,OK,
+42,0.5,postprocessed,mêmes étiquettes dans le même ordre que scaled,OK,
+42,0.5,postprocessed,SHA-256 = provenance,OK,
+42,0.5,postprocessed,0 violation des règles imposées (réparation P3),OK,0 lignes en violation
+42,0.5,-,effectifs identiques à P2 (provenance de Safia),OK,"P2 {'Bot': 496, 'PortScan': 605, 'DoS Slowhttptest': 1988}"
+42,1.0,-,effectif total = Safia,OK,6176 vs 6176
+42,1.0,-,provenance : seed de génération 4242,OK,
+42,1.0,-,provenance : effectifs,OK,"{'Bot': 991, 'PortScan': 1209, 'DoS Slowhttptest': 3976}"
+42,1.0,-,provenance : 63 variables ordonnées,OK,
+42,1.0,-,provenance : règle d'arrondi,OK,
+42,1.0,scaled,"forme (n, 65)",OK,"(6176, 65)"
+42,1.0,scaled,colonnes = 63 variables ordonnées + label + label_index,OK,
+42,1.0,scaled,effectifs par classe,OK,"{'DoS Slowhttptest': 3976, 'PortScan': 1209, 'Bot': 991}"
+42,1.0,scaled,label_index cohérent,OK,
+42,1.0,scaled,aucun NaN / inf,OK,
+42,1.0,scaled,mêmes étiquettes dans le même ordre que scaled,OK,
+42,1.0,scaled,SHA-256 = provenance,OK,
+42,1.0,scaled,"valeurs dans [-1, 1]",OK,min -1.0000 max 1.0000
+42,1.0,raw_inverse,"forme (n, 65)",OK,"(6176, 65)"
+42,1.0,raw_inverse,colonnes = 63 variables ordonnées + label + label_index,OK,
+42,1.0,raw_inverse,effectifs par classe,OK,"{'DoS Slowhttptest': 3976, 'PortScan': 1209, 'Bot': 991}"
+42,1.0,raw_inverse,label_index cohérent,OK,
+42,1.0,raw_inverse,aucun NaN / inf,OK,
+42,1.0,raw_inverse,mêmes étiquettes dans le même ordre que scaled,OK,
+42,1.0,raw_inverse,SHA-256 = provenance,OK,
+42,1.0,postprocessed,"forme (n, 65)",OK,"(6176, 65)"
+42,1.0,postprocessed,colonnes = 63 variables ordonnées + label + label_index,OK,
+42,1.0,postprocessed,effectifs par classe,OK,"{'DoS Slowhttptest': 3976, 'PortScan': 1209, 'Bot': 991}"
+42,1.0,postprocessed,label_index cohérent,OK,
+42,1.0,postprocessed,aucun NaN / inf,OK,
+42,1.0,postprocessed,mêmes étiquettes dans le même ordre que scaled,OK,
+42,1.0,postprocessed,SHA-256 = provenance,OK,
+42,1.0,postprocessed,0 violation des règles imposées (réparation P3),OK,0 lignes en violation
+42,1.0,-,effectifs identiques à P2 (provenance de Safia),OK,"P2 {'Bot': 991, 'PortScan': 1209, 'DoS Slowhttptest': 3976}"
+42,2.0,-,effectif total = Safia,OK,12352 vs 12352
+42,2.0,-,provenance : seed de génération 4242,OK,
+42,2.0,-,provenance : effectifs,OK,"{'Bot': 1982, 'PortScan': 2418, 'DoS Slowhttptest': 7952}"
+42,2.0,-,provenance : 63 variables ordonnées,OK,
+42,2.0,-,provenance : règle d'arrondi,OK,
+42,2.0,scaled,"forme (n, 65)",OK,"(12352, 65)"
+42,2.0,scaled,colonnes = 63 variables ordonnées + label + label_index,OK,
+42,2.0,scaled,effectifs par classe,OK,"{'DoS Slowhttptest': 7952, 'PortScan': 2418, 'Bot': 1982}"
+42,2.0,scaled,label_index cohérent,OK,
+42,2.0,scaled,aucun NaN / inf,OK,
+42,2.0,scaled,mêmes étiquettes dans le même ordre que scaled,OK,
+42,2.0,scaled,SHA-256 = provenance,OK,
+42,2.0,scaled,"valeurs dans [-1, 1]",OK,min -1.0000 max 1.0000
+42,2.0,raw_inverse,"forme (n, 65)",OK,"(12352, 65)"
+42,2.0,raw_inverse,colonnes = 63 variables ordonnées + label + label_index,OK,
+42,2.0,raw_inverse,effectifs par classe,OK,"{'DoS Slowhttptest': 7952, 'PortScan': 2418, 'Bot': 1982}"
+42,2.0,raw_inverse,label_index cohérent,OK,
+42,2.0,raw_inverse,aucun NaN / inf,OK,
+42,2.0,raw_inverse,mêmes étiquettes dans le même ordre que scaled,OK,
+42,2.0,raw_inverse,SHA-256 = provenance,OK,
+42,2.0,postprocessed,"forme (n, 65)",OK,"(12352, 65)"
+42,2.0,postprocessed,colonnes = 63 variables ordonnées + label + label_index,OK,
+42,2.0,postprocessed,effectifs par classe,OK,"{'DoS Slowhttptest': 7952, 'PortScan': 2418, 'Bot': 1982}"
+42,2.0,postprocessed,label_index cohérent,OK,
+42,2.0,postprocessed,aucun NaN / inf,OK,
+42,2.0,postprocessed,mêmes étiquettes dans le même ordre que scaled,OK,
+42,2.0,postprocessed,SHA-256 = provenance,OK,
+42,2.0,postprocessed,0 violation des règles imposées (réparation P3),OK,0 lignes en violation
+42,2.0,-,effectifs identiques à P2 (provenance de Safia),OK,"P2 {'Bot': 1982, 'PortScan': 2418, 'DoS Slowhttptest': 7952}"
+43,0.5,-,effectif total = Safia,OK,3089 vs 3089
+43,0.5,-,provenance : seed de génération 4242,OK,
+43,0.5,-,provenance : effectifs,OK,"{'Bot': 496, 'PortScan': 605, 'DoS Slowhttptest': 1988}"
+43,0.5,-,provenance : 63 variables ordonnées,OK,
+43,0.5,-,provenance : règle d'arrondi,OK,
+43,0.5,scaled,"forme (n, 65)",OK,"(3089, 65)"
+43,0.5,scaled,colonnes = 63 variables ordonnées + label + label_index,OK,
+43,0.5,scaled,effectifs par classe,OK,"{'DoS Slowhttptest': 1988, 'PortScan': 605, 'Bot': 496}"
+43,0.5,scaled,label_index cohérent,OK,
+43,0.5,scaled,aucun NaN / inf,OK,
+43,0.5,scaled,mêmes étiquettes dans le même ordre que scaled,OK,
+43,0.5,scaled,SHA-256 = provenance,OK,
+43,0.5,scaled,"valeurs dans [-1, 1]",OK,min -1.0000 max 1.0000
+43,0.5,raw_inverse,"forme (n, 65)",OK,"(3089, 65)"
+43,0.5,raw_inverse,colonnes = 63 variables ordonnées + label + label_index,OK,
+43,0.5,raw_inverse,effectifs par classe,OK,"{'DoS Slowhttptest': 1988, 'PortScan': 605, 'Bot': 496}"
+43,0.5,raw_inverse,label_index cohérent,OK,
+43,0.5,raw_inverse,aucun NaN / inf,OK,
+43,0.5,raw_inverse,mêmes étiquettes dans le même ordre que scaled,OK,
+43,0.5,raw_inverse,SHA-256 = provenance,OK,
+43,0.5,postprocessed,"forme (n, 65)",OK,"(3089, 65)"
+43,0.5,postprocessed,colonnes = 63 variables ordonnées + label + label_index,OK,
+43,0.5,postprocessed,effectifs par classe,OK,"{'DoS Slowhttptest': 1988, 'PortScan': 605, 'Bot': 496}"
+43,0.5,postprocessed,label_index cohérent,OK,
+43,0.5,postprocessed,aucun NaN / inf,OK,
+43,0.5,postprocessed,mêmes étiquettes dans le même ordre que scaled,OK,
+43,0.5,postprocessed,SHA-256 = provenance,OK,
+43,0.5,postprocessed,0 violation des règles imposées (réparation P3),OK,0 lignes en violation
+43,0.5,-,effectifs identiques à P2 (provenance de Safia),OK,"P2 {'Bot': 496, 'PortScan': 605, 'DoS Slowhttptest': 1988}"
+43,1.0,-,effectif total = Safia,OK,6176 vs 6176
+43,1.0,-,provenance : seed de génération 4242,OK,
+43,1.0,-,provenance : effectifs,OK,"{'Bot': 991, 'PortScan': 1209, 'DoS Slowhttptest': 3976}"
+43,1.0,-,provenance : 63 variables ordonnées,OK,
+43,1.0,-,provenance : règle d'arrondi,OK,
+43,1.0,scaled,"forme (n, 65)",OK,"(6176, 65)"
+43,1.0,scaled,colonnes = 63 variables ordonnées + label + label_index,OK,
+43,1.0,scaled,effectifs par classe,OK,"{'DoS Slowhttptest': 3976, 'PortScan': 1209, 'Bot': 991}"
+43,1.0,scaled,label_index cohérent,OK,
+43,1.0,scaled,aucun NaN / inf,OK,
+43,1.0,scaled,mêmes étiquettes dans le même ordre que scaled,OK,
+43,1.0,scaled,SHA-256 = provenance,OK,
+43,1.0,scaled,"valeurs dans [-1, 1]",OK,min -1.0000 max 1.0000
+43,1.0,raw_inverse,"forme (n, 65)",OK,"(6176, 65)"
+43,1.0,raw_inverse,colonnes = 63 variables ordonnées + label + label_index,OK,
+43,1.0,raw_inverse,effectifs par classe,OK,"{'DoS Slowhttptest': 3976, 'PortScan': 1209, 'Bot': 991}"
+43,1.0,raw_inverse,label_index cohérent,OK,
+43,1.0,raw_inverse,aucun NaN / inf,OK,
+43,1.0,raw_inverse,mêmes étiquettes dans le même ordre que scaled,OK,
+43,1.0,raw_inverse,SHA-256 = provenance,OK,
+43,1.0,postprocessed,"forme (n, 65)",OK,"(6176, 65)"
+43,1.0,postprocessed,colonnes = 63 variables ordonnées + label + label_index,OK,
+43,1.0,postprocessed,effectifs par classe,OK,"{'DoS Slowhttptest': 3976, 'PortScan': 1209, 'Bot': 991}"
+43,1.0,postprocessed,label_index cohérent,OK,
+43,1.0,postprocessed,aucun NaN / inf,OK,
+43,1.0,postprocessed,mêmes étiquettes dans le même ordre que scaled,OK,
+43,1.0,postprocessed,SHA-256 = provenance,OK,
+43,1.0,postprocessed,0 violation des règles imposées (réparation P3),OK,0 lignes en violation
+43,1.0,-,effectifs identiques à P2 (provenance de Safia),OK,"P2 {'Bot': 991, 'PortScan': 1209, 'DoS Slowhttptest': 3976}"
+43,2.0,-,effectif total = Safia,OK,12352 vs 12352
+43,2.0,-,provenance : seed de génération 4242,OK,
+43,2.0,-,provenance : effectifs,OK,"{'Bot': 1982, 'PortScan': 2418, 'DoS Slowhttptest': 7952}"
+43,2.0,-,provenance : 63 variables ordonnées,OK,
+43,2.0,-,provenance : règle d'arrondi,OK,
+43,2.0,scaled,"forme (n, 65)",OK,"(12352, 65)"
+43,2.0,scaled,colonnes = 63 variables ordonnées + label + label_index,OK,
+43,2.0,scaled,effectifs par classe,OK,"{'DoS Slowhttptest': 7952, 'PortScan': 2418, 'Bot': 1982}"
+43,2.0,scaled,label_index cohérent,OK,
+43,2.0,scaled,aucun NaN / inf,OK,
+43,2.0,scaled,mêmes étiquettes dans le même ordre que scaled,OK,
+43,2.0,scaled,SHA-256 = provenance,OK,
+43,2.0,scaled,"valeurs dans [-1, 1]",OK,min -1.0000 max 1.0000
+43,2.0,raw_inverse,"forme (n, 65)",OK,"(12352, 65)"
+43,2.0,raw_inverse,colonnes = 63 variables ordonnées + label + label_index,OK,
+43,2.0,raw_inverse,effectifs par classe,OK,"{'DoS Slowhttptest': 7952, 'PortScan': 2418, 'Bot': 1982}"
+43,2.0,raw_inverse,label_index cohérent,OK,
+43,2.0,raw_inverse,aucun NaN / inf,OK,
+43,2.0,raw_inverse,mêmes étiquettes dans le même ordre que scaled,OK,
+43,2.0,raw_inverse,SHA-256 = provenance,OK,
+43,2.0,postprocessed,"forme (n, 65)",OK,"(12352, 65)"
+43,2.0,postprocessed,colonnes = 63 variables ordonnées + label + label_index,OK,
+43,2.0,postprocessed,effectifs par classe,OK,"{'DoS Slowhttptest': 7952, 'PortScan': 2418, 'Bot': 1982}"
+43,2.0,postprocessed,label_index cohérent,OK,
+43,2.0,postprocessed,aucun NaN / inf,OK,
+43,2.0,postprocessed,mêmes étiquettes dans le même ordre que scaled,OK,
+43,2.0,postprocessed,SHA-256 = provenance,OK,
+43,2.0,postprocessed,0 violation des règles imposées (réparation P3),OK,0 lignes en violation
+43,2.0,-,effectifs identiques à P2 (provenance de Safia),OK,"P2 {'Bot': 1982, 'PortScan': 2418, 'DoS Slowhttptest': 7952}"

@@ -1,0 +1,262 @@
+{
+  "sha256": "0d1727236be299f1cb15403116cb2673bdcebbd6f5a21554de85045c18e41081",
+  "famille": "MLP (torch)",
+  "config_modele": {
+    "n_features": 63,
+    "n_classes": 11,
+    "hidden_dims": [
+      256,
+      256,
+      128
+    ],
+    "dropout": 0.1
+  },
+  "parametres": 116491,
+  "gele": true,
+  "train": "train_scaled.parquet",
+  "train_sha256": "e2973dafd3f2fc993bb1e67a708fdfe4d1ba29c746cd51fa78e5ee6c17f77f2f",
+  "train_lignes": 1560917,
+  "val": "val_scaled.parquet",
+  "val_sha256": "f854703b4e391da6f753c044f5c1dfe7ad1bcc55b2c8a63f8e4097d86cf9755d",
+  "val_lignes": 336496,
+  "effectifs_train": {
+    "BENIGN": 1325506,
+    "Bot": 991,
+    "DDoS": 88443,
+    "DoS GoldenEye": 7491,
+    "DoS Hulk": 121512,
+    "DoS Slowhttptest": 3976,
+    "DoS slowloris": 3836,
+    "FTP-Patator": 4186,
+    "PortScan": 1209,
+    "SSH-Patator": 2273,
+    "Web Attack": 1494
+  },
+  "test_lu": false,
+  "graine": 20261212,
+  "pas_total": 6000,
+  "batch": 512,
+  "lr": 0.001,
+  "pas_retenu": 3000,
+  "critere_selection": "val_rappel_moyen",
+  "duree_s": 82.8,
+  "historique": [
+    {
+      "pas": 250,
+      "perte_train": 0.1919085681438446,
+      "val_rappel_moyen": 0.9504121102067963,
+      "val_f1_macro": 0.3914977586235542
+    },
+    {
+      "pas": 500,
+      "perte_train": 0.11420243233442307,
+      "val_rappel_moyen": 0.9652367257923693,
+      "val_f1_macro": 0.4803770155902244
+    },
+    {
+      "pas": 750,
+      "perte_train": 0.11036647856235504,
+      "val_rappel_moyen": 0.966623129690698,
+      "val_f1_macro": 0.49814988099211027
+    },
+    {
+      "pas": 1000,
+      "perte_train": 0.07381704449653625,
+      "val_rappel_moyen": 0.9693415232166817,
+      "val_f1_macro": 0.48233202086753996
+    },
+    {
+      "pas": 1250,
+      "perte_train": 0.07941119372844696,
+      "val_rappel_moyen": 0.9780344807363336,
+      "val_f1_macro": 0.5080567551329047
+    },
+    {
+      "pas": 1500,
+      "perte_train": 0.03420175984501839,
+      "val_rappel_moyen": 0.9694209139860536,
+      "val_f1_macro": 0.5143176183874109
+    },
+    {
+      "pas": 1750,
+      "perte_train": 0.05280579626560211,
+      "val_rappel_moyen": 0.9811044747962391,
+      "val_f1_macro": 0.5366226559111221
+    },
+    {
+      "pas": 2000,
+      "perte_train": 0.05153772607445717,
+      "val_rappel_moyen": 0.9823428138702902,
+      "val_f1_macro": 0.5763638437932274
+    },
+    {
+      "pas": 2250,
+      "perte_train": 0.04736602306365967,
+      "val_rappel_moyen": 0.9827345847302111,
+      "val_f1_macro": 0.5943541157493789
+    },
+    {
+      "pas": 2500,
+      "perte_train": 0.06364747136831284,
+      "val_rappel_moyen": 0.9825133155521044,
+      "val_f1_macro": 0.5436232623091614
+    },
+    {
+      "pas": 2750,
+      "perte_train": 0.06653530895709991,
+      "val_rappel_moyen": 0.9830399789750913,
+      "val_f1_macro": 0.5414622787905835
+    },
+    {
+      "pas": 3000,
+      "perte_train": 0.041346218436956406,
+      "val_rappel_moyen": 0.9848530547085134,
+      "val_f1_macro": 0.603975820869484
+    },
+    {
+      "pas": 3250,
+      "perte_train": 0.023245753720402718,
+      "val_rappel_moyen": 0.974228720530542,
+      "val_f1_macro": 0.5734035930571588
+    },
+    {
+      "pas": 3500,
+      "perte_train": 0.014874535612761974,
+      "val_rappel_moyen": 0.9731554847468654,
+      "val_f1_macro": 0.627589942643053
+    },
+    {
+      "pas": 3750,
+      "perte_train": 0.01896168664097786,
+      "val_rappel_moyen": 0.9714970393760254,
+      "val_f1_macro": 0.5917087720464286
+    },
+    {
+      "pas": 4000,
+      "perte_train": 0.02913510426878929,
+      "val_rappel_moyen": 0.9737308924546707,
+      "val_f1_macro": 0.592367330604966
+    },
+    {
+      "pas": 4250,
+      "perte_train": 0.026353998109698296,
+      "val_rappel_moyen": 0.9762886861764276,
+      "val_f1_macro": 0.5810971018927842
+    },
+    {
+      "pas": 4500,
+      "perte_train": 0.03269540145993233,
+      "val_rappel_moyen": 0.9755333860998706,
+      "val_f1_macro": 0.579276080791704
+    },
+    {
+      "pas": 4750,
+      "perte_train": 0.039809487760066986,
+      "val_rappel_moyen": 0.9740275183346441,
+      "val_f1_macro": 0.6129092170566556
+    },
+    {
+      "pas": 5000,
+      "perte_train": 0.021141815930604935,
+      "val_rappel_moyen": 0.9741805208564878,
+      "val_f1_macro": 0.5975123148751929
+    },
+    {
+      "pas": 5250,
+      "perte_train": 0.0473787896335125,
+      "val_rappel_moyen": 0.9741505471887777,
+      "val_f1_macro": 0.6397850002658019
+    },
+    {
+      "pas": 5500,
+      "perte_train": 0.026866573840379715,
+      "val_rappel_moyen": 0.9734399704581292,
+      "val_f1_macro": 0.6287670326731132
+    },
+    {
+      "pas": 5750,
+      "perte_train": 0.02035960741341114,
+      "val_rappel_moyen": 0.9730760120224805,
+      "val_f1_macro": 0.6261134459561929
+    },
+    {
+      "pas": 6000,
+      "perte_train": 0.03242862969636917,
+      "val_rappel_moyen": 0.9764560760304732,
+      "val_f1_macro": 0.6485493733115635
+    }
+  ],
+  "validation": {
+    "rappel_moyen": 0.9848530547085134,
+    "par_classe": {
+      "BENIGN": {
+        "precision": 0.9994494526360732,
+        "rappel": 0.9380525374099683,
+        "f1": 0.9677782008739959,
+        "effectif": 284483
+      },
+      "Bot": {
+        "precision": 0.0370630598981205,
+        "rappel": 0.9952830188679245,
+        "f1": 0.0714648602878916,
+        "effectif": 212
+      },
+      "DDoS": {
+        "precision": 0.9837720879913451,
+        "rappel": 0.9994242947610823,
+        "f1": 0.9915364245287916,
+        "effectif": 19107
+      },
+      "DoS GoldenEye": {
+        "precision": 0.9000900090009001,
+        "rappel": 0.9925558312655087,
+        "f1": 0.9440641963653528,
+        "effectif": 2015
+      },
+      "DoS Hulk": {
+        "precision": 0.9973710746182657,
+        "rappel": 0.995041856788704,
+        "f1": 0.9962051042247442,
+        "effectif": 27833
+      },
+      "DoS Slowhttptest": {
+        "precision": 0.10707070707070707,
+        "rappel": 0.9875776397515528,
+        "f1": 0.19319562575941676,
+        "effectif": 161
+      },
+      "DoS slowloris": {
+        "precision": 0.6178107606679035,
+        "rappel": 0.9985007496251874,
+        "f1": 0.7633237822349571,
+        "effectif": 667
+      },
+      "FTP-Patator": {
+        "precision": 0.8291505791505791,
+        "rappel": 1.0,
+        "f1": 0.9065963060686015,
+        "effectif": 859
+      },
+      "PortScan": {
+        "precision": 0.06225165562913907,
+        "rappel": 0.9690721649484536,
+        "f1": 0.11698817672682015,
+        "effectif": 388
+      },
+      "SSH-Patator": {
+        "precision": 0.11730515191545575,
+        "rappel": 0.9977528089887641,
+        "f1": 0.20992907801418442,
+        "effectif": 445
+      },
+      "Web Attack": {
+        "precision": 0.3223480947476828,
+        "rappel": 0.9601226993865031,
+        "f1": 0.48265227447956816,
+        "effectif": 326
+      }
+    },
+    "f1_macro": 0.603975820869484,
+    "exactitude": 0.9470513765393942
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "lambda_retenu": 0.3,
+  "run": "B_c2_lambda0p3_seed42",
+  "penalite_validation": 0.057224489748477936,
+  "reduction_penalite_vs_A": 0.7199371521977478,
+  "distance_finale": 0.10702342353761196,
+  "regle": "admissible si distance ≤ distance(A) × 1.10 ; parmi les admissibles qui réduisent la pénalité de A, pénalité de validation la plus faible ; égalité : plus petit λ ; aucun : λ = 0 (aucune pénalité bénéfique)",
+  "distance_A": 0.10416233725845814,
+  "seuil_distance": 0.11457857098430396,
+  "penalite_A": 0.2043273150920868,
+  "distance_A_P2_information": 0.10477
+}
