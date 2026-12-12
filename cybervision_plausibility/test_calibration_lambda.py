@@ -49,7 +49,8 @@ def test_seuil_inclus_et_egalite_au_plus_petit_lambda():
 def test_aucun_admissible_donne_lambda_0():
     b = [_ligne("b003", 0.03, 0.2, 1.0), _ligne("b01", 0.1, 0.111, 0.5)]    # tous au-delà de +10 %
     tableau, choix = cl.selectionner(A, b)
-    assert choix["lambda_retenu"] == 0.0 and choix["run"] == "A" and "aucun" in choix["raison"]
+    assert choix["lambda_retenu"] == 0.0 and choix["run"] == "A"
+    assert "aucune pénalité bénéfique" in choix["raison"]
     assert list(tableau.loc[tableau["retenu"], "run"]) == ["A"]
 
 
@@ -60,11 +61,18 @@ def test_penalite_la_plus_faible_et_non_lambda_maximum():
     assert choix["lambda_retenu"] == 0.03 and choix["penalite_validation"] == 4.0
 
 
-def test_admissible_retenu_meme_si_penalite_superieure_a_A():
-    """Règle : pénalité la plus faible parmi les admissibles, sans exiger qu'elle soit sous celle de A."""
-    b = [_ligne("b003", 0.03, 0.101, 12.0), _ligne("b01", 0.1, 0.102, 11.0)]
+def test_admissibles_sans_reduction_donnent_lambda_0():
+    """Admissibles mais pénalité ≥ celle de A (10) : aucune pénalité bénéfique, λ = 0."""
+    b = [_ligne("b003", 0.03, 0.101, 12.0), _ligne("b01", 0.1, 0.102, 10.0)]   # 10 = A : pas une réduction
+    tableau, choix = cl.selectionner(A, b)
+    assert choix["lambda_retenu"] == 0.0 and "aucune pénalité bénéfique" in choix["raison"]
+    assert list(tableau.loc[tableau["retenu"], "run"]) == ["A"]
+
+
+def test_seul_l_admissible_qui_reduit_est_candidat():
+    b = [_ligne("b003", 0.03, 0.101, 12.0), _ligne("b01", 0.1, 0.104, 9.5), _ligne("b03", 0.3, 0.2, 1.0)]
     _, choix = cl.selectionner(A, b)
-    assert choix["lambda_retenu"] == 0.1 and choix["reduction_penalite_vs_A"] < 0
+    assert choix["lambda_retenu"] == 0.1 and choix["reduction_penalite_vs_A"] == pytest.approx(0.05)
 
 
 # ----------------------------------------------------------------------------

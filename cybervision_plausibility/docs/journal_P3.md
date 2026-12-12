@@ -181,13 +181,16 @@ Les runs A-C2 seeds 42 et 43 sont ajoutés au plan GPU (`docs/plan_gpu.md`).
 - Mesures (sur `latest.pt`, protocole de validation de P2 reconstruit sur nos données) : distance de
   validation finale et pénalité de plausibilité (`p3_validation.json`).
 - λ **admissible** si distance(B) ≤ distance(A) × 1,10 (seuil inclus).
-- λ **retenu** : parmi les admissibles, celui qui a la **pénalité de plausibilité de validation la plus
-  faible** ; égalité → plus petit λ ; **aucun admissible → λ = 0** (A), documenté dans `choix.json`.
-  La réduction `(pénalité(A) − pénalité(B)) / pénalité(A)` est rapportée, elle ne filtre pas.
-- *Correction du 12/12, faite avant tout run réel, à la demande de P3* : la première version exigeait
-  une réduction > 0 et ne retenait aucun λ en l'absence d'admissible (pas de repli). Elle est remplacée
-  par la règle ci-dessus ; tests `test_penalite_la_plus_faible_et_non_lambda_maximum`,
-  `test_admissible_retenu_meme_si_penalite_superieure_a_A`, `test_aucun_admissible_donne_lambda_0`.
+- λ **retenu (version finale)** : parmi les λ admissibles **qui réduisent la pénalité de plausibilité de
+  validation par rapport à A** (pénalité(B) < pénalité(A)), celui qui a la **pénalité la plus faible** ;
+  égalité → plus petit λ ; **aucun → λ = 0** (A), documenté « aucune pénalité bénéfique » dans `choix.json`.
+- *Historique de la règle (toutes les versions sont antérieures à tout run réel)* :
+  - v1 (commit `42e804a`) : réduction > 0 exigée, mais aucun λ retenu en l'absence de candidat (pas de repli) ;
+  - v2 (commit `039d52e`) : repli λ = 0 ajouté, mais condition de réduction retirée (un λ admissible plus
+    pénalisé que A pouvait être retenu) ;
+  - v3, finale (12/12, à la demande de P3) : condition de réduction remise + repli λ = 0.
+    Tests : `test_admissibles_sans_reduction_donnent_lambda_0`, `test_seul_l_admissible_qui_reduit_est_candidat`,
+    `test_penalite_la_plus_faible_et_non_lambda_maximum`, `test_aucun_admissible_donne_lambda_0`.
 - Contrôles bloquants : empreinte `91d9107b…`, seed 42, budget 10 000 C / 2 000 G pour chaque run.
 - L'écart à A-C2 de P2 (0,10477, autres données) est rapporté pour information seulement.
 - Une seule seed : le choix n'est pas définitif (seed 43 à la tâche 9) ; validation de DoS
@@ -232,3 +235,10 @@ ni le train, soient identiques. La décision du 12/12 (A réentraîné sur nos d
 
 Runs de smoke supprimés (`sorties/runs/smoke`, `sorties/runs/smoke_t3`) ; `sorties/modele_B_smoke`
 (v1, antérieur) conservé.
+
+### Décision maintenue : A réentraîné sur nos fichiers (justification complétée)
+Le contrôle ci-dessus montre que la validation de P2 a le même contenu que la nôtre (distances identiques
+à 1e-8 près sur 4 jeux de poids) : l'écart d'empreinte vient de l'ordre des lignes. On réentraîne quand
+même A sur nos fichiers, pour que A, B et C voient la même suite de batches à seed égale (l'ordre des
+lignes du train détermine les batches tirés par le `DataLoader`) : un seul facteur change entre A et
+chaque variante. Les checkpoints de P2 servent de **contrôle de reproduction**.
