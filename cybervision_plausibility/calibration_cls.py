@@ -12,10 +12,9 @@ Règle de choix FIXÉE AVANT les runs (brief §2, tâche 5 ; écrite dans docs/j
 Si la pénalité du λ_cls retenu dépasse celle de B retenu (même de moins de 10 %), le journal doit prévoir
 l'essai de contrôle à λ_plaus voisin (brief tâche 5) : `controle_equilibre_requis` l'indique.
 
-Mesure de fidélité (`mesurer_run`) : sur `latest.pt`, 5 000 flux générés par classe rare (graine 42,
-même protocole que comparaison.py), reconnus ou non par la forêt de `comparaison.entrainer_juge`
-(entraînée sur le train réel, référence = validation réelle). Diversité = ratio d'écart-type
-généré / réel (espace normalisé), moyenné sur les 3 classes rares. Train et validation uniquement.
+Mesures (`mesurer_run`, sur `latest.pt`) : fidélité RF et diversité des 3 classes rares, définies exactement
+(formules, 5 000 flux par classe rare, graine de génération 4242, forêt entraînée sur le train réel seul, non
+réentraînée sur la validation) dans `mesures_generation.py`, module PARTAGÉ avec la comparaison de la tâche 8.
 
 Commandes (depuis la racine du dépôt) :
     python cybervision_plausibility/calibration_cls.py plan
@@ -119,31 +118,25 @@ def lancer_cls(run_root: Path = RUNS, *, lambdas=LAMBDAS_CLS, critic_updates: in
 # ----------------------------------------------------------------------------
 def mesurer_run(run_dir: Path, *, juge=None, reference=None) -> dict[str, Any]:
     """Écrit `p3_fidelite.json` : rappel RF par classe rare (flux générés), diversité, par `latest.pt`."""
-    import numpy as np
     import comparaison as cp
+    import mesures_generation as mg
     from entrainement import construire_modeles
     from cybervision_gan.training.train import load_checkpoint
 
     run_dir = Path(run_dir)
     config = yaml.safe_load((run_dir / "config_effective.yaml").read_text(encoding="utf-8"))
     schema, layout, labels, variables, cat, train_raw, train_scaled, val_scaled = reference or cp.charger_reference()
-    juge = juge or cp.entrainer_juge(train_scaled, variables)
-    tau = json.loads((cp.ARTEFACTS / "nn_thresholds.json").read_text(encoding="utf-8"))["tau_per_class"]
+    juge = juge or mg.entrainer_juge(train_scaled, variables)
     generateur, _ = construire_modeles(config)
     etat = load_checkpoint(run_dir / "checkpoints" / "latest.pt", generateur, map_location="cpu")
     generateur.eval()
-    normalise = cp.generer(generateur, config, labels, variables)
-    fid = cp.taux_reconnaissance(juge, normalise, variables, run_dir.name)
-    div = {l["classe"]: l["diversite_ratio_ecart_type"]
-           for l in cp.par_classe_cible(normalise, train_scaled, variables, tau, run_dir.name)}
+    normalise = mg.generer_protocole(generateur, config["model"]["latent_dim"], labels, variables)
+    m = mg.mesurer(juge, normalise, train_scaled, variables)
     resultat = {
         "run": run_dir.name, "critic_updates": int(etat["critic_updates"]),
-        "protocole": "5000 flux générés par classe rare (graine 42), forêt entraînée sur le train réel",
-        "rappel_rf_par_classe": {c: fid[c] for c in CLASSES_RARES},
-        "rappel_rare_moyen": float(np.mean([fid[c] for c in CLASSES_RARES])),
-        "rappel_rf_moyenne_11_classes": fid["moyenne_11_classes"],
-        "diversite_par_classe": div,
-        "diversite_rare_moyenne": float(np.mean([div[c] for c in CLASSES_RARES])),
+        "protocole": f"{mg.N_RARE} flux par classe rare, {mg.N_AUTRE} par autre classe, graine {mg.SEED_GENERATION}; "
+                     "forêt entraînée sur le train réel (mesures_generation.py)",
+        **m,
         "reference_rf_validation_reelle": {c: v for c, v in cp.taux_reconnaissance(
             juge, val_scaled, variables, "val").items() if c in CLASSES_RARES},
     }
@@ -258,7 +251,7 @@ def main(argv: list[str] | None = None) -> int:
         noms = [cl.nom_run_a(SEED), choix_b["run"]] + [nom_run_cls(l) for l in LAMBDAS_CLS]
         import comparaison as cp
         reference = cp.charger_reference()                       # une seule forêt pour tous les runs
-        juge = cp.entrainer_juge(reference[6], reference[3])
+        juge = cp.mesures_generation.entrainer_juge(reference[6], reference[3])
         for nom in dict.fromkeys(noms):
             print(json.dumps(mesurer_run(args.run_root / nom, juge=juge, reference=reference),
                              indent=2, ensure_ascii=False))

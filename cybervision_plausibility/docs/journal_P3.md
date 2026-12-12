@@ -331,10 +331,7 @@ C'est la cause de leurs précisions faibles (0,04 à 0,11) ; du côté rappel, P
   **diversité ≥ 0,90 × diversité(A)** : on retient le **meilleur rappel moyen des classes rares (Bot, PortScan,
   DoS Slowhttptest) mesuré par la RF de fidélité**. Égalité (à 1e-12) → plus petit λ_cls. Aucun candidat →
   **λ_cls = 0** (B retenu), documenté.
-- Définition des mesures (interprétation retenue, à signaler si elle ne convient pas) : sur `latest.pt`, 5 000 flux
-  générés par classe rare (graine 42, protocole de `comparaison.py`), reconnus par la forêt `comparaison.entrainer_juge`
-  (train réel ; la validation réelle sert de référence, rappel RF sur la validation réelle écrit dans
-  `p3_fidelite.json`). Diversité = ratio écart-type généré / réel (espace normalisé), moyenne des 3 classes rares.
+- Mesures : voir « Mesures partagées » ci-dessous (précisées par P3 le 12/12 ; remplacent l'interprétation initiale).
 - Si la pénalité du λ_cls retenu dépasse celle de B retenu (même < 10 %), `controle_equilibre_requis = true` ⇒
   essai de contrôle à λ_plaus voisin (un facteur à la fois, brief tâche 5).
 - Une seule seed : choix non définitif (seed 43 à la tâche 9) ; validation de DoS Slowhttptest bruitée (161 flux).
@@ -353,3 +350,23 @@ C'est la cause de leurs précisions faibles (0,04 à 0,11) ; du côté rappel, P
   λ_plaus 0,1 (lu), λ_cls 0,5, SHA-256 `0d172723…` ; `empreinte_reference = true` ; `mesurer` fonctionne (rappel RF
   généré 0 : générateur non entraîné, aucune valeur scientifique).
 - Non vérifié : `selectionner` sur de vrais runs (aucun run 10 000 C n'existe) ; seulement testé sur données synthétiques.
+
+### Mesures partagées (fidélité RF et diversité) — `mesures_generation.py`, utilisé par les tâches 5 ET 8
+Précisions de P3 : la fidélité RF est la part des exemples générés de chaque classe rare que la RF reconnaît dans leur
+classe ; la RF est entraînée sur le train réel seul et **n'est pas réentraînée sur la validation** (la validation ne sert
+qu'à figer le protocole de génération et la sélection). Définitions exactes :
+- **Génération** (`generer_protocole`) : `torch.manual_seed(4242)` posée une fois, puis les 11 classes dans l'ordre de
+  `label_encoding.json` ; **5 000 exemples par classe rare** (Bot, PortScan, DoS Slowhttptest), 1 000 par autre classe ;
+  z ~ N(0, I), sortie brute du générateur (espace normalisé), sur `latest.pt` du run.
+- **Forêt** (`entrainer_juge`) : RandomForest 200 arbres, `random_state` 42, train réel seul, ≤ 3 000 lignes par classe
+  (tirage `random_state` 42) ; autre famille que le classifieur auxiliaire (MLP) ; même forêt pour tous les runs d'une mesure.
+- **Fidélité RF** de la classe c = #{exemples générés de classe c classés c par la forêt} / #{exemples générés de classe c}.
+  **Rappel moyen des classes rares** = moyenne simple des 3 fidélités (c'est le critère de la règle de la tâche 5).
+- **Diversité** de la classe c = moyenne, sur les variables dont l'écart-type réel du train > 1e-6, de σ_généré(c) / σ_réel(c)
+  (espace normalisé) ; **diversité des classes rares** = moyenne simple des 3 classes (1 = même dispersion que le réel).
+- Le rappel de la RF sur la validation réelle est écrit à titre de **référence seulement** (`reference_rf_validation_reelle`
+  dans `p3_fidelite.json`) ; il n'entre pas dans la règle.
+- Écart avec la v1 : `comparaison.py` (résultats v1) génère avec la graine 42 ; il est conservé tel quel pour ne pas changer
+  les résultats v1. `comparaison.entrainer_juge` délègue maintenant au module partagé (mêmes paramètres). La tâche 8 devra
+  appeler `mesures_generation.mesurer` / `generer_protocole` (graine 4242), pas `comparaison.generer`.
+- Tests : `test_mesures_generation.py` (formule de fidélité, diversité, moyennes, effectifs, reproductibilité seed 4242).
