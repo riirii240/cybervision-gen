@@ -209,6 +209,35 @@ def bilan_validation(run_dir: Path, config: dict[str, Any], *, protocole: Valida
     return bilan
 
 
+def courbes_p3(run_dir: Path) -> Path | None:
+    """`figures/p3_penalite.png` : pénalité totale et par famille, par update critique (runs avec λ > 0)."""
+    lignes = json.loads((run_dir / "checkpoints" / "training_metrics.json").read_text(encoding="utf-8"))
+    lignes = [r for r in lignes if r.get("penalite_plausibilite") is not None]
+    if not lignes:
+        return None
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    x = [r["critic_updates"] for r in lignes]
+    figure, (gauche, droite) = plt.subplots(1, 2, figsize=(11, 4))
+    gauche.plot(x, [r["penalite_plausibilite"] for r in lignes], marker="o")
+    gauche.set_title("penalite_plausibilite (moyenne par update G)")
+    for cle in sorted(k for k in lignes[0] if k.startswith("penalite_") and k != "penalite_plausibilite"):
+        droite.plot(x, [r[cle] for r in lignes], marker=".", label=cle.removeprefix("penalite_"))
+    droite.set_yscale("symlog", linthresh=1e-3)
+    droite.set_title("pénalité par famille")
+    droite.legend(fontsize=8)
+    for axe in (gauche, droite):
+        axe.set_xlabel("Updates critique")
+        axe.grid(alpha=0.3)
+    figure.tight_layout()
+    sortie = run_dir / "figures" / "p3_penalite.png"
+    sortie.parent.mkdir(exist_ok=True)
+    figure.savefig(sortie, dpi=160)
+    plt.close(figure)
+    return sortie
+
+
 # ----------------------------------------------------------------------------
 def lancer(config_p3: str | Path | None = None, *, lambda_plaus: float | None = None,
            run_root: str | Path = RUNS, run_name: str | None = None, resume_run: str | Path | None = None,
@@ -239,6 +268,7 @@ def lancer(config_p3: str | Path | None = None, *, lambda_plaus: float | None = 
     if not dry_run:
         config_run = yaml.safe_load((run_dir / "config_effective.yaml").read_text(encoding="utf-8"))
         bilan_validation(run_dir, config_run)
+        courbes_p3(run_dir)
     return run_dir
 
 

@@ -126,3 +126,6 @@ commit ci-dessous ; code P2 non touché par ces compléments ; aucune donnée pr
 empreinte de validation **non conforme** (`91d9107b…` au lieu de `82563aec…`), commit autorisé par P3
 avec la mention « empreinte de validation non conforme à P2, écart de données en cours de vérification ».
 - Tâche 1 : mesure des règles « à surveiller » (`comparaison.py`, `test_comparaison.py`) et ce journal.
+- Tâche 1 : commit `26e4430`.
+- Tâche 2 : vérification bit à bit sur vraies données (C2) dans le journal ; courbe `figures/p3_penalite.png` ;
+  test de l'instrumentation de chaque run P3 (`entrainement.py`, `test_entrainement.py`).

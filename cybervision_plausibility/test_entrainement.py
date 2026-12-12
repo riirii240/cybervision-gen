@@ -92,7 +92,8 @@ def test_lambda_0_bit_a_bit_identique_au_modele_A_de_p2(mini_c2):
     run_p3 = lancer(_config_p3(dossier, parent, plausibilite={"lambda": 0.0}),
                     run_root=dossier / "p3", run_name="A")
     p2, p3 = _etat(run_p2), _etat(run_p3)
-    assert p3["critic_updates"] == p2["critic_updates"] == 20
+    assert p3["critic_updates"] == p2["critic_updates"] == 20             # budget atteint
+    assert p3["generator_updates"] == p2["generator_updates"] == 20 // 5   # budget / n_critic
     assert _memes_poids(p3["generator"], p2["generator"])
     assert _memes_poids(p3["critic"], p2["critic"])
     assert _metriques(run_p3) == _metriques(run_p2)
@@ -118,6 +119,24 @@ def test_lambda_positif_change_g_et_journalise_la_penalite(mini_c2):
     bilan_a, bilan_b = (json.loads((r / "p3_validation.json").read_text(encoding="utf-8")) for r in (run_a, run_b))
     assert bilan_a["validation_protocol_sha256"] == bilan_b["validation_protocol_sha256"]
     assert bilan_b["penalite_plausibilite"] > 0 and bilan_b["plausibilite_lambda"] == 1.0
+    assert (run_b / "figures" / "p3_penalite.png").is_file()
+    assert not (run_a / "figures" / "p3_penalite.png").exists()
+
+
+def test_instrumentation_enregistree_pour_chaque_run_p3(mini_c2):
+    """Temps, mémoire GPU (None sur CPU), paramètres et courbes : fournis par le runner de P2."""
+    parent, dossier = mini_c2
+    for nom, surcharges in (("B", {"plausibilite": {"lambda": 0.1}}),
+                            ("C", {"model": {"critique": "projection"}, "plausibilite": {"lambda": 0.1}})):
+        run = lancer(_config_p3(dossier, parent, **surcharges), run_root=dossier / "runs", run_name=nom)
+        resume = json.loads((run / "run_summary.json").read_text(encoding="utf-8"))
+        assert resume["status"] == "completed"
+        assert resume["timing"]["elapsed_seconds_total"] > 0
+        assert set(resume["cuda_memory_bytes"]) == {"peak_allocated", "peak_reserved"}
+        assert resume["trainable_parameters"]["generator"] > 0 and resume["trainable_parameters"]["critic"] > 0
+        assert resume["counters"]["critic_updates"] == resume["counters"]["critic_updates_budget"] == 20
+        assert (run / "figures" / "training_curves.png").is_file()
+        assert (run / "figures" / "p3_penalite.png").is_file()
 
 
 def test_modele_C_proj_utilise_la_projection(mini_c2):
