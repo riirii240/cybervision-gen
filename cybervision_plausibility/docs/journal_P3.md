@@ -370,3 +370,52 @@ qu'à figer le protocole de génération et la sélection). Définitions exactes
   les résultats v1. `comparaison.entrainer_juge` délègue maintenant au module partagé (mêmes paramètres). La tâche 8 devra
   appeler `mesures_generation.mesurer` / `generer_protocole` (graine 4242), pas `comparaison.generer`.
 - Tests : `test_mesures_generation.py` (formule de fidélité, diversité, moyennes, effectifs, reproductibilité seed 4242).
+
+## 2026-12-12 — Tâches 6 et 7 préparées (CPU ; aucun run lancé, aucun GPU)
+
+### Tâche 6 — C_proj et ablation C_proj + aux (variantes de COMPARAISON)
+- **Statut scientifique** : la contribution centrale est la **classification auxiliaire** (demande du professeur) ;
+  la projection (et la reconstruction) sont des **variantes de comparaison / extensions**, jamais présentées comme
+  la contribution principale.
+- `configs/C_proj_c2.yaml` : le `lambda: 0.1` écrit en dur a été **retiré** ; λ_plaus est lu dans
+  `resultats/v2/calibration_lambda/choix.json` (tâche 3). C_proj = B retenu + critique à projection ([256,256,128]).
+- `configs/C_proj_aux_c2.yaml` (nouveau) : C_proj + classification auxiliaire ; λ_cls lu dans
+  `resultats/v2/calibration_cls/choix.json` (`lambda_cls_retenu`, tâche 5), SHA-256 du classifieur gelé lu dans son JSON.
+  Si λ_cls retenu = 0, l'ablation est identique à C_proj : `ValueError` (à documenter, pas de run redondant).
+- `variantes.py` : `plan`, `lancer` (GPU, reprise/saut comme les tâches 3 et 5), `mesurer` (réutilise `p3_fidelite.json`).
+  Runs : `C_proj_c2_seed42`, `C_proj_aux_c2_seed42`, `B_recon_c2_seed42`. Fichier de sélection absent ⇒ arrêt avec message.
+- Même budget, validation et données que C2 (hérités, vérifié par test). Non vérifié : aucun run 10 000 C n'existe.
+
+### Tâche 7 — B_recon (`reconstruction.py`)
+Couche **sans paramètre** après le générateur (state_dict identique à celui de P2, vérifié par test) :
+y → inverse du scaler → x réel ; dépendantes recalculées ; re-scale (log1p signé + min-max) ; `clamp(-1, 1)`.
+- **Reconstruites (3 égalités gardées, imposées)** : `total_len_fwd = n_fwd × mean_fwd`
+  (`total_length_of_fwd_packets` ← `total_fwd_packets` × `fwd_packet_length_mean`), `total_len_bwd = n_bwd × mean_bwd`
+  (`total_length_of_bwd_packets` ← `total_backward_packets` × `bwd_packet_length_mean`),
+  `pkt_len_var = pkt_len_std²` (`packet_length_variance` ← `packet_length_std`).
+- **Écartées (7 relations gardées « a ≤ b »)** : `fwd/bwd_iat_max ≤ iat_total`, `fwd/bwd_pkt_len_max ≤ total_len`,
+  `fwd/bwd_pkt_len_max ≤ max_pkt_len`, `act_data_pkt_fwd ≤ total_fwd_packets`. Ce ne sont pas des égalités : on ne peut pas
+  fixer une valeur sans choisir laquelle des deux variables corriger. Elles restent sous la pénalité λ_plaus et la
+  réparation. **Écart avec le brief** : le brief parle de « 10 relations gardées » ; la couche n'en reconstruit que **3**
+  (les 7 autres sont des inégalités). Conséquence à surveiller : recalculer un total peut casser `max ≤ total`.
+- Les « à surveiller » (2) et l'« écartée » (1) ne sont pas touchées. Les ordres min ≤ moyenne ≤ max ne sont pas concernés.
+- **Ordre de calcul sûr** : aucune dépendante n'est entrée d'une autre relation (contrôlé à la construction, `ValueError`
+  sinon ; testé avec un schéma piégé).
+- **Limite** : si la valeur calculée sort de [-1, 1] après re-scaling, elle est bornée → égalité inexacte pour cette ligne et
+  gradient nul pour la dépendante ; `taux_bornes` mesure cette part (à reporter à la tâche 8).
+- **Câblage sans toucher à P2** : `entrainement._modeles_p3` remplace `build_models` du module runner de P2 le temps du run
+  (seulement si `reconstruction.actif`) ; `construire_modeles` applique la même couche à l'évaluation. `configs/B_recon_c2.yaml`
+  = B retenu (λ_plaus lu, λ_cls = 0) + couche : un seul facteur change.
+- **Tests** (`test_reconstruction.py`, `test_variantes.py`) : égalités exactes (rtol 1e-3) ; 0 violation au sens de l'outil de P1
+  hors bornage (et témoin : > 50 % de violations avant la couche) ; valeurs dans [-1, 1] y compris aux coins du cube ;
+  colonnes non dépendantes inchangées ; gradient non nul vers les 5 indépendantes et nul vers la valeur générée de la dépendante ;
+  run complet (mini-données) avec le runner de P2 et checkpoint rechargeable.
+
+### Mesures prévues pour la tâche 8 (ajoutées ici, pas encore réalisées)
+1. **Fidélité avec une RF entraînée sur la distribution naturelle** (sans rééquilibrage des classes), comparable à la RF de P4 et
+   au constat du professeur (2 à 5 % des Bot synthétiques reconnus). **Pour le rapport seulement** : ne sert ni à la
+   sélection de λ ni aux règles de choix (celles-ci restent sur la RF équilibrée de `mesures_generation.py`).
+   À côté de la fidélité de la RF équilibrée, pour chaque modèle et par classe.
+2. **Répartition par variable du rapport σ** (diversité = σ_généré / σ_réel) : au lieu de la seule moyenne, donner le rapport pour
+   chacune des variables (par classe rare), afin de repérer les variables écrasées ou trop dispersées et de ne pas laisser
+   une moyenne masquer un effondrement partiel.

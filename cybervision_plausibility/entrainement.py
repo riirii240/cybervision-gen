@@ -24,6 +24,7 @@ l'historique Git (commit e16d089) ; ses résultats sont dans `resultats/`.
 from __future__ import annotations
 
 import argparse
+import contextlib
 import copy
 import json
 import sys
@@ -44,6 +45,7 @@ for chemin in (RACINE, RACINE / "cybervision_data", DOSSIER):
         sys.path.insert(0, str(chemin))
 
 # Code de la Personne 2 (réutilisé tel quel)
+import cybervision_gan.experiments.runner as runner_p2  # noqa: E402
 from cybervision_gan.experiments.runner import build_models, run_experiment  # noqa: E402
 from cybervision_gan.training.train import load_checkpoint  # noqa: E402
 from cybervision_gan.training.validation import (  # noqa: E402
@@ -53,10 +55,11 @@ from contraintes import ARTEFACTS, CONTRAINTES  # noqa: E402
 from classifieur_auxiliaire import fabrique_perte_classification  # noqa: E402
 from critique_projection import CritiqueProjection  # noqa: E402  (modèle C)
 from penalites import PenalitesPlausibilite  # noqa: E402
+from reconstruction import avec_reconstruction  # noqa: E402
 
 CONFIGS = DOSSIER / "configs"
 RUNS = DOSSIER / "sorties" / "runs"          # jamais dans Git (sorties/ est ignoré)
-CLES_P3 = ("plausibilite", "classification_auxiliaire")                   # sections propres à P3 (ignorées par P2)
+CLES_P3 = ("plausibilite", "classification_auxiliaire", "reconstruction")                   # sections propres à P3 (ignorées par P2)
 # Empreinte de référence du protocole de validation (données P1, décision du 12/12 : docs/journal_P3.md)
 EMPREINTE_REFERENCE = "91d9107be13190985efeafb06376cfeb49bb2b1ad07a37f984a58bd403db1028"
 
@@ -99,6 +102,8 @@ def charger_config(chemin: str | Path, *, lambda_plaus: float | None = None,
         raise ValueError("plausibilite.lambda doit être positif ou nul.")
     if float((config.get("classification_auxiliaire") or {}).get("lambda", 0.0)) < 0:
         raise ValueError("classification_auxiliaire.lambda doit être positif ou nul.")
+    if not isinstance(config.get("reconstruction", {}) or {}, dict):
+        raise ValueError("reconstruction doit être un dictionnaire (ex. {actif: true}).")
     critique = config["model"].get("critique", "concat")
     if critique not in ("concat", "projection"):
         raise ValueError(f"model.critique inconnu : {critique!r}")
@@ -168,9 +173,43 @@ def options_runner(config: dict[str, Any]) -> dict[str, Any]:
     }
 
 
+def reconstruction_active(config: dict[str, Any]) -> bool:
+    return bool((config.get("reconstruction") or {}).get("actif", False))
+
+
 def construire_modeles(config: dict[str, Any]):
-    """Générateur + critique d'une config P3 (v2) ou d'un checkpoint v1."""
-    return build_models(config, critic_factory=options_runner(config)["critic_factory"])
+    """Générateur + critique d'une config P3 (v2) ou d'un checkpoint v1.
+
+    Avec `reconstruction.actif: true` (variante B_recon, tâche 7), le générateur est suivi de la couche
+    de reconstruction (sans paramètre : les checkpoints restent au format de P2).
+    """
+    generateur, critique = build_models(config, critic_factory=options_runner(config)["critic_factory"])
+    if reconstruction_active(config):
+        generateur = avec_reconstruction(generateur)
+    return generateur, critique
+
+
+@contextlib.contextmanager
+def _modeles_p3(config: dict[str, Any]):
+    """Fait construire au runner de P2 le générateur de la variante, SANS modifier le code de P2.
+
+    Le runner appelle `build_models` de son propre module ; on le remplace le temps du run (B_recon
+    seulement). Pour toute autre variante, rien n'est remplacé : le run reste celui de P2.
+    """
+    if not reconstruction_active(config):
+        yield
+        return
+    original = runner_p2.build_models
+
+    def construire(cfg, critic_factory=None):
+        generateur, critique = original(cfg, critic_factory=critic_factory)
+        return avec_reconstruction(generateur), critique
+
+    runner_p2.build_models = construire
+    try:
+        yield
+    finally:
+        runner_p2.build_models = original
 
 
 # ----------------------------------------------------------------------------
@@ -292,10 +331,11 @@ def lancer(config_p3: str | Path | None = None, *, lambda_plaus: float | None = 
             yaml.safe_dump(effective, f, sort_keys=False, allow_unicode=True)
             config_path = Path(f.name)
     try:
-        run_dir = run_experiment(
-            config_path, run_root=run_root, run_name=run_name, resume_run=resume_run, seed=seed,
-            critic_updates=critic_updates, device=device, dry_run=dry_run, **options_runner(effective),
-        )
+        with _modeles_p3(effective):
+            run_dir = run_experiment(
+                config_path, run_root=run_root, run_name=run_name, resume_run=resume_run, seed=seed,
+                critic_updates=critic_updates, device=device, dry_run=dry_run, **options_runner(effective),
+            )
     finally:
         if config_path is not None:
             config_path.unlink(missing_ok=True)

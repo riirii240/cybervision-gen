@@ -1,0 +1,11 @@
+# Tâche 7 — B_recon : B retenu (λ_plaus de la tâche 3, λ_cls = 0) + couche de reconstruction des variables
+# dépendantes après le générateur (relations d'égalité gardées : voir reconstruction.py).
+# Un seul facteur change par rapport à B retenu : la couche. λ_plaus est lu dans
+# resultats/v2/calibration_lambda/choix.json par variantes.py (jamais codé en dur).
+herite_de: cybervision_gan/configs/model_a_calibration_small.yaml
+
+project:
+  name: p3-B-recon-c2
+
+reconstruction:
+  actif: true
