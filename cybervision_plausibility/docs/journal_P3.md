@@ -181,9 +181,13 @@ Les runs A-C2 seeds 42 et 43 sont ajoutés au plan GPU (`docs/plan_gpu.md`).
 - Mesures (sur `latest.pt`, protocole de validation de P2 reconstruit sur nos données) : distance de
   validation finale et pénalité de plausibilité (`p3_validation.json`).
 - λ **admissible** si distance(B) ≤ distance(A) × 1,10 (seuil inclus).
-- λ **retenu** : parmi les admissibles, la plus forte réduction de pénalité
-  `(pénalité(A) − pénalité(B)) / pénalité(A)` ; égalité → plus petit λ ; aucun admissible ou aucune
-  réduction > 0 → aucun λ retenu, signalé (pas de repli automatique).
+- λ **retenu** : parmi les admissibles, celui qui a la **pénalité de plausibilité de validation la plus
+  faible** ; égalité → plus petit λ ; **aucun admissible → λ = 0** (A), documenté dans `choix.json`.
+  La réduction `(pénalité(A) − pénalité(B)) / pénalité(A)` est rapportée, elle ne filtre pas.
+- *Correction du 12/12, faite avant tout run réel, à la demande de P3* : la première version exigeait
+  une réduction > 0 et ne retenait aucun λ en l'absence d'admissible (pas de repli). Elle est remplacée
+  par la règle ci-dessus ; tests `test_penalite_la_plus_faible_et_non_lambda_maximum`,
+  `test_admissible_retenu_meme_si_penalite_superieure_a_A`, `test_aucun_admissible_donne_lambda_0`.
 - Contrôles bloquants : empreinte `91d9107b…`, seed 42, budget 10 000 C / 2 000 G pour chaque run.
 - L'écart à A-C2 de P2 (0,10477, autres données) est rapporté pour information seulement.
 - Une seule seed : le choix n'est pas définitif (seed 43 à la tâche 9) ; validation de DoS

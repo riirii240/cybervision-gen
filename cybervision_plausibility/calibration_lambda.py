@@ -3,9 +3,9 @@
 Règle de choix FIXÉE AVANT les runs (brief §2, tâche 3 ; écrite dans docs/journal_P3.md) :
   - référence : A-C2 réentraîné sur les données P1, seed 42, `latest.pt` au budget final ;
   - un λ est ADMISSIBLE si sa distance de validation finale ≤ distance(A) × 1,10 ;
-  - on retient, parmi les admissibles, celui qui réduit le plus la pénalité de plausibilité sur la
-    validation : réduction = (pénalité(A) − pénalité(B)) / pénalité(A) ;
-  - égalité : le plus petit λ ; aucun admissible, ou aucune réduction > 0 : aucun λ retenu (signalé).
+  - on retient, parmi les admissibles, celui qui a la pénalité de plausibilité de validation la plus
+    faible (la réduction par rapport à A est rapportée, elle ne filtre pas) ;
+  - égalité : le plus petit λ ; aucun admissible : λ = 0 (A), documenté dans choix.json.
 Tous les runs doivent avoir l'empreinte de validation de référence (données P1), la seed 42 et le
 budget atteint (C et G) ; sinon la sélection s'arrête. Mesures : `p3_validation.json` (latest.pt).
 L'écart à A-C2 de P2 (0,10477, autres données) est rapporté pour information, il ne sert pas au choix.
@@ -156,19 +156,20 @@ def selectionner(ligne_a: dict[str, Any], lignes_b: list[dict[str, Any]], *,
             **{k: v for k, v in ligne.items() if k.startswith("penalite_") and k != "penalite_plausibilite"},
         })
     tableau = pd.DataFrame(lignes)
-    candidats = tableau[(tableau["admissible"] == True) & (tableau["reduction_penalite_vs_A"] > 0)]  # noqa: E712
+    candidats = tableau[tableau["admissible"] == True]  # noqa: E712  (la ligne A a admissible = None)
     if candidats.empty:
-        choix = {"lambda_retenu": None,
-                 "raison": "aucun λ admissible avec une réduction de pénalité > 0"}
+        meilleur = tableau.iloc[0]                       # repli : λ = 0, c'est-à-dire A
+        choix = {"lambda_retenu": 0.0, "run": meilleur["run"],
+                 "raison": "aucun λ admissible (distance > seuil) : λ = 0 retenu"}
     else:
-        meilleur = candidats.sort_values(["reduction_penalite_vs_A", "lambda_plaus"],
-                                         ascending=[False, True]).iloc[0]
-        choix = {"lambda_retenu": float(meilleur["lambda_plaus"]), "run": meilleur["run"],
-                 "reduction_penalite_vs_A": float(meilleur["reduction_penalite_vs_A"]),
-                 "distance_finale": float(meilleur["distance_finale"])}
-    tableau["retenu"] = tableau["lambda_plaus"].eq(choix["lambda_retenu"]) & tableau["admissible"].eq(True)
-    choix.update({"regle": f"distance ≤ distance(A) × {1 + tolerance:.2f} ; max réduction de pénalité ; "
-                           "égalité : plus petit λ",
+        meilleur = candidats.sort_values(["penalite_validation", "lambda_plaus"], ascending=[True, True]).iloc[0]
+        choix = {"lambda_retenu": float(meilleur["lambda_plaus"]), "run": meilleur["run"]}
+    choix.update({"penalite_validation": float(meilleur["penalite_validation"]),
+                  "reduction_penalite_vs_A": float(meilleur["reduction_penalite_vs_A"]),
+                  "distance_finale": float(meilleur["distance_finale"])})
+    tableau["retenu"] = tableau["run"].eq(choix["run"])
+    choix.update({"regle": f"admissible si distance ≤ distance(A) × {1 + tolerance:.2f} ; parmi les admissibles, "
+                           "pénalité de validation la plus faible ; égalité : plus petit λ ; aucun admissible : λ = 0",
                   "distance_A": d_a, "seuil_distance": seuil, "penalite_A": p_a,
                   "distance_A_P2_information": distance_a_p2})
     return tableau, choix

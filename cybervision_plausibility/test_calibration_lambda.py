@@ -26,7 +26,7 @@ A = _ligne("A", 0.0, 0.100, 10.0)
 # ----------------------------------------------------------------------------
 # Règle de choix (fixée avant les runs)
 # ----------------------------------------------------------------------------
-def test_retient_la_plus_forte_reduction_parmi_les_admissibles():
+def test_exclut_un_lambda_non_admissible_meme_meilleur():
     b = [_ligne("b003", 0.03, 0.101, 8.0), _ligne("b01", 0.1, 0.105, 5.0),
          _ligne("b03", 0.3, 0.125, 1.0)]                        # 0,3 : meilleure pénalité mais distance > +10 %
     tableau, choix = cl.selectionner(A, b)
@@ -46,11 +46,25 @@ def test_seuil_inclus_et_egalite_au_plus_petit_lambda():
     assert choix["lambda_retenu"] == 0.03                        # même réduction : plus petit λ
 
 
-def test_aucun_lambda_retenu():
-    b = [_ligne("b003", 0.03, 0.2, 1.0), _ligne("b01", 0.1, 0.105, 12.0)]   # trop loin / pénalité en hausse
+def test_aucun_admissible_donne_lambda_0():
+    b = [_ligne("b003", 0.03, 0.2, 1.0), _ligne("b01", 0.1, 0.111, 0.5)]    # tous au-delà de +10 %
     tableau, choix = cl.selectionner(A, b)
-    assert choix["lambda_retenu"] is None and "aucun" in choix["raison"]
-    assert not tableau["retenu"].any()
+    assert choix["lambda_retenu"] == 0.0 and choix["run"] == "A" and "aucun" in choix["raison"]
+    assert list(tableau.loc[tableau["retenu"], "run"]) == ["A"]
+
+
+def test_penalite_la_plus_faible_et_non_lambda_maximum():
+    """Tous admissibles : on prend la pénalité la plus faible (ici le plus petit λ), pas le λ maximum."""
+    b = [_ligne("b003", 0.03, 0.101, 4.0), _ligne("b01", 0.1, 0.102, 6.0), _ligne("b03", 0.3, 0.103, 7.0)]
+    _, choix = cl.selectionner(A, b)
+    assert choix["lambda_retenu"] == 0.03 and choix["penalite_validation"] == 4.0
+
+
+def test_admissible_retenu_meme_si_penalite_superieure_a_A():
+    """Règle : pénalité la plus faible parmi les admissibles, sans exiger qu'elle soit sous celle de A."""
+    b = [_ligne("b003", 0.03, 0.101, 12.0), _ligne("b01", 0.1, 0.102, 11.0)]
+    _, choix = cl.selectionner(A, b)
+    assert choix["lambda_retenu"] == 0.1 and choix["reduction_penalite_vs_A"] < 0
 
 
 # ----------------------------------------------------------------------------
