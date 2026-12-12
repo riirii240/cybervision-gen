@@ -56,6 +56,8 @@ from penalites import PenalitesPlausibilite  # noqa: E402
 CONFIGS = DOSSIER / "configs"
 RUNS = DOSSIER / "sorties" / "runs"          # jamais dans Git (sorties/ est ignoré)
 CLES_P3 = ("plausibilite",)                   # sections propres à P3 (ignorées par P2)
+# Empreinte de référence du protocole de validation (données P1, décision du 12/12 : docs/journal_P3.md)
+EMPREINTE_REFERENCE = "91d9107be13190985efeafb06376cfeb49bb2b1ad07a37f984a58bd403db1028"
 
 
 # ----------------------------------------------------------------------------
@@ -184,8 +186,9 @@ def bilan_validation(run_dir: Path, config: dict[str, Any], *, protocole: Valida
                      device: str = "cpu") -> dict[str, Any]:
     """Écrit `p3_validation.json` pour latest.pt (point retenu par P2 au budget final).
 
-    Contient : empreinte du protocole (doit être identique pour tous les runs P3 et A-C2),
-    distance de validation de P2 et pénalité de plausibilité sur la validation.
+    Contient : empreinte du protocole (doit valoir EMPREINTE_REFERENCE pour tous les runs P3 et le
+    A réentraîné), distance de validation de P2 et pénalité de plausibilité sur la validation.
+    Fonctionne aussi pour un run A lancé par le runner de P2 (config sans section P3).
     """
     protocole = protocole or protocole_validation(config)
     enregistre = json.loads((run_dir / "validation_protocol.json").read_text(encoding="utf-8"))
@@ -198,9 +201,11 @@ def bilan_validation(run_dir: Path, config: dict[str, Any], *, protocole: Valida
         "checkpoint": "latest.pt",
         "critic_updates": int(etat["critic_updates"]),
         "generator_updates": int(etat["generator_updates"]),
+        "seed": int(config["project"]["seed"]),
         "validation_protocol_sha256": protocole.metadata["fingerprint_sha256"],
+        "empreinte_reference": protocole.metadata["fingerprint_sha256"] == EMPREINTE_REFERENCE,
         "val_distribution_distance": evaluate_validation_protocol(generator, protocole, torch.device(device)),
-        "plausibilite_lambda": float(config["plausibilite"]["lambda"]),
+        "plausibilite_lambda": float(config.get("plausibilite", {}).get("lambda", 0.0)),
         "critique": config["model"].get("critique", "concat"),
         **penalite_sur_protocole(generator, protocole, PenalitesPlausibilite.depuis_fichiers(), device),
     }
@@ -284,7 +289,13 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--resume-run", type=Path)
     parser.add_argument("--device", choices=("cpu", "cuda"))
     parser.add_argument("--dry-run", action="store_true")
+    parser.add_argument("--bilan-run", type=Path,
+                        help="écrit seulement p3_validation.json pour un run existant (ex. A lancé par le runner P2)")
     args = parser.parse_args(argv)
+    if args.bilan_run is not None:
+        config_run = yaml.safe_load((args.bilan_run / "config_effective.yaml").read_text(encoding="utf-8"))
+        print(json.dumps(bilan_validation(args.bilan_run, config_run), indent=2, ensure_ascii=False))
+        return 0
     if args.resume_run is None and args.config is None:
         parser.error("--config est obligatoire (sauf avec --resume-run).")
     budget = 5 if args.smoke else args.critic_updates

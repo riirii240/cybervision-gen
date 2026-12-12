@@ -1,0 +1,10 @@
+# Tâche 3 — calibration de λ_plaus : B sur C2 avec λ_plaus = 0.03 (seed 42 de C2, λ_cls = 0 :
+# le classifieur auxiliaire n'est pas branché). Seul facteur changé par rapport à A-C2 : λ_plaus.
+# Budget, validation et données hérités de C2 (non modifiables).
+herite_de: cybervision_gan/configs/model_a_calibration_small.yaml
+
+project:
+  name: p3-B-c2-lambda0p03
+
+plausibilite:
+  lambda: 0.03

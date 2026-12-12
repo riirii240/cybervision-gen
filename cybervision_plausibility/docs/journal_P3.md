@@ -171,3 +171,35 @@ réévalués avec `outils/reevaluer_reference_p2.py` (option `--sans-condition`,
 et pour le A réentraîné (règle n°3 de `CLAUDE.md` mise à jour). Données de référence :
 `val_scaled.parquet` `f854703b…`, `train_scaled.parquet` `e2973daf…` (`outils/empreinte_donnees.py`).
 Les runs A-C2 seeds 42 et 43 sont ajoutés au plan GPU (`docs/plan_gpu.md`).
+
+## 2026-12-12 — Tâche 3 : calibration de λ_plaus (code et configs prêts, GPU non lancé)
+
+### Règle de choix (fixée AVANT tout run réel ; aucun run 10 000 C n'a encore été lancé)
+- Runs : B à λ_plaus ∈ {0,03 ; 0,1 ; 0,3}, seed 42, config C2 héritée, λ_cls = 0 (classifieur auxiliaire
+  pas encore branché) ; seul facteur changé par rapport à A : λ_plaus.
+- Référence : A-C2 réentraîné sur les données P1, seed 42 (`A_c2_seed42`), `latest.pt` au budget final.
+- Mesures (sur `latest.pt`, protocole de validation de P2 reconstruit sur nos données) : distance de
+  validation finale et pénalité de plausibilité (`p3_validation.json`).
+- λ **admissible** si distance(B) ≤ distance(A) × 1,10 (seuil inclus).
+- λ **retenu** : parmi les admissibles, la plus forte réduction de pénalité
+  `(pénalité(A) − pénalité(B)) / pénalité(A)` ; égalité → plus petit λ ; aucun admissible ou aucune
+  réduction > 0 → aucun λ retenu, signalé (pas de repli automatique).
+- Contrôles bloquants : empreinte `91d9107b…`, seed 42, budget 10 000 C / 2 000 G pour chaque run.
+- L'écart à A-C2 de P2 (0,10477, autres données) est rapporté pour information seulement.
+- Une seule seed : le choix n'est pas définitif (seed 43 à la tâche 9) ; validation de DoS
+  Slowhttptest bruitée (161 flux).
+
+### Code
+- `calibration_lambda.py` : `plan`, `lancer` (A-C2 seeds 42 et 43 via le runner de P2 + bilan ;
+  B aux 3 λ via le runner P3 ; runs terminés sautés, runs incomplets repris), `selectionner`
+  (contrôles + règle ; écrit `resultats/v2/calibration_lambda/{tableau.csv, tableau.md, choix.json}`).
+- `configs/calibration_lambda/B_c2_lambda{0p03,0p1,0p3}.yaml` (héritées de C2, seul λ change).
+- `entrainement.py` : `EMPREINTE_REFERENCE`, `p3_validation.json` indique `seed` et
+  `empreinte_reference` ; `--bilan-run` pour un run A lancé par le runner de P2.
+- Tests (`test_calibration_lambda.py`, 6) : règle (maximum, exclusion, seuil inclus, égalité, aucun
+  retenu), contrôles empreinte/seed/budget, configs, cycle complet lancer → reprise → sélection.
+- Smoke sur données réelles (CPU, 5 updates par run, `sorties/runs/smoke_t3`, tableau hors dépôt) :
+  5 runs (A 42, A 43, B ×3) avec `empreinte_reference = true`, C/G = 5/1 ; relance : runs sautés
+  (`latest.pt` inchangés) ; sélection exécutée. Chiffres sans valeur scientifique (5 updates).
+- Incident : `calibration_lambda.py plan` plantait sur une console Windows (cp1252, caractère λ) →
+  sortie forcée en UTF-8.

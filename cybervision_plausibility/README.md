@@ -26,6 +26,9 @@ d'époques et le même critère de sélection du checkpoint.
 | `critique_projection.py` | Critique à projection du modèle C |
 | `entrainement.py` | v2 : variantes P3 entraînées avec le runner de P2 (budget fixe, validation déterministe), via ses points d'extension |
 | `configs/` | Configurations P3 héritées de la config commune C2 de P2 |
+| `calibration_lambda.py` | Tâche 3 : runs A-C2 (seeds 42, 43) et B (λ_plaus 0,03 / 0,1 / 0,3), sélection de λ |
+| `outils/` | Empreintes des données, plan B (contrôle des checkpoints de P2) |
+| `docs/` | Journal P3 et plan GPU |
 | `reparation.py` | Post-traitement de cohérence (réparation déterministe) |
 | `comparaison.py` | Génération, mesures, figures et export des données synthétiques |
 | `creer_zip_colab.py` | Prépare le code pour l'exécution sur Google Colab |

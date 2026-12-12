@@ -26,6 +26,12 @@ l'écart avec nos distances A (P2 : 0,10477 seed 42 ; 0,11376 seed 43) :
 python cybervision_plausibility/outils/reevaluer_reference_p2.py --sans-condition
 ```
 
+Commande unique pour §1 et la tâche 3 (reprend un run interrompu, saute un run terminé) :
+```bash
+python cybervision_plausibility/calibration_lambda.py lancer --device cuda
+python cybervision_plausibility/calibration_lambda.py selectionner     # CPU, après les runs
+```
+
 ## 2. Runs suivants (brief §3)
 
 | Tâche | Runs | Seed |
