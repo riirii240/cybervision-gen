@@ -147,3 +147,27 @@ avec la mention « empreinte de validation non conforme à P2, écart de donnée
   **Non lancé** sur les checkpoints de P2.
 - Tests (`test_outils.py`, données synthétiques) : séparation ordre/contenu ; condition ; réévaluation
   d'un run sur son propre protocole = distance enregistrée exactement ; refus SHA/config.
+
+## 2026-12-12 — Décision : référence A réentraînée sur les données P1
+
+**Décision (P3)** : la référence A est réentraînée sur nos données P1, avec exactement la config C2
+de P2 (`cybervision_gan/configs/model_a_calibration_small.yaml`, seeds 42 et 43, budget 10 000 C /
+2 000 G) et via le runner de P2. Les `latest.pt` de P2 ne servent plus que de **contrôle** : ils sont
+réévalués avec `outils/reevaluer_reference_p2.py` (option `--sans-condition`, résultat marqué
+« condition non vérifiée ») et on rapporte l'écart entre nos distances A et les siennes
+(0,10477 pour la seed 42, 0,11376 pour la seed 43).
+
+**Justification** :
+1. L'empreinte du protocole de validation de P2 (`82563aec…`) diffère de la nôtre (`91d9107b…`) alors
+   que code, configuration, artefacts, versions des bibliothèques et effectifs sont identiques
+   (entrée précédente) : l'écart vient du contenu de `val_scaled.parquet`.
+2. Le dataset Kaggle de P2 (`safiatirar/cybervision-gen-p2-v4-final`) est privé : ses fichiers ne
+   peuvent pas être vérifiés, ni l'hypothèse « ordre seul » du plan B.
+3. Nos données sont vérifiées contre P1 (6 listes d'identifiants conformes au `MANIFEST.json`).
+   Comparer A, B et C sur les MÊMES données et le MÊME protocole impose de réentraîner A dessus.
+
+**Conséquence** : l'empreinte de référence est désormais
+`91d9107be13190985efeafb06376cfeb49bb2b1ad07a37f984a58bd403db1028` (données P1) pour tous les runs P3
+et pour le A réentraîné (règle n°3 de `CLAUDE.md` mise à jour). Données de référence :
+`val_scaled.parquet` `f854703b…`, `train_scaled.parquet` `e2973daf…` (`outils/empreinte_donnees.py`).
+Les runs A-C2 seeds 42 et 43 sont ajoutés au plan GPU (`docs/plan_gpu.md`).

@@ -1,5 +1,9 @@
 """Plan B : réévaluer les `latest.pt` A-C2 de P2 avec NOTRE protocole de validation.
 
+Rôle depuis la décision du 12/12 (journal) : CONTRÔLE seulement. La référence A est réentraînée sur
+les données P1 ; les `latest.pt` de P2 sont réévalués ici avec `--sans-condition` (dataset Kaggle de P2
+privé : condition « ordre seul » invérifiable) pour rapporter l'écart avec nos distances A.
+
 Contexte : l'empreinte du protocole de validation de P2 (`82563aec…`) diffère de la nôtre
 (`91d9107b…`) parce que nos copies de `val_scaled.parquet` diffèrent. Si la différence n'est QUE
 l'ordre des lignes (mêmes valeurs, mêmes labels), A-C2 a été entraîné sur les mêmes données que nos
