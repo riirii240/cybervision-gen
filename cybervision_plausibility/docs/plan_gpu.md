@@ -1,9 +1,11 @@
+> Document de planification (historique) ; les résultats réels sont dans `resultats/v2/`.
+
 # Plan GPU P3 (v2)
 
 Notebook unique prévu : `04_P3_v2_calibration.ipynb` (Colab/Kaggle). Environ 90 s par run C2 sur T4.
 Tous les runs : config C2 de P2 (budget 10 000 C / 2 000 G), `latest.pt` au budget final, données P1.
 
-## 0. Avant tout run : données de référence (règle n°3 de `CLAUDE.md`)
+## 0. Avant tout run : données de référence (règle n°3 des règles de travail P3)
 
 ```bash
 python cybervision_plausibility/outils/empreinte_donnees.py \

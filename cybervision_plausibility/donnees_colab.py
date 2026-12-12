@@ -7,7 +7,7 @@ AUCUN run ne démarre si un seul SHA-256 diffère (`ErreurDonnees`). Fichiers v�
     de P1 déjà comparés au MANIFEST) ; la validation copiée dans chaque dossier de fraction doit valoir celle de val_scaled ;
   * les 4 classifieurs auxiliaires gelés (poids) : plein train + 3 fractions, contre le SHA-256 écrit dans leur JSON ET
     contre la valeur codée ici.
-Disposition attendue sur le Drive (voir GUIDE_COLAB_P3.md) :
+Disposition attendue sur le Drive (voir le guide d'exécution Colab) :
     donnees/{train_scaled,train_raw,val_scaled}.parquet, donnees/reduced/frac{0p01,0p05,0p1}/train_scaled.parquet
     classifieurs/{classifieur_auxiliaire,classifieur_auxiliaire_frac0p01,..._frac0p05,..._frac0p1}/classifieur_auxiliaire.{pt,json}
 Les fichiers sont copiés sur le disque local de Colab (rapide), puis le SHA-256 est calculé sur la COPIE utilisée par les runs.

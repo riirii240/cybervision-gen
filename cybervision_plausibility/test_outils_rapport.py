@@ -81,3 +81,19 @@ def test_chaque_chiffre_du_rapport_a_une_source():
     assert len(res) > 100
     absents = res[res["statut"] == "ABSENT"]
     assert absents.empty, absents.to_string()
+
+
+def test_contextes_tableau_inclut_entete_et_legende():
+    from cybervision_plausibility.outils import verifier_coherence_rapport as coh
+    texte = "| Mesure | A |\n|---|---|\n| Fidélité | 30,26 % |\n\n*Mesurée avant réparation.*\n\nTexte libre 30,55 %."
+    ctx = {no: c for no, _, c in coh.contextes(texte)}
+    assert "Fidélité" in ctx[3] and "avant réparation" in ctx[3]
+    assert "avant réparation" not in ctx[7]
+
+
+@pytest.mark.skipif(not (vcr.V2 / "comparaison_finale_complete" / "synthese_moyenne_ecart_type.csv").exists(),
+                    reason="résultats v2 absents")
+def test_rapport_coherent_avant_apres_et_sans_valeur_windows():
+    from cybervision_plausibility.outils import verifier_coherence_rapport as coh
+    problemes, _ = coh.verifier()
+    assert problemes.empty, problemes.to_string()

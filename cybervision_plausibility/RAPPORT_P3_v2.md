@@ -157,26 +157,28 @@ Le garde-fou prévu était la fidélité mesurée par la forêt indépendante, p
 
 ### 5.4 Résultats : aucun λ_cls n'est retenu
 
-| λ_cls (seed 42) | Distance (/A) | Pénalité (/B) | Diversité rares | Rappel RF rares | Critère non respecté |
+| λ_cls (seed 42) | Distance (/A) | Pénalité (/B) | Diversité rares | Fidélité RF rares | Critère non respecté |
 |---|---|---|---|---|---|
 | 0,1 | 0,11547 (×1,1085) | 0,05995 (×1,048) | 0,6453 | 28,25 % | distance (de peu) |
 | 0,5 | 0,14889 (×1,4294) | 0,07664 (×1,339) | 0,6256 | 33,18 % | distance et pénalité |
 | 1 | 0,17837 (×1,7125) | 0,08735 (×1,526) | 0,6404 | 34,19 % | distance et pénalité |
 
-*Source : `calibration_cls/tableau.md`, `calibration_cls/choix.json` (λ_cls retenu = 0).*
+*Fidélité RF équilibrée (moyenne des 3 classes rares) et diversité mesurées **avant réparation** (sorties brutes du
+générateur, forêt calculée sur Colab), comme dans la règle de la tâche 5. Source : `calibration_cls/tableau.md`,
+`calibration_cls/choix.json` (λ_cls retenu = 0).*
 
 La perte auxiliaire dégrade nettement la distance de validation dès λ_cls = 0,5 et fait remonter la pénalité de
 plausibilité : **l'équilibre avec la plausibilité n'est pas tenu**. À λ_cls = 0,1, le rejet est à la marge (distance
-juste au-dessus du seuil), et il n'y a aucun gain de fidélité (28,25 %, contre 30,26 % pour B dans le même tableau
-de la seed 42, `complement_seed43/tableau.md`).
+juste au-dessus du seuil), et il n'y a aucun gain de fidélité (28,25 %, contre 30,26 % pour B avec la même mesure
+avant réparation, seed 42, `complement_seed43/tableau.md`).
 
 ### 5.5 Confirmation sur la seed 43 (hors règle de sélection)
 
 Les runs C_aux λ_cls = 0,1 et 1, ainsi que B, ont été refaits en seed 43, sans nouvelle sélection (les fichiers de
 choix sont restés identiques, SHA-256 relevés avant et après dans `complement_seed43/fichiers_figes.json`).
 λ_cls = 1 est de nouveau hors seuil (distance 0,1747, pénalité 0,10428). λ_cls = 0,1 passe les seuils indicatifs en
-seed 43 (distance ×1,0841, pénalité ×1,0152), mais son rappel RF des classes rares (26,53 %) n'est pas meilleur que
-celui de B (26,88 %).
+seed 43 (distance ×1,0841, pénalité ×1,0152), mais sa fidélité RF moyenne des classes rares avant réparation
+(26,53 %) n'est pas meilleure que celle de B (26,88 %).
 
 | Moyenne sur 2 seeds (après réparation) | A | B | C_aux λ_cls = 0,1 | C_aux λ_cls = 1 |
 |---|---|---|---|---|
@@ -186,20 +188,21 @@ celui de B (26,88 %).
 | Fidélité RF, PortScan | 74,20 ± 1,36 % | 71,22 ± 0,99 % | 74,01 ± 0,07 % | 80,65 ± 2,16 % |
 | Diversité, moyenne des classes rares | 0,68 ± 0,03 | 0,70 ± 0,00 | 0,66 ± 0,01 | 0,67 ± 0,04 |
 
-*Sources : `comparaison_finale_complete/resume.md`, `distances_runs/par_modele.csv`.*
+*Fidélité RF équilibrée et diversité mesurées **après réparation** (forêt calculée sur Colab). Sources :
+`comparaison_finale_complete/resume.md`, `distances_runs/par_modele.csv`.*
 
 **Conclusion : résultat négatif sur deux graines.** La classification auxiliaire n'améliore pas la fidélité à la
 classe à coût acceptable. Le seul gain visible (λ_cls = 1 sur PortScan) s'accompagne d'une distance supérieure de
 plus de 50 % à celle de A, d'une pénalité plus forte et d'un DCR médian plus élevé (1,83 ± 0,24 contre 1,29 ± 0,07
-pour A, avant réparation), c'est-à-dire de flux plus éloignés des flux réels. Pour Bot, la fidélité moyenne reste
-au plus de 1,29 % pour tous les modèles ; les écarts entre modèles sont de l'ordre de l'écart-type entre graines et ne sont pas
+pour A, avant réparation), c'est-à-dire de flux plus éloignés des flux réels. Pour Bot, la fidélité moyenne après réparation
+reste au plus de 1,29 % pour tous les modèles ; les écarts entre modèles sont de l'ordre de l'écart-type entre graines et ne sont pas
 interprétables.
 
 ### 5.6 Pourquoi l'effet est faible : deux hypothèses
 
 Pendant l'entraînement des runs C_aux, le classifieur gelé range dans la bonne classe 89 % (λ_cls = 0,1) à 95 %
 (λ_cls = 0,5 et 1) des flux générés (exactitude 0,8923 / 0,951 / 0,9535), alors que la forêt de fidélité ne reconnaît
-que 1,1 % / 0,08 % / 0,46 % des Bot générés (`classifieur_auxiliaire/analyse_precision.md`). La perte auxiliaire est
+que 1,1 % / 0,08 % / 0,46 % des Bot générés, avant réparation (`classifieur_auxiliaire/analyse_precision.md`). La perte auxiliaire est
 donc satisfaite sans que la fidélité mesurée par la forêt suive. **Cela correspond au risque (b) prévu avant les runs.**
 Le risque (a) est aussi cohérent avec l'observation : la région « Bot » du classifieur est très large (précision
 0,037, 99,8 % de ses faux positifs sont des BENIGN), et un générateur peut l'atteindre sans ressembler aux vrais Bot.
@@ -239,9 +242,11 @@ pratique, **seules les variables indépendantes sont générées**, comme le dem
 | Inégalités imposées : connexions avec une erreur > 10 % | 93,25 ± 2,09 % | 94,23 ± 2,07 % |
 | Fidélité RF moyenne, seed 42 (règle de choix) | 30,55 % | 31,26 % |
 | Fidélité RF moyenne, 2 seeds | 28,75 ± 2,56 % | 31,30 ± 0,06 % |
-| Diversité moyenne (après réparation), 2 seeds | 0,70 ± 0,00 | 0,68 ± 0,01 |
+| Diversité moyenne, 2 seeds | 0,70 ± 0,00 | 0,68 ± 0,01 |
 
-*Sources : `choix_variante.md`, `distances_runs/par_modele.csv`, `comparaison_finale_complete/resume.md` et
+*Fidélité RF équilibrée et diversité mesurées **après réparation** (forêt calculée sur Colab) ; les violations sont
+mesurées sur les sorties brutes, avant réparation (après réparation, elles valent 0 par construction). Sources :
+`choix_variante.md`, `distances_runs/par_modele.csv`, `comparaison_finale_complete/resume.md` et
 `synthese_moyenne_ecart_type.csv`.* La part de valeurs bornées (égalité inexacte) est de 0,00 % pour les trois classes
 rares.
 
@@ -249,7 +254,8 @@ rares.
 
 La règle (écrite avant les runs) retient, parmi les variantes admissibles (distance, pénalité, diversité, copies), la
 meilleure fidélité RF moyenne des classes rares en seed 42 (`choix_variante.md`). Deux variantes sont admissibles,
-B et B_recon ; **B_recon est désigné** avec 31,26 % contre 30,55 %.
+B et B_recon ; **B_recon est désigné** avec 31,26 % contre 30,55 % (après réparation). Avant réparation, les deux valeurs
+sont plus basses (voir section 8.2) ; la règle utilise la mesure après réparation.
 
 Cet écart de **0,7 point est dans le bruit de la forêt** : en réentraînant seulement la forêt (mêmes checkpoints, même
 génération, Colab contre Windows), la fidélité moyenne des classes rares varie de −0,36 à +1,29 point, et jusqu'à
@@ -262,9 +268,10 @@ En seed 43, sa distance (0,11433) est un peu plus élevée que celle de A (0,110
 
 L'ancien modèle C (B + critique à projection) a été réentraîné en configuration C2, seed 42, au même λ_plaus, comme
 **variante de comparaison** et non comme contribution. Sa distance (0,11568) dépasse le seuil de 0,11458 : il n'est pas
-admissible. Sa fidélité moyenne est de 32,83 % (seed unique), avec 0,00 % pour Bot et 28,40 % pour DoS Slowhttptest.
-Ce résultat n'a qu'une seed (pas de seed 43, faute de temps de calcul, conformément à la consigne de privilégier la
-comparaison centrale) : il n'est pas définitif. L'avantage de la v1 sur Bot ne se retrouve pas avec le budget C2.
+admissible. Sa fidélité moyenne après réparation est de 32,83 % (seed unique), avec 0,00 % pour Bot et 28,40 % pour
+DoS Slowhttptest.
+Ce résultat n'a qu'une seed (pas de seed 43 : non prévu dans le plan, priorité à la comparaison centrale,
+conformément à la fiche) : il n'est pas définitif. L'avantage de la v1 sur Bot ne se retrouve pas avec le budget C2.
 
 ## 8. Mesures avant et après réparation, copies et DCR
 
@@ -298,20 +305,26 @@ des DoS Slowhttptest réels (`reference_reelle_iat.json`) ; elles ne sont pas im
 
 ### 8.2 Fidélité par classe, avant et après réparation
 
-| Fidélité RF équilibrée | A | B | B_recon | C_aux 0,1 | C_aux 0,5 | C_aux 1 | C_proj |
+| Fidélité RF, après réparation | A | B | B_recon | C_aux 0,1 | C_aux 0,5 | C_aux 1 | C_proj |
 |---|---|---|---|---|---|---|---|
-| Bot, après | 0,93 ± 0,61 % | 0,36 ± 0,17 % | 0,74 ± 0,54 % | 1,29 ± 0,10 % | 0,22 % (s.u.) | 0,36 ± 0,37 % | 0,00 % (s.u.) |
-| PortScan, après | 74,20 ± 1,36 % | 71,22 ± 0,99 % | 73,78 ± 1,13 % | 74,01 ± 0,07 % | 81,82 % (s.u.) | 80,65 ± 2,16 % | 70,10 % (s.u.) |
-| DoS Slowhttptest, après | 21,94 ± 6,87 % | 14,66 ± 8,82 % | 19,39 ± 1,48 % | 7,29 ± 4,29 % | 18,38 % (s.u.) | 15,21 ± 12,71 % | 28,40 % (s.u.) |
-| Moyenne, avant | 32,08 ± 1,61 % | 28,57 ± 2,39 % | 30,96 ± 0,00 % | 27,39 ± 1,22 % | 33,18 % (s.u.) | 31,70 ± 3,51 % | 32,29 % (s.u.) |
-| Moyenne, après | 32,36 ± 1,64 % | 28,75 ± 2,56 % | 31,30 ± 0,06 % | 27,53 ± 1,42 % | 33,47 % (s.u.) | 32,07 ± 3,64 % | 32,83 % (s.u.) |
-| RF « distribution naturelle », moyenne, après | 1,99 ± 0,70 % | 1,18 ± 0,22 % | 2,12 ± 0,30 % | 1,08 ± 0,44 % | 0,51 % (s.u.) | 0,08 ± 0,07 % | 1,80 % (s.u.) |
+| Bot | 0,93 ± 0,61 % | 0,36 ± 0,17 % | 0,74 ± 0,54 % | 1,29 ± 0,10 % | 0,22 % (s.u.) | 0,36 ± 0,37 % | 0,00 % (s.u.) |
+| PortScan | 74,20 ± 1,36 % | 71,22 ± 0,99 % | 73,78 ± 1,13 % | 74,01 ± 0,07 % | 81,82 % (s.u.) | 80,65 ± 2,16 % | 70,10 % (s.u.) |
+| DoS Slowhttptest | 21,94 ± 6,87 % | 14,66 ± 8,82 % | 19,39 ± 1,48 % | 7,29 ± 4,29 % | 18,38 % (s.u.) | 15,21 ± 12,71 % | 28,40 % (s.u.) |
+| Moyenne des 3 classes rares | 32,36 ± 1,64 % | 28,75 ± 2,56 % | 31,30 ± 0,06 % | 27,53 ± 1,42 % | 33,47 % (s.u.) | 32,07 ± 3,64 % | 32,83 % (s.u.) |
+| RF « distribution naturelle », moyenne des 3 classes rares | 1,99 ± 0,70 % | 1,18 ± 0,22 % | 2,12 ± 0,30 % | 1,08 ± 0,44 % | 0,51 % (s.u.) | 0,08 ± 0,07 % | 1,80 % (s.u.) |
 
-*Source : `comparaison_finale_complete/resume.md`.*
+*Forêt équilibrée (règle de choix) sauf la dernière ligne ; toutes les valeurs **après réparation**, forêt calculée sur
+Colab. Source : `comparaison_finale_complete/resume.md`.*
+
+| Fidélité RF équilibrée, avant réparation | A | B | B_recon | C_aux 0,1 | C_aux 0,5 | C_aux 1 | C_proj |
+|---|---|---|---|---|---|---|---|
+| Moyenne des 3 classes rares | 32,08 ± 1,61 % | 28,57 ± 2,39 % | 30,96 ± 0,00 % | 27,39 ± 1,22 % | 33,18 % (s.u.) | 31,70 ± 3,51 % | 32,29 % (s.u.) |
+
+*Mêmes runs et même forêt (Colab), sorties brutes **avant réparation**. Source : `comparaison_finale_complete/resume.md`.*
 
 La réparation change peu la fidélité (moins d'un point sur la moyenne). La fidélité est **faible pour tous les
 modèles**, et surtout pour Bot (autour de 1 % avec la forêt équilibrée, 0,00 % avec la forêt entraînée sur la
-distribution naturelle, proche de celle de P4). Cela rejoint le constat de la fiche (2 à 5 % des Bot synthétiques
+distribution naturelle, dans l'esprit de la forêt de P4, non vérifié). Cela rejoint le constat de la fiche (2 à 5 % des Bot synthétiques
 reconnus). Une cause probable est le budget commun, environ 30 fois plus court qu'en v1 (section 2.1). DoS
 Slowhttptest a de grands écarts-types entre graines (par exemple 14,66 ± 8,82 % pour B) ; sa validation ne compte que
 161 flux.
@@ -326,7 +339,7 @@ Slowhttptest a de grands écarts-types entre graines (par exemple 14,66 ± 8,82 
 | Quasi-copies | 0,00 ± 0,00 % | 0,00 ± 0,00 % | 0,00 ± 0,00 % | 0,00 ± 0,00 % | 0,00 % (s.u.) | 0,00 ± 0,00 % | 0,00 % (s.u.) |
 | DCR médiane (distance au plus proche flux du train) | 1,29 ± 0,07 | 1,31 ± 0,04 | 1,29 ± 0,05 | 1,35 ± 0,07 | 1,50 (s.u.) | 1,83 ± 0,24 | 1,26 (s.u.) |
 
-*Source : `comparaison_finale_complete/resume.md`.*
+*Toutes les valeurs **avant réparation**, sorties brutes (Colab). Source : `comparaison_finale_complete/resume.md`.*
 
 Aucun modèle ne copie le train : 0 copie exacte et 0 quasi-copie (seuil par classe de P1), avant comme après
 réparation. La diversité reste en dessous de 1 pour tous les modèles (dispersion plus faible que le réel), sans
@@ -348,12 +361,13 @@ fractions ne s'appliquent qu'aux classes d'attaque : BENIGN reste à 200 000 flu
 | 5 % | 0,11194 | 0,11405 | 0,18692 | 0,01757 | 1,269 / 1,272 | 0,1279 | 0 |
 | 10 % | 0,10510 | 0,10271 | 0,19845 | 0,01660 | 1,207 / 1,228 | 0,07014 | 0 |
 
-*Sources : `distances_runs/par_run.csv`, `regime_reduit_mesures/resume.md`. Seed unique.*
+*DCR médiane et quasi-copies mesurées **avant réparation** (sorties brutes), contre le train réduit de la fraction.
+Sources : `distances_runs/par_run.csv`, `regime_reduit_mesures/resume.md`. Seed unique.*
 
 Le risque principal en régime réduit était la mémorisation des quelques flux rares. Il n'est pas observé : aucune
 copie, et les flux générés restent bien plus loin du train que des flux réels non vus (à 1 %, DCR médiane des Bot générés
-de 1,518 pour A et 1,481 pour B_recon, contre 0,1279 pour les vrais Bot de validation). La fidélité Bot est quasi
-nulle (0,02 % pour A et 0,08 % pour B_recon à 1 %). B_recon garde sa pénalité basse dans les trois fractions.
+de 1,518 pour A et 1,481 pour B_recon, contre 0,1279 pour les vrais Bot de validation). La fidélité Bot avant
+réparation est quasi nulle (0,02 % pour A et 0,08 % pour B_recon à 1 %). B_recon garde sa pénalité basse dans les trois fractions.
 
 ## 10. Limites
 

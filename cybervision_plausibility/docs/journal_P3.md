@@ -118,7 +118,7 @@ ordre des lignes, impossible à trancher sans son fichier ou son SHA-256). Arrê
 - Script de comparaison sans garde `if __name__ == "__main__"` : sous Windows les workers du DataLoader
   (`num_workers: 2`) relançaient le run → corrigé dans le script (le CLI `entrainement.py` a la garde).
 - Les commits `5891a9b`, `258c471`, `c757524` ont été faits avant l'adoption des règles de
-  `CLAUDE.md` (sans journal ni vérification d'empreinte).
+  règles de travail P3 (sans journal ni vérification d'empreinte).
 
 ### Commits des compléments (accord explicite malgré l'empreinte non conforme)
 Vérifications avant commit : `python -m pytest -q cybervision_gan cybervision_plausibility` → voir chaque
@@ -168,7 +168,7 @@ réévalués avec `outils/reevaluer_reference_p2.py` (option `--sans-condition`,
 
 **[CORRIGÉ le 12/12 après le run Colab — CONCLUSION FAUSSE, voir « Cause exacte de l'écart d'empreinte »]** **Conséquence** : l'empreinte de référence est désormais
 `91d9107be13190985efeafb06376cfeb49bb2b1ad07a37f984a58bd403db1028` (données P1) pour tous les runs P3
-et pour le A réentraîné (règle n°3 de `CLAUDE.md` mise à jour). Données de référence :
+et pour le A réentraîné (règle n°3 des règles de travail P3 mise à jour). Données de référence :
 `val_scaled.parquet` `f854703b…`, `train_scaled.parquet` `e2973daf…` (`outils/empreinte_donnees.py`).
 Les runs A-C2 seeds 42 et 43 sont ajoutés au plan GPU (`docs/plan_gpu.md`).
 
@@ -642,7 +642,7 @@ réglages JSON. Même fichier `val_scaled.parquet` (`f854703b…`), mêmes versi
   calculé avec l'ancienne constante ; il n'est lu par aucun code.)
 - Tests : `test_empreinte_attendue_par_plateforme`, `test_empreinte_reelle_de_la_validation_vaut_la_valeur_attendue_sur_cette_plateforme` (données
   réelles : `91d9107b…` sous Windows, `82563aec…` sous Linux — vérifié aux deux endroits), reprise des runs Colab.
-- `CLAUDE.md` règle n°3 et `GUIDE_COLAB_P3.md` mis à jour.
+- Règle n°3 des règles de travail P3 et guide d'exécution Colab mis à jour.
 
 ### Comparabilité avec P2 rétablie ; A réentraîné conservé
 Sur Linux, notre protocole de validation EST celui de P2 (même empreinte `82563aec…`) : les distances A de P2 et les nôtres sont mesurées sur les
@@ -820,3 +820,24 @@ Tests : `cybervision_gan` + `cybervision_plausibility` **212 passed, 2 skipped**
 - Chemins personnels retirés : `plan_b_reference_A_C2_notre_protocole.json` (chemin des checkpoints de P2 raccourci, valeurs inchangées),
   `modeles_manquants.csv` (nom du run seul) ; le code écrit désormais des chemins relatifs (`reevaluer_reference_p2.py`,
   `comparaison_finale.py`). Le chemin absolu reste dans l'historique Git (commits déjà faits, non réécrits).
+
+
+## 2026-12-12 — Corrections du rapport avant la PR
+
+- **Incohérence relevée par P3** : la fidélité de B en seed 42 valait 30,26 % (section 5.4) et 30,55 % (section 6.2). Ce ne sont pas
+  deux erreurs mais deux définitions : 30,26 % = fidélité RF équilibrée moyenne des 3 classes rares **avant réparation** (sorties brutes,
+  forêt Colab ; mesure de la règle de la tâche 5, `complement_seed43/tableau.md`, = `fidelite_rf_avant` de `comparaison_finale_complete`) ;
+  30,55 % = même forêt **après réparation** (règle du choix de variante, `choix_variante.md`, = `fidelite_rf_apres`). Les deux viennent de
+  Colab ; aucune valeur Windows n'est citée. De même, la diversité du tableau de la tâche 5 (0,6453…) est avant réparation.
+- Rapport : une seule définition par tableau, écrite dans la légende (tâche 5 : avant ; seed 43 et B_recon : après ; section 8.2 scindée
+  en un tableau « après » et un tableau « avant » ; 8.3 et régime réduit : avant) ; étiquettes ajoutées dans le texte (5.4, 5.5, 5.6, 6.3, 7, 9).
+  Section 7 : « non prévu dans le plan : priorité à la comparaison centrale, conformément à la fiche ». Section 8.2 : « dans l'esprit de la
+  forêt de P4, non vérifié ».
+- Nouveau `outils/verifier_coherence_rapport.py` : pour chaque nombre qui correspond à une seule version d'une mesure (avant/après
+  réparation, Colab/Windows ; contexte = ligne + en-tête + légende, ou paragraphe ; la grandeur doit être nommée ; écarts-types ignorés),
+  vérifie l'étiquette et l'absence de valeur Windows. Sur le rapport commité en `72307b5` : 32 problèmes (dont 30,26 / 30,55) ; après
+  correction : 0. Mesures citées sous deux versions, toutes étiquetées : B, C_aux λ_cls = 0,5 et C_proj, seed 42, fidélité moyenne.
+  Première version trop permissive (écarts-types et distances confondus avec des mesures) : corrigée avant usage.
+- Mentions des fichiers de travail hors dépôt remplacées par « règles de travail P3 » / « guide d'exécution Colab » (journal, `plan_gpu.md`,
+  notebook 04, `creer_zip_colab.py`, `donnees_colab.py`) ; historique Git non réécrit. En-tête « document de planification (historique) »
+  ajouté à `plan_gpu.md`. `tests_pytest.txt` et `durees_etapes.json` gardés (preuves).
