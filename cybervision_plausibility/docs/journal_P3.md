@@ -419,3 +419,74 @@ y → inverse du scaler → x réel ; dépendantes recalculées ; re-scale (log1
 2. **Répartition par variable du rapport σ** (diversité = σ_généré / σ_réel) : au lieu de la seule moyenne, donner le rapport pour
    chacune des variables (par classe rare), afin de repérer les variables écrasées ou trop dispersées et de ne pas laisser
    une moyenne masquer un effondrement partiel.
+
+## 2026-12-12 — Tâche 8 (script final) + préparation des tâches 9 et 10 (CPU ; aucun GPU, aucun run scientifique)
+
+### Vérification : B_recon et λ_plaus
+- `configs/B_recon_c2.yaml` ne contient aucun λ ; `variantes.surcharges` lit `lambda_retenu` dans
+  `resultats/v2/calibration_lambda/choix.json` (sélection de la tâche 3) pour les 3 variantes. Fichier absent ⇒ `FileNotFoundError`.
+- Test ajouté (`test_regime_reduit.py::test_B_recon_lit_lambda_plaus…`, λ ∈ {0,03 ; 0,1 ; 0,3}) : la config effective de B_recon
+  diffère de celle de B au même λ **uniquement** par `project.name`, `reconstruction` et `p3` (chemin de config) ; seed, budget,
+  validation, modèle, λ_cls = 0 identiques. Un seul facteur change. (`choix.json` n'existe pas encore : tâche 3 non lancée.)
+
+### Tâche 8 — `comparaison_finale.py` (tests : `test_comparaison_finale.py`, sur de faux runs)
+- Modèles : A, B, C_aux (variante centrale), C_proj, C_proj + aux, B_recon ; runs retrouvés par les noms des modules
+  des tâches 3, 5, 6, 7 (λ lus dans les fichiers de sélection). Run absent ou λ retenu = 0 ⇒ listé dans `modeles_manquants.csv`.
+- Génération et fidélité/diversité : uniquement `mesures_generation.py` (graine 4242) ; `comparaison.generer` jamais appelé
+  (test avec `monkeypatch` qui lève une erreur). Empreinte de validation de chaque run contrôlée (sinon arrêt).
+- Par classe rare, avant ET après réparation : fidélité RF équilibrée, fidélité RF « distribution naturelle » (rapport seulement ;
+  réglage de la RF de P4 : ≤ 200 000 lignes par classe, 100 arbres, sans pondération), diversité, Wasserstein, corrélations,
+  copies exactes / quasi-copies / DCR médiane. Rapport σ par variable (`sigma_par_variable.csv`).
+- Violations AVANT réparation (sorties brutes) : taux et ampleur par règle (`violations_par_regle.csv`, statuts imposée /
+  à surveiller / écartée) et par groupe (3 égalités imposées, 31 inégalités imposées = 7 relations + 24 ordres, 2 « à surveiller ») :
+  part des connexions avec ≥ 1 erreur relative > 10 %, excès médian. Anomalies IAT > durée (3 règles de P1) en information ;
+  `taux_bornes` pour B_recon ; taux de violation après réparation (contrôle).
+- Temps, mémoire GPU, paramètres, budget, λ, SHA-256 du classifieur : lus dans `run_summary.json` / `p3_validation.json`
+  (`instrumentation_runs.csv`). Plusieurs graines : moyenne ± écart-type (ddof = 1) ; une graine : « seed unique ».
+- Sorties : `resultats/v2/comparaison_finale/` (CSV, `resume.md`, 4 figures).
+- Vérifié : 8 tests sur faux runs (mini-config, 20 updates ; A seeds 42/43, B, C_proj, B_recon) ; figures regardées.
+  Smoke sur les **vraies** données (train/validation réels, forêts réelles ; 2 runs de 5 updates, sans valeur scientifique :
+  fidélité 0 % attendue) : empreinte 91d9107b… acceptée, 11 s de mesure, 29 s de chargement + 2 forêts.
+- **Non vérifié** : aucun résultat réel (aucun run de 10 000 C n'existe) ; mesures sur GPU non faites (mémoire GPU = vide sur CPU).
+
+### Préparation des tâches 9 et 10 — `regime_reduit.py`
+- **Écart signalé** : `cybervision_data/scripts/verif_regime_reduit.py` lancé tel quel → `FileNotFoundError: val_raw.parquet`
+  (`val_raw`/`test_raw` absents en local) ; il lit aussi les identifiants du split test (interdit pour P3). Non modifié.
+  Remplacé par `regime_reduit.py preparer` (listes d'identifiants de P1, SHA-256 comparés au MANIFEST, tous dans le train,
+  aucun dans la validation, emboîtement ; split test non lu). Résultat : `resultats/v2/regime_reduit/verification_fractions.json`.
+
+| Fraction | Lignes | SHA-256 des identifiants (= MANIFEST) | Bot / PortScan / DoS Slowhttptest | SHA-256 `train_scaled` réduit |
+|---|---|---|---|---|
+| 1 % | 202 377 | 82c9b6e4175d3b13be51661ed8dc17480f864a046d8cd5683825971e1cbe5f4c | 20 / 20 / 40 | c6d676b8b095dd674…53 (`c6d676b8b095dd67…`) |
+| 5 % | 211 772 | 4ea0b0ea10a43d04db52df76fbb36402b4bed677dbeceaa6cf7c65ba4ec93606 | 50 / 60 / 199 | ea4eac1ff4681456… |
+| 10 % | 223 541 | 507dff478c62075da2c8f37a38f255d48bcd28dacd851a183a0a41ae5b23fe1d | 99 / 121 / 398 | 1186ea7a0409ae9f… |
+
+  (SHA-256 complets des `train_scaled` réduits dans `verification_fractions.json` ; fichiers hors Git.) Emboîtement OK,
+  hors train 0, dans validation 0. **À noter** : BENIGN reste à 200 000 lignes dans les trois fractions (choix de P1) :
+  « 1 % » ne veut dire 1 % que pour les classes d'attaque ; classes rares du 1 % = 20 flux ⇒ risque de mémorisation à surveiller (copies).
+- Données : `cybervision_data/data/processed/reduced/frac<p>/{train_scaled,val_scaled}.parquet` (`processed_dir` du runner de P2).
+  `charger_config` accepte maintenant UNE seule surcharge de `paths` : `processed_dir` (le reste de `paths`, `training`, `validation`
+  reste interdit ; test). Empreinte du protocole de validation recalculée (CPU) pour A à 100 / 1 / 5 / 10 % :
+  **91d9107be131… = empreinte de référence dans les 4 cas** (budget 10 000 C).
+- Classifieurs auxiliaires réentraînés sur la même fraction (CPU, graine 20261212, sélection sur la même validation) :
+
+| Fraction | SHA-256 | pas retenu | rappel moyen val. | rappel Bot / PortScan / DoS Slowhttptest |
+|---|---|---|---|---|
+| 1 % | 3b7fdb3f31ebc18e4adb941f60f422f7ab843085aab713c662d4c264654d0c69 | 3000 | 0,949 | 0,991 / 0,915 / 0,727 |
+| 5 % | 22f0d8a26c3ff9ef569514c8c207560bed86f592ef703ac8e8a26d0881ed7180 | 5250 | 0,971 | 0,991 / 0,925 / 0,882 |
+| 10 % | f9588c9239dc980a435d51fb21a9c00b0e102dc31dab51919262ffd3fe82504a | 5250 | 0,976 | 0,991 / 0,948 / 0,882 |
+
+  Poids dans `sorties/classifieur_auxiliaire_frac*/` (hors Git, à copier sur Colab, SHA-256 vérifié au chargement) ; métadonnées
+  dans `resultats/v2/regime_reduit/classifieur_frac*.json`. Classifieur plein-train inchangé (`0d172723…`).
+- Configs : `regime_reduit.config_effective(modele, seed, fraction)` ; A = `configs/regime_reduit/A_c2.yaml` (C2 + nom) ; la
+  variante retenue vient de `resultats/v2/variante_retenue.json` (**à écrire après la tâche 8** ; absent ⇒ arrêt), λ_plaus/λ_cls des
+  fichiers de sélection, mêmes règles ; classifieur et SHA-256 de la fraction. Tâche 9 : A et variante, seed 43, données complètes
+  (noms identiques à ceux de `comparaison_finale`). Tâche 10 : mêmes 2 modèles, seed 42, 3 fractions (6 runs ;
+  noms `…_frac<p>_seed42`). Commandes : `regime_reduit.py plan` / `lancer --tache 9|10 --device cuda`.
+- Tests : `test_regime_reduit.py` (18) : fractions, config seed 43 = seed 42 sauf la seed, config réduite = même budget/validation/
+  règles et classifieur de la fraction (SHA différent), refus si λ retenu = 0.
+- **Non vérifié** : `plan` / `lancer` sur la vraie variante (variante_retenue.json et choix.json absents) ; aucun run.
+
+### Vérifications avant commit
+`python -m pytest -q cybervision_gan cybervision_plausibility` → **171 passed, 2 skipped, 0 échec**. Code P2 non touché
+(seul `entrainement.py` de P3 modifié) ; le test λ = 0 bit à bit vs P2 est dans la suite et passe. Aucune donnée privée dans `git status`.

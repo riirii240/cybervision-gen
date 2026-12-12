@@ -1,0 +1,82 @@
+{
+  "frac0p01": {
+    "fraction": 0.01,
+    "n": 202377,
+    "lignes_trouvees_dans_train": 202377,
+    "hors_train": 0,
+    "dans_validation": 0,
+    "sha256_ids": "82c9b6e4175d3b13be51661ed8dc17480f864a046d8cd5683825971e1cbe5f4c",
+    "sha256_ids_attendu_manifest": "82c9b6e4175d3b13be51661ed8dc17480f864a046d8cd5683825971e1cbe5f4c",
+    "sha256_ids_conforme_manifest": true,
+    "sha256_fichier_ids": "c1afc698f3542549a7495c53060067dd4ca0f304eb2bb4c51c0e47890a409d0d",
+    "effectifs_par_classe": {
+      "BENIGN": 200000,
+      "DoS Hulk": 1215,
+      "DDoS": 884,
+      "DoS GoldenEye": 75,
+      "FTP-Patator": 42,
+      "DoS Slowhttptest": 40,
+      "DoS slowloris": 38,
+      "SSH-Patator": 23,
+      "Web Attack": 20,
+      "Bot": 20,
+      "PortScan": 20
+    },
+    "sha256_train_scaled_reduit": "c6d676b8b095dd674ec1abfb9068f625b2b055c3fa0116ce003f734e57cb5d53",
+    "sha256_val_scaled_copie": "f854703b4e391da6f753c044f5c1dfe7ad1bcc55b2c8a63f8e4097d86cf9755d"
+  },
+  "frac0p05": {
+    "fraction": 0.05,
+    "n": 211772,
+    "lignes_trouvees_dans_train": 211772,
+    "hors_train": 0,
+    "dans_validation": 0,
+    "sha256_ids": "4ea0b0ea10a43d04db52df76fbb36402b4bed677dbeceaa6cf7c65ba4ec93606",
+    "sha256_ids_attendu_manifest": "4ea0b0ea10a43d04db52df76fbb36402b4bed677dbeceaa6cf7c65ba4ec93606",
+    "sha256_ids_conforme_manifest": true,
+    "sha256_fichier_ids": "d15db76cb4d2048e0ec9b77359c1d40c1e02eb6455c656d6eef3d3267e72bae2",
+    "effectifs_par_classe": {
+      "BENIGN": 200000,
+      "DoS Hulk": 6076,
+      "DDoS": 4422,
+      "DoS GoldenEye": 375,
+      "FTP-Patator": 209,
+      "DoS Slowhttptest": 199,
+      "DoS slowloris": 192,
+      "SSH-Patator": 114,
+      "Web Attack": 75,
+      "PortScan": 60,
+      "Bot": 50
+    },
+    "sha256_train_scaled_reduit": "ea4eac1ff4681456b066c95f34f31e08dfe908f8f9baa53e174682901c6fa865",
+    "sha256_val_scaled_copie": "f854703b4e391da6f753c044f5c1dfe7ad1bcc55b2c8a63f8e4097d86cf9755d"
+  },
+  "frac0p1": {
+    "fraction": 0.1,
+    "n": 223541,
+    "lignes_trouvees_dans_train": 223541,
+    "hors_train": 0,
+    "dans_validation": 0,
+    "sha256_ids": "507dff478c62075da2c8f37a38f255d48bcd28dacd851a183a0a41ae5b23fe1d",
+    "sha256_ids_attendu_manifest": "507dff478c62075da2c8f37a38f255d48bcd28dacd851a183a0a41ae5b23fe1d",
+    "sha256_ids_conforme_manifest": true,
+    "sha256_fichier_ids": "6083f33991d60304ce89c69e68e33c1f7a8c85e68cbd07c87893261290991db1",
+    "effectifs_par_classe": {
+      "BENIGN": 200000,
+      "DoS Hulk": 12151,
+      "DDoS": 8844,
+      "DoS GoldenEye": 749,
+      "FTP-Patator": 419,
+      "DoS Slowhttptest": 398,
+      "DoS slowloris": 384,
+      "SSH-Patator": 227,
+      "Web Attack": 149,
+      "PortScan": 121,
+      "Bot": 99
+    },
+    "sha256_train_scaled_reduit": "1186ea7a0409ae9f3578d1608e02275d086d2e803d71526464edee1537fc83ce",
+    "sha256_val_scaled_copie": "f854703b4e391da6f753c044f5c1dfe7ad1bcc55b2c8a63f8e4097d86cf9755d"
+  },
+  "emboitement_ok": true,
+  "split_test_lu": false
+}

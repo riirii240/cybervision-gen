@@ -92,7 +92,9 @@ def charger_config(chemin: str | Path, *, lambda_plaus: float | None = None,
                          "(même budget, même validation, mêmes données que la référence P2).")
     config = _fusion(base, p3)
     if surcharges:                       # valeurs calculées par le code (ex. λ_plaus retenu à la tâche 3)
-        if {"training", "validation", "paths"} & set(surcharges):
+        if {"training", "validation"} & set(surcharges):
+            raise ValueError("Les surcharges ne doivent pas changer training/validation/paths.")
+        if set(surcharges.get("paths", {})) - {"processed_dir"}:      # seule exception : le dossier du train (régime réduit)
             raise ValueError("Les surcharges ne doivent pas changer training/validation/paths.")
         config = _fusion(config, surcharges)
     config.setdefault("plausibilite", {}).setdefault("lambda", 0.0)
