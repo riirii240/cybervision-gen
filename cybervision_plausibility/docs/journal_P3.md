@@ -1,0 +1,128 @@
+# Journal P3 (v2)
+
+Tous les essais sont notés, échecs compris. Les chiffres viennent des sorties des commandes indiquées.
+
+## 2026-12-12 — Mise en place, tâches 1 et 2, empreinte de validation
+
+### Git
+- `git fetch --all` échouait (certificat SSL, OpenSSL sous Windows) : relancé avec
+  `git -c http.sslBackend=schannel fetch --all --prune` (magasin Windows, vérification maintenue).
+- `main` mis à jour (`def2e49`), branche `p3/ameliorations` créée, `origin/p2/ameliorations` fusionnée
+  sans conflit (`dcbd00d`).
+- État de départ : 3 tests P3 cassés (`_save_checkpoint` attend 12 arguments, §1 du brief), 13 passés ;
+  tests P2 : 46 passés, 2 ignorés.
+
+### Tâche 1 — contraintes harmonisées (commit `5891a9b`, complété ensuite)
+- `contraintes.py` : seule lecture de `cybervision_data/artifacts/contraintes_harmonisees.json` ; règles
+  imposées = `decision == "gardee"` ET `imposee_modele_B` ; décisions comparées sans accents.
+- Fichier P1 : 147 règles = 144 `gardee` (toutes imposées) + 2 `a surveiller` + 1 `ecartee`.
+  Les 3 non gardées sont les relations IAT <= `flow_duration`.
+- `penalites.py`, `reparation.py`, `comparaison.py` lisent ce fichier. La réparation ne touche que des
+  règles imposées ; le drapeau `reparee_P3` de P1 = exactement les 10 relations réparées par le code.
+- Vérifié : même ensemble de 144 règles que le catalogue v1 ; pénalités identiques à la v1
+  (`torch.testing.assert_close` sur 512 vecteurs aléatoires).
+- Complément (critère « à surveiller mesurées ») : `comparaison.plausibilite` mesure à part les 2 règles
+  « à surveiller » (`surveiller_*` : global, par règle, par classe cible). Test sur tout le train réel :
+  taux identiques à ceux publiés par P1 (0,00306 et 0,00989, tolérance 5e-6).
+
+### Tâche 2 — branchement sur P2 V4 (commits `258c471` et `c757524`, complétés ensuite)
+- Point d'extension dans le code P2 (validé par P3 avant application, pas encore par P2) :
+  `train_wgan_gp(..., generator_loss_extra=None)`, `build_models(config, critic_factory=None)`,
+  `run_experiment(..., critic_factory=None, generator_loss_extra_factory=None)`.
+- Non-régression bit à bit du modèle A, code P2 avant/après le changement (script
+  `empreinte_A.py` : C2, CPU, seed 42, 50 updates, données synthétiques) :
+  SHA-256 (poids G + C, pertes, distances de validation) = `96b8657d3e9f6c4ce8c9c71605cca8546454adb7c2f44abfef89c9aeaef6e475`
+  avant ET après. Tests P2 : 46 passés avant, 51 après (5 nouveaux dans `test_generator_loss_extra.py`).
+- `entrainement.py` n'a plus de boucle copiée : il appelle `run_experiment` de P2. Configs
+  `configs/B_c2.yaml` et `configs/C_proj_c2.yaml` héritées de C2 (`training`, `validation`, `paths`
+  interdits dans une config P3).
+- Vérification sur vraies données, config C2 exacte, 20 updates CPU, runner P2 contre runner P3 à λ = 0 :
+  `critic_updates` 20/20, `generator_updates` 4/4, SHA G `b18293a4…`, SHA C `0a9b6eb8…`,
+  SHA des pertes `6daab205…`, distance 0,7608414590358734 : **tout identique**.
+- Instrumentation (smoke B et C_proj, 5 updates, CPU) : `run_summary.json` contient temps, paramètres
+  (G 137 247 ; C 123 745 pour B, 116 609 pour la projection), compteurs, `cuda_memory_bytes`
+  (`None` sur CPU : **mémoire GPU non vérifiée** faute de GPU) ; courbes `figures/training_curves.png`.
+  Ajout : `figures/p3_penalite.png` (pénalité totale et par famille) pour les runs à λ > 0.
+- Budget 10 000 C / 2 000 G : vérifié seulement sur budgets réduits (20 → 20 C / 4 G).
+  **Run complet non vérifié** (≈ 0,2 s/update sur CPU, soit ≈ 35 min : à faire au premier run GPU).
+- Tests : `python -m pytest -q cybervision_gan cybervision_plausibility` → 83 passés, 2 ignorés.
+
+### ⚠️ Empreinte de validation : 91d9107b… au lieu de 82563aec… (non résolu, signalé)
+Référence P2 (runs `calibration_c2`, `seed_43`, `calibration_c0`, et sorties du notebook Kaggle V4) :
+`82563aecd418b50a3a3cc3d971132e3fb4a7ef324d05282bfb079d08931ff3be`.
+Local (runner P2 avec la config C2 exacte, comme runner P3) :
+`91d9107be13190985efeafb06376cfeb49bb2b1ad07a37f984a58bd403db1028`.
+
+Recherche de la cause :
+1. Métadonnées du protocole : version, seeds (20261209 / 20261210), 161 par classe, batch 512,
+   latent 128, 11 classes, intervalle 1000, 1771 sélectionnés, 0 répétition : **toutes identiques**.
+2. Effectifs de validation par classe : **identiques** (total 336 496).
+3. Encodage des labels : `label_encoding.json` inchangé depuis `3c64ce5` (ordre alphabétique, 0 = BENIGN).
+4. Identifiants : les 6 listes `splits/*_ids.csv.gz` correspondent au `MANIFEST.json` de P1
+   (empreinte = SHA-256 des `row_uid` triés en int64, méthode de `split.save_id_list`) ;
+   `train_scaled` et `val_scaled` contiennent exactement ces `row_uid`, sans doublon ;
+   `train_scaled` suit l'ordre de `train_raw` (tri `ts`, `row_uid` du pipeline).
+   *Erreur de ma part corrigée* : une première comparaison hachait les fichiers `.gz` et concluait à tort
+   « DIFFERENT » ; P1 ne hache pas les fichiers mais les identifiants triés.
+5. Versions : Kaggle = Python 3.13, torch 2.11.0, numpy 2.1.3, pandas 2.3.3 ; local = Python 3.14,
+   torch 2.15.0, numpy 2.5.5, pandas 3.1.1. Recalcul dans un environnement `uv` jetable avec
+   numpy 2.1.3 + torch 2.11.0 : **même empreinte 91d9107b…**, mêmes permutation, bruit latent et lignes
+   sélectionnées. Les versions ne sont pas en cause.
+6. Aucun SHA-256 des parquet n'est publié (ni MANIFEST P1, ni docs P2) : impossible de comparer
+   localement. Le dossier `CyberVision_P2_Final/` n'est pas présent sur ce poste.
+
+Conclusion : le code et la config sont identiques ; l'écart vient du **contenu de `val_scaled.parquet`**
+(valeurs ou ordre des lignes) entre la copie locale (Drive, 22/11) et celle de P2 sur Kaggle
+(`val_scaled (1).parquet`). Données non modifiées (règle). Empreintes locales pour comparaison avec P2 :
+
+| Mesure | Local |
+|---|---|
+| SHA-256 du fichier | `f854703b4e391da6f753c044f5c1dfe7ad1bcc55b2c8a63f8e4097d86cf9755d` |
+| Ordre des `row_uid` | `a9be8462feeb66a315183f972cd8a1f91dd24057365f6299a5c3525164908475` |
+| Valeurs (63 var. float32, triées par `row_uid`) | `2489329be5136ee9f44e99ecfb8d1bbc972a440a9157cf64943797608f920926` |
+| Labels triés par `row_uid` | `032d82c9f442cd6bc27eb242a735756efa52c42ec57922f54935fa2e0f8aafb6` |
+| SHA-256 de `train_scaled.parquet` | `e2973dafd3f2fc993bb1e67a708fdfe4d1ba29c746cd51fa78e5ee6c17f77f2f` |
+
+**Conséquence : aucune comparaison avec A-C2 n'est valide tant que l'empreinte n'est pas 82563aec….**
+
+### Livraison P2 (`CyberVision_P2_Final/`, lecture seule) — checkpoints et empreinte
+Checkpoints de référence A-C2 (`Resultats_Complets_V4/experiments/`), vérifiés :
+
+| Run | SHA-256 de `latest.pt` | C / G | Seed | Config | Distance finale |
+|---|---|---|---|---|---|
+| `calibration_10k/calibration_c2` | `652fabe6…8a47` (conforme) | 10000 / 2000 | 42 | model, training, validation = C2 ; G 137 247, C 123 745 paramètres | 0,10477417707443237 |
+| `final_models/c2_seed_43_10k` | `60082ca7…8a5c` (conforme) | 10000 / 2000 | 43 | idem | 0,11375826597213745 |
+
+Les deux portent l'empreinte `82563aec…` et `processed_dir: /kaggle/working/cybervision_data_v4`.
+
+Suite de la recherche de l'écart d'empreinte :
+7. Code : `validation.py` et `runner.py` de la livraison = commit `3b46b92` ; entre `3b46b92` et notre
+   HEAD, `validation.py` est inchangé et `runner.py` ne diffère que par les points d'extension P3
+   (pas le chargement des données).
+8. Artefacts P1 de la livraison : contenu JSON identique aux nôtres (seules les fins de ligne
+   diffèrent : CRLF dans notre copie de travail, `core.autocrlf=true`).
+9. Traces de données de P2 : `cybervision_data_v4` = liens vers `train_scaled (1).parquet` et
+   `val_scaled (1).parquet` du dataset Kaggle `safiatirar/cybervision-gen-p2-v4-final`. Seules traces :
+   tailles 161,33 et 35,46 MiB (locales : 161,33 et 35,46 MiB), dimensions (336 496, 65) pour la
+   validation, effectifs train des classes rares (Bot 991, PortScan 1209, DoS Slowhttptest 3976 :
+   identiques), ordre des 63 variables identique. **Aucun SHA-256 des parquet d'entrée** (ni
+   `run_summary.json`, ni `provenance.json`, ni `MANIFEST_SHA256.txt`).
+10. Test d'ordre des lignes (en mémoire, données non modifiées) : protocole reconstruit avec nos valeurs
+    triées par `row_uid` (`4899eed4…`), par label puis `row_uid` (`039b9f84…`), par label stable
+    (`cc14634f…`) : aucun ne donne `82563aec…`.
+
+Conclusion inchangée : **les données de validation utilisées par P2 diffèrent des nôtres** (valeurs ou
+ordre des lignes, impossible à trancher sans son fichier ou son SHA-256). Arrêt, rien modifié.
+
+### Échecs et incidents
+- Script de comparaison sans garde `if __name__ == "__main__"` : sous Windows les workers du DataLoader
+  (`num_workers: 2`) relançaient le run → corrigé dans le script (le CLI `entrainement.py` a la garde).
+- Les commits `5891a9b`, `258c471`, `c757524` ont été faits avant l'adoption des règles de
+  `CLAUDE.md` (sans journal ni vérification d'empreinte).
+
+### Commits des compléments (accord explicite malgré l'empreinte non conforme)
+Vérifications avant commit : `python -m pytest -q cybervision_gan cybervision_plausibility` → voir chaque
+commit ci-dessous ; code P2 non touché par ces compléments ; aucune donnée privée dans `git status` ;
+empreinte de validation **non conforme** (`91d9107b…` au lieu de `82563aec…`), commit autorisé par P3
+avec la mention « empreinte de validation non conforme à P2, écart de données en cours de vérification ».
+- Tâche 1 : mesure des règles « à surveiller » (`comparaison.py`, `test_comparaison.py`) et ce journal.

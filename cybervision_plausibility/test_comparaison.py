@@ -43,3 +43,24 @@ def test_generation_meme_protocole_que_la_personne_2(tmp_path):
     assert faux.groupby("label").size()["Bot"] == 5000 and faux.groupby("label").size()["BENIGN"] == 1000
     assert faux[variables].abs().max().max() <= 1.0          # sortie tanh
     assert faux.equals(cp.generer(charge, cfg_charge, labels, variables))   # graine fixe -> reproductible
+
+
+def test_regles_a_surveiller_mesurees_a_part():
+    """Les 2 règles « à surveiller » ne sont pas imposées mais leurs violations sont mesurées."""
+    if not TRAIN_RAW.exists():
+        pytest.skip("train_raw.parquet absent (à récupérer sur le Drive)")
+    from contraintes import charger, regles_a_surveiller
+    from cvgen_data.constraints import check_rows
+    schema = json.loads((cp.ARTEFACTS / "feature_schema.json").read_text(encoding="utf-8"))
+    cat = pd.read_csv(cp.CATALOGUE).set_index("regle")
+    variables = [f["name"] for f in schema["features"]]
+    reel = pd.read_parquet(TRAIN_RAW, columns=variables + ["label"])
+    ligne, par_regle = cp.plausibilite(reel, cat, schema, "réel")
+    surveiller = regles_a_surveiller()
+    assert len(surveiller) == 2 and not set(surveiller) & set(par_regle.index)   # pas dans les imposées
+    publie = charger()["regles"]
+    for regle in surveiller:                                  # même taux que P1 sur tout le train
+        assert ligne[f"surveiller_{regle}"] == pytest.approx(publie[regle]["taux_global"], abs=5e-6)
+    attendu = check_rows(reel, schema)[surveiller].any(axis=1).mean()
+    assert ligne["surveiller_taux_global"] == pytest.approx(attendu)
+    assert ligne["surveiller_taux_global"] > 0                # elles sont bien violées par du réel
