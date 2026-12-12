@@ -33,7 +33,7 @@ ESTIMATIONS_MIN = {
     "regime_reduit": (25, "6 runs (A + variante × 1/5/10 %) + mesures DCR/copies"),
     "comparaison_finale": (20, "tâche 8 sur seeds 42 et 43 (tableaux, figures)"),
     "recapitulatif": (1, "choix et empreinte de chaque run"),
-    "complement_seed43": (9, "3 runs seed 43 (B, C_aux λ_cls 0,1 et 1,0) + 4 mesures de fidélité ; HORS règle de sélection"),
+    "complement_seed43": (14, "3 runs seed 43 (B, C_aux λ_cls 0,1 et 1,0) + 4 mesures de fidélité + comparaison finale complète ; HORS règle de sélection"),
 }
 
 
@@ -369,6 +369,17 @@ def etape_complement_seed43(ctx: Contexte) -> dict[str, Any]:
     print(f"({c43.ETIQUETTE} ; choix.json et variante_retenue.json inchangés : SHA-256 identiques avant/après)")
     print(t[["seed", "modele", "distance_finale", "distance_sur_A", "penalite_validation", "penalite_sur_B",
              "diversite_rare_moyenne", "rappel_rare_moyen"]].to_string(index=False))
+    # Source unique des chiffres finaux (Colab) : tous les modèles, seeds 42 et 43, dans comparaison_finale_complete/
+    import comparaison_finale as cf
+    complete = ctx.resultats / "comparaison_finale_complete"
+    if (complete / "resume.md").is_file() and not ctx.forcer:
+        print("comparaison_finale_complete déjà écrite : non recalculée (forcer=True pour refaire).")
+    else:
+        _, ref = ctx.reference()
+        cf.comparer([42, 43], ref, run_root=ctx.runs, sortie=complete, device="cpu",
+                    **({"n_rare": 200, "n_autre": 50} if ctx.smoke else {}))
+        print((complete / "resume.md").read_text(encoding="utf-8")[:1500])
+    assert c43.empreintes_fichiers() == avant, "un fichier de choix a changé : interdit"
     return {"tableau": t.to_dict("records"), "fichiers_figes": avant}
 
 

@@ -720,3 +720,31 @@ le classifieur classe correctement 89 % (λ = 0,1) à 95 % (λ = 0,5 et 1) des f
 `resultats/comparaison/` et `resultats/catalogue_contraintes.{csv,md}` → `resultats/v1/` (git mv) ; chemins mis à jour dans `comparaison.py`, `catalogue_contraintes.py`,
 `contraintes.py`, README, `test_contraintes.py`, `test_penalites.py` et `cybervision_data/scripts/harmoniser_contraintes.py` (chemin du catalogue v1 uniquement).
 README v2 et tableaux v2 du rapport : **pas encore faits**.
+
+
+## 2026-12-12 — Cellule 14 complétée : comparaison finale complète sur Colab (source unique des chiffres finaux)
+
+### Décision : une seule source pour les chiffres du rapport
+- La cellule 14 (`etape_complement_seed43`) lance, après les 3 runs seed 43, `comparaison_finale.py` sur Colab avec **tous** les modèles (A, B, B_recon, C_proj, les 3 candidats
+  C_aux marqués « candidat, non retenu », et le complément seed 43) dans **`resultats_v2/comparaison_finale_complete/`**. **Le rapport n'utilisera que ces chiffres.**
+  Reprenable : si le dossier existe déjà, il n'est pas recalculé (`FORCER`). Les choix (`choix.json`, `variante_retenue.json`) restent inchangés (SHA-256 vérifiés avant/après).
+- Le recalcul local (Windows) de `resultats/v2/comparaison_finale/` et la version Colab d'origine (`comparaison_finale_colab/`) restent dans le dépôt **uniquement comme mesure du
+  bruit de la RF** : mêmes checkpoints, diversité / violations / copies identiques (écart 0), fidélité RF différente de −0,36 à +1,29 point sur la moyenne des 3 classes rares
+  (jusqu'à 3,6 points sur une classe). Bruit de la RF ≈ 1,5 point : un écart de fidélité plus petit n'est pas interprétable.
+
+### Lien avec le risque (b) écrit avant les runs (section « Deux risques de la perte auxiliaire »)
+Le risque (b) disait : le générateur peut tromper le classifieur gelé, et la baisse de la perte auxiliaire ne prouve ni la fidélité ni le réalisme ; le garde-fou était la RF
+indépendante. Constat des runs (seed 42, `classifieur_auxiliaire/analyse_precision.md`) : le classifieur gelé classe correctement **89 % (λ_cls = 0,1) à 95 % (λ_cls = 0,5 et 1)** des flux
+générés en fin d'entraînement, alors que la RF reconnaît seulement **1,1 % / 0,1 % / 0,5 %** des Bot (Colab). **Cela correspond au scénario (b)** : la perte auxiliaire est satisfaite sans
+que la fidélité RF suive. Nuance : ces mesures ne permettent pas de distinguer (b) du risque (a) (classifieur permissif : précision 0,037 / 0,062 / 0,107, faux positifs
+quasi tous des BENIGN) ; les deux sont cohérents avec l'observation, **aucun n'est démontré** (hypothèse).
+
+### B et B_recon : équivalents en fidélité, B_recon retenu pour sa plausibilité
+Fidélité RF équilibrée moyenne des 3 classes rares après réparation (seed 42, Colab, `choix_variante.md`) : B 30,55 %, B_recon 31,26 % : écart 0,7 point, **inférieur au bruit de la RF (~1,5 point)**.
+Les deux sont donc **équivalents en fidélité**. La règle l'a désigné car il a la meilleure fidélité des admissibles, mais de 0,7 point seulement (dans le bruit) : ce n'est pas un gain de fidélité démontré. Ce qui le distingue réellement, c'est sa **plausibilité** est nettement meilleure (pénalité de validation 0,0195 contre 0,0572, égalités imposées exactes : 0,00 % de violations > 10 % contre 95,96 % pour B) à distance
+comparable (0,10347 contre 0,10702). À écrire ainsi dans le rapport (pas « B_recon améliore la fidélité »).
+
+### Ligne modifiée dans le script de P1 (à signaler dans la PR)
+`cybervision_data/scripts/harmoniser_contraintes.py` ligne 54 : le chemin du catalogue v1 de P3 devient
+`REPO / "cybervision_plausibility" / "resultats" / "v1" / "catalogue_contraintes.csv"` (avant : `.../resultats/catalogue_contraintes.csv`). Raison : tâche 12
+(résultats v1 déplacés dans `resultats/v1/`) ; sans cette ligne le test « désaccord P1/P3 » du script aurait été sauté en silence (`if cat.exists()`). Aucune autre ligne de P1 modifiée.
