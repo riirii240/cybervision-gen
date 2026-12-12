@@ -38,6 +38,7 @@ from cvgen_data.constraints import check_rows  # noqa: E402               (Perso
 from cvgen_data.scaling import FlowScaler  # noqa: E402                   (Personne 1)
 from cybervision_gan.evaluation.generate import generate_conditioned, vectors_to_matrices  # noqa: E402  (Personne 2)
 from reparation import effort_reparation, reparer  # noqa: E402                                  (étape 6)
+from contraintes import regles_imposees  # noqa: E402            (fichier commun P1/P3, v2)
 
 DOSSIER = Path(__file__).resolve().parent
 ARTEFACTS = RACINE / "cybervision_data" / "artifacts"
@@ -97,7 +98,7 @@ def generer(generateur, cfg, labels: dict, variables: list[str]) -> pd.DataFrame
 def plausibilite(brut: pd.DataFrame, cat: pd.DataFrame, schema: dict, nom: str):
     """Taux de connexions cassant >= 1 règle : global, par famille, par classe cible + taux par règle."""
     v = check_rows(brut, schema)
-    gardees = cat.index[cat["decision"] == "gardée"]
+    gardees = regles_imposees()          # v2 : fichier commun P1/P3 (mêmes 144 règles que le catalogue v1)
     fiables_p1 = [r for r, f in schema["reliability"].items() if f == "reliable"]
     ligne = {"jeu": nom, "n": len(brut),
              "taux_144_regles_gardees": v[gardees].any(axis=1).mean(),

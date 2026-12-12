@@ -41,6 +41,26 @@ def test_les_144_regles_gardees_sont_chargees(penalites):
     assert penalites.n_regles == 144
 
 
+def test_regles_lues_dans_le_fichier_commun_p1_p3(penalites):
+    from contraintes import regles_imposees
+    assert penalites.regles == regles_imposees()
+
+
+def test_memes_penalites_que_le_catalogue_v1(penalites):
+    """Harmonisation v2 : mêmes règles -> mêmes pénalités qu'en v1 (seul l'ordre interne change)."""
+    cat = pd.read_csv(ARTEFACTS.parents[1] / "cybervision_plausibility" / "resultats" / "catalogue_contraintes.csv")
+    scaler = json.loads((ARTEFACTS / "scaler.json").read_text(encoding="utf-8"))
+    schema = json.loads((ARTEFACTS / "feature_schema.json").read_text(encoding="utf-8"))
+    v1 = PenalitesPlausibilite(scaler, schema, cat.loc[cat["decision"] == "gardée", "regle"].tolist())
+    torch.manual_seed(0)
+    y = torch.rand(512, len(penalites.variables)) * 2 - 1
+    total_v1, details_v1 = v1(y)
+    total_v2, details_v2 = penalites(y)
+    torch.testing.assert_close(total_v2, total_v1)
+    for famille in PenalitesPlausibilite.FAMILLES:
+        torch.testing.assert_close(details_v2[famille], details_v1[famille])
+
+
 def test_inverse_identique_a_celui_de_la_personne_1(penalites, vraies_connexions):
     scaler = FlowScaler.from_json(str(ARTEFACTS / "scaler.json"))
     attendu = scaler.inverse_transform(vraies_connexions.numpy().astype(np.float64)).to_numpy()
