@@ -129,3 +129,21 @@ avec la mention « empreinte de validation non conforme à P2, écart de donnée
 - Tâche 1 : commit `26e4430`.
 - Tâche 2 : vérification bit à bit sur vraies données (C2) dans le journal ; courbe `figures/p3_penalite.png` ;
   test de l'instrumentation de chaque run P3 (`entrainement.py`, `test_entrainement.py`).
+- Tâche 2 : commit `cb08c48`.
+
+### Outils d'empreinte et plan B (non lancé)
+- `outils/empreinte_donnees.py` (autonome : numpy + pandas, pour P2 sur Kaggle) : SHA-256 du fichier,
+  de l'ordre des `row_uid`, et du contenu trié par `row_uid` (valeurs, labels). Sur nos données :
+
+  | Fichier | `ordre_row_uid` | `contenu_valeurs…` | `contenu_labels…` |
+  |---|---|---|---|
+  | `val_scaled.parquet` (`f854703b…`) | `a9be8462…` | `2489329b…` | `032d82c9…` |
+  | `train_scaled.parquet` (`e2973daf…`) | `7ae86bf8…` | `27829662…` | `d62ef8a2…` |
+
+- `outils/reevaluer_reference_p2.py` (plan B) : réévalue les `latest.pt` A-C2 de P2 (seeds 42 et 43, SHA
+  vérifiés) avec NOTRE protocole de validation (mêmes mesures que `p3_validation.json`). S'arrête si
+  les empreintes de contenu fournies par P2 diffèrent des nôtres (données différentes au-delà de
+  l'ordre) ; sans elles, refus (vérifié : code retour 1, aucun fichier écrit) sauf `--sans-condition`.
+  **Non lancé** sur les checkpoints de P2.
+- Tests (`test_outils.py`, données synthétiques) : séparation ordre/contenu ; condition ; réévaluation
+  d'un run sur son propre protocole = distance enregistrée exactement ; refus SHA/config.
