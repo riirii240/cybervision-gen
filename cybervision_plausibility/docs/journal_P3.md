@@ -207,3 +207,28 @@ Les runs A-C2 seeds 42 et 43 sont ajoutés au plan GPU (`docs/plan_gpu.md`).
   (`latest.pt` inchangés) ; sélection exécutée. Chiffres sans valeur scientifique (5 updates).
 - Incident : `calibration_lambda.py plan` plantait sur une console Windows (cp1252, caractère λ) →
   sortie forcée en UTF-8.
+
+## 2026-12-12 — Contrôle : `latest.pt` de P2 réévalués avec notre protocole (CPU)
+
+Commande : `python cybervision_plausibility/outils/reevaluer_reference_p2.py --sans-condition --device cpu`
+(résultat : `resultats/v2/plan_b_reference_A_C2_notre_protocole.json`, condition « ordre seul » non
+vérifiée, notre protocole `91d9107b…`). SHA-256 des checkpoints conformes (`652fabe6…`, `60082ca7…`),
+10 000 C / 2 000 G, lecture seule.
+
+| Seed | Distance P2 (son protocole `82563aec…`, GPU) | Distance avec notre protocole (CPU) | Écart |
+|---|---|---|---|
+| 42 | 0,10477417707443237 | 0,10477416962385178 | −7,5e-9 |
+| 43 | 0,11375826597213745 | 0,11375824920833111 | −1,7e-8 |
+
+Contre-vérification sur les `best.pt` de P2 (autres poids) : seed 42 (10 000 C) écart −7,45e-9 ; seed 43
+(9 000 C, distance P2 0,11062712781131268) écart −1,68e-8.
+
+**Constat (à confirmer, pas une conclusion)** : des écarts de l'ordre de 1e-8 (arrondi float32 GPU/CPU)
+sur 4 jeux de poids indiquent que les 1 771 lignes sélectionnées (valeurs, labels) et les bruits de
+notre protocole sont les mêmes que ceux de P2. L'écart d'empreinte viendrait alors seulement des
+`selected_indices` (positions des lignes dans le fichier), donc d'un ordre global des lignes différent
+avec le même ordre à l'intérieur de chaque classe. Cela ne prouve pas que les ~336 000 autres lignes,
+ni le train, soient identiques. La décision du 12/12 (A réentraîné sur nos données) n'est pas modifiée.
+
+Runs de smoke supprimés (`sorties/runs/smoke`, `sorties/runs/smoke_t3`) ; `sorties/modele_B_smoke`
+(v1, antérieur) conservé.
