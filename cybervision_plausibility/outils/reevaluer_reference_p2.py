@@ -111,7 +111,7 @@ def evaluer_reference(chemin: Path, sha_attendu: str | None, config_ref: dict[st
     generator.load_state_dict(etat["generator"])
     generator.to(device)
     return {
-        "checkpoint": str(chemin),
+        "checkpoint": "/".join(chemin.parts[-7:]),  # pas de chemin personnel
         "checkpoint_sha256": sha,
         "seed": int(cfg["project"]["seed"]),
         "critic_updates": int(etat["critic_updates"]),

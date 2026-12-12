@@ -25,7 +25,7 @@
   "empreinte_validation_p2_attendue": "82563aecd418b50a3a3cc3d971132e3fb4a7ef324d05282bfb079d08931ff3be",
   "references": [
     {
-      "checkpoint": "D:\\5IADATA\\IA_visuelle\\projet\\CyberVision_P2_Final\\Resultats_Complets_V4\\experiments\\calibration_10k\\calibration_c2\\checkpoints\\latest.pt",
+      "checkpoint": "CyberVision_P2_Final/Resultats_Complets_V4/experiments/calibration_10k/calibration_c2/checkpoints/latest.pt",
       "checkpoint_sha256": "652fabe6e4edf3f02bf6bdd5a2d66cb5aeace7e3772c0df007492893dd378a47",
       "seed": 42,
       "critic_updates": 10000,
@@ -42,7 +42,7 @@
       "penalite_binaire": 0.007490165065973997
     },
     {
-      "checkpoint": "D:\\5IADATA\\IA_visuelle\\projet\\CyberVision_P2_Final\\Resultats_Complets_V4\\experiments\\final_models\\c2_seed_43_10k\\checkpoints\\latest.pt",
+      "checkpoint": "CyberVision_P2_Final/Resultats_Complets_V4/experiments/final_models/c2_seed_43_10k/checkpoints/latest.pt",
       "checkpoint_sha256": "60082ca7e5f42eec1395bec8d644070be576673601a2f961f17cfd7bd76b8a5c",
       "seed": 43,
       "critic_updates": 10000,

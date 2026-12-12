@@ -1,0 +1,2269 @@
+modele,seed,classe,variable,sigma_ratio_avant,sigma_ratio_apres
+A,42,Bot,flow_duration,1.17323,1.1732
+A,42,Bot,flow_bytes_s,1.11958,1.11958
+A,42,Bot,flow_packets_s,1.12818,1.12818
+A,42,Bot,down_up_ratio,0.569721,1.12032
+A,42,Bot,average_packet_size,0.610236,0.610236
+A,42,Bot,total_fwd_packets,0.96787,0.990395
+A,42,Bot,total_length_of_fwd_packets,0.565812,0.507904
+A,42,Bot,fwd_packet_length_max,0.558634,0.53106
+A,42,Bot,fwd_packet_length_min,0.808577,0.846023
+A,42,Bot,fwd_packet_length_mean,0.495859,0.495238
+A,42,Bot,fwd_packet_length_std,0.647304,0.647303
+A,42,Bot,fwd_header_length,1.04242,1.0421
+A,42,Bot,fwd_packets_s,1.15543,1.15543
+A,42,Bot,avg_fwd_segment_size,0.48404,0.48404
+A,42,Bot,subflow_fwd_bytes,0.551807,0.552121
+A,42,Bot,init_win_bytes_forward,1.56058,1.56055
+A,42,Bot,act_data_pkt_fwd,0.913899,0.896837
+A,42,Bot,min_seg_size_forward,2.34354,2.35032
+A,42,Bot,total_backward_packets,1.03771,1.04692
+A,42,Bot,total_length_of_bwd_packets,1.25202,1.18857
+A,42,Bot,bwd_packet_length_max,0.864601,0.93493
+A,42,Bot,bwd_packet_length_min,0.97594,0.902518
+A,42,Bot,bwd_packet_length_mean,1.2082,1.21203
+A,42,Bot,bwd_packet_length_std,0.818084,0.818173
+A,42,Bot,bwd_header_length,1.36035,1.3608
+A,42,Bot,bwd_packets_s,1.12008,1.12008
+A,42,Bot,avg_bwd_segment_size,1.16953,1.16953
+A,42,Bot,subflow_bwd_bytes,1.15409,1.15802
+A,42,Bot,init_win_bytes_backward,0.776913,0.778439
+A,42,Bot,min_packet_length,0.786609,0.810677
+A,42,Bot,max_packet_length,0.631145,0.560128
+A,42,Bot,packet_length_mean,0.624605,0.624606
+A,42,Bot,packet_length_std,0.582435,0.582434
+A,42,Bot,packet_length_variance,0.613661,0.602474
+A,42,Bot,flow_iat_mean,1.08006,1.08006
+A,42,Bot,flow_iat_std,0.822035,0.822035
+A,42,Bot,flow_iat_max,1.05088,1.02577
+A,42,Bot,flow_iat_min,0.640961,0.633862
+A,42,Bot,fwd_iat_total,0.944479,0.917888
+A,42,Bot,fwd_iat_mean,0.920905,0.920905
+A,42,Bot,fwd_iat_std,0.916874,0.916874
+A,42,Bot,fwd_iat_max,0.905662,0.8931
+A,42,Bot,fwd_iat_min,0.574182,0.580289
+A,42,Bot,bwd_iat_total,1.08443,1.03723
+A,42,Bot,bwd_iat_mean,0.951375,0.951375
+A,42,Bot,bwd_iat_std,0.996456,0.996456
+A,42,Bot,bwd_iat_max,1.01633,0.988196
+A,42,Bot,bwd_iat_min,0.461072,0.481967
+A,42,Bot,fwd_psh_flags,,
+A,42,Bot,fwd_urg_flags,,
+A,42,Bot,fin_flag_count,,
+A,42,Bot,rst_flag_count,,
+A,42,Bot,psh_flag_count,0.886916,1.04492
+A,42,Bot,ack_flag_count,0.661272,0.774259
+A,42,Bot,urg_flag_count,0.722591,0.921483
+A,42,Bot,active_mean,0.118863,0.118863
+A,42,Bot,active_std,0.39033,0.39033
+A,42,Bot,active_max,0.0926633,1.50328e-06
+A,42,Bot,active_min,0.0809087,0
+A,42,Bot,idle_mean,0.000708295,0.000690233
+A,42,Bot,idle_std,0.049098,0.0490977
+A,42,Bot,idle_max,0.000694137,0.0604387
+A,42,Bot,idle_min,0.000531828,0
+A,42,PortScan,flow_duration,0.556925,0.556915
+A,42,PortScan,flow_bytes_s,0.643246,0.643246
+A,42,PortScan,flow_packets_s,0.696437,0.696436
+A,42,PortScan,down_up_ratio,0.217358,0.184503
+A,42,PortScan,average_packet_size,0.555157,0.555157
+A,42,PortScan,total_fwd_packets,0.512277,0.807707
+A,42,PortScan,total_length_of_fwd_packets,0.770118,0.824674
+A,42,PortScan,fwd_packet_length_max,0.566083,0.677062
+A,42,PortScan,fwd_packet_length_min,0.601987,0.655788
+A,42,PortScan,fwd_packet_length_mean,0.865256,0.832626
+A,42,PortScan,fwd_packet_length_std,0.846857,0.846856
+A,42,PortScan,fwd_header_length,1.20462,1.20459
+A,42,PortScan,fwd_packets_s,0.805611,0.805611
+A,42,PortScan,avg_fwd_segment_size,0.729904,0.729904
+A,42,PortScan,subflow_fwd_bytes,0.662193,0.708743
+A,42,PortScan,init_win_bytes_forward,0.631204,0.631204
+A,42,PortScan,act_data_pkt_fwd,0.47092,0.530045
+A,42,PortScan,min_seg_size_forward,0.723573,0.726114
+A,42,PortScan,total_backward_packets,1.70873,1.95139
+A,42,PortScan,total_length_of_bwd_packets,0.492882,0.650858
+A,42,PortScan,bwd_packet_length_max,0.506057,0.601664
+A,42,PortScan,bwd_packet_length_min,0.888116,0.823965
+A,42,PortScan,bwd_packet_length_mean,0.522507,0.627974
+A,42,PortScan,bwd_packet_length_std,0.20135,0.202259
+A,42,PortScan,bwd_header_length,1.1916,1.19244
+A,42,PortScan,bwd_packets_s,0.731574,0.731574
+A,42,PortScan,avg_bwd_segment_size,0.494074,0.494074
+A,42,PortScan,subflow_bwd_bytes,0.591732,0.624186
+A,42,PortScan,init_win_bytes_backward,0.417699,0.41767
+A,42,PortScan,min_packet_length,0.57644,0.632624
+A,42,PortScan,max_packet_length,0.48411,0.497764
+A,42,PortScan,packet_length_mean,0.470288,0.470288
+A,42,PortScan,packet_length_std,0.610281,0.610281
+A,42,PortScan,packet_length_variance,0.526471,0.597986
+A,42,PortScan,flow_iat_mean,0.565061,0.565061
+A,42,PortScan,flow_iat_std,0.525461,0.525461
+A,42,PortScan,flow_iat_max,0.608636,0.590447
+A,42,PortScan,flow_iat_min,1.09915,1.02737
+A,42,PortScan,fwd_iat_total,0.587122,0.593565
+A,42,PortScan,fwd_iat_mean,0.549434,0.549434
+A,42,PortScan,fwd_iat_std,0.559809,0.559809
+A,42,PortScan,fwd_iat_max,0.605983,0.592823
+A,42,PortScan,fwd_iat_min,0.356754,0.356055
+A,42,PortScan,bwd_iat_total,0.584792,0.560665
+A,42,PortScan,bwd_iat_mean,0.533875,0.533875
+A,42,PortScan,bwd_iat_std,0.858357,0.858357
+A,42,PortScan,bwd_iat_max,0.499647,0.517016
+A,42,PortScan,bwd_iat_min,0.454141,0.433211
+A,42,PortScan,fwd_psh_flags,,
+A,42,PortScan,fwd_urg_flags,,
+A,42,PortScan,fin_flag_count,,
+A,42,PortScan,rst_flag_count,,
+A,42,PortScan,psh_flag_count,0.862894,1.01693
+A,42,PortScan,ack_flag_count,0.592087,0.614419
+A,42,PortScan,urg_flag_count,0.725719,0.550409
+A,42,PortScan,active_mean,0.00416342,0.00416147
+A,42,PortScan,active_std,,
+A,42,PortScan,active_max,0.00798199,3.56575e-07
+A,42,PortScan,active_min,0.00116498,0
+A,42,PortScan,idle_mean,1.03279e-05,1.01213e-05
+A,42,PortScan,idle_std,,
+A,42,PortScan,idle_max,1.46982e-05,0.0186854
+A,42,PortScan,idle_min,4.80406e-06,0
+A,42,DoS Slowhttptest,flow_duration,0.252943,0.252943
+A,42,DoS Slowhttptest,flow_bytes_s,0.228877,0.228877
+A,42,DoS Slowhttptest,flow_packets_s,0.0695201,0.0695201
+A,42,DoS Slowhttptest,down_up_ratio,0.021218,0
+A,42,DoS Slowhttptest,average_packet_size,0.725691,0.725691
+A,42,DoS Slowhttptest,total_fwd_packets,1.20149,1.20892
+A,42,DoS Slowhttptest,total_length_of_fwd_packets,0.858282,0.905145
+A,42,DoS Slowhttptest,fwd_packet_length_max,0.839172,0.829362
+A,42,DoS Slowhttptest,fwd_packet_length_min,0.00818921,0
+A,42,DoS Slowhttptest,fwd_packet_length_mean,0.817582,0.822454
+A,42,DoS Slowhttptest,fwd_packet_length_std,0.902331,0.902331
+A,42,DoS Slowhttptest,fwd_header_length,1.1853,1.18534
+A,42,DoS Slowhttptest,fwd_packets_s,0.125231,0.125231
+A,42,DoS Slowhttptest,avg_fwd_segment_size,0.901667,0.901667
+A,42,DoS Slowhttptest,subflow_fwd_bytes,0.963881,0.975146
+A,42,DoS Slowhttptest,init_win_bytes_forward,0.484422,0.484421
+A,42,DoS Slowhttptest,act_data_pkt_fwd,1.05264,1.01344
+A,42,DoS Slowhttptest,min_seg_size_forward,2.13186,2.13258
+A,42,DoS Slowhttptest,total_backward_packets,0.580968,0.711813
+A,42,DoS Slowhttptest,total_length_of_bwd_packets,0.233715,0.342341
+A,42,DoS Slowhttptest,bwd_packet_length_max,0.245172,0.281403
+A,42,DoS Slowhttptest,bwd_packet_length_min,0.00405833,0
+A,42,DoS Slowhttptest,bwd_packet_length_mean,0.303116,0.303739
+A,42,DoS Slowhttptest,bwd_packet_length_std,0.280772,0.280258
+A,42,DoS Slowhttptest,bwd_header_length,0.541775,0.559311
+A,42,DoS Slowhttptest,bwd_packets_s,0.0209572,0.0209572
+A,42,DoS Slowhttptest,avg_bwd_segment_size,0.187379,0.187379
+A,42,DoS Slowhttptest,subflow_bwd_bytes,0.160529,0.165336
+A,42,DoS Slowhttptest,init_win_bytes_backward,0.241672,0.240833
+A,42,DoS Slowhttptest,min_packet_length,0.000778737,0
+A,42,DoS Slowhttptest,max_packet_length,0.771489,0.76124
+A,42,DoS Slowhttptest,packet_length_mean,0.777275,0.777275
+A,42,DoS Slowhttptest,packet_length_std,0.91061,0.910611
+A,42,DoS Slowhttptest,packet_length_variance,0.84649,0.913215
+A,42,DoS Slowhttptest,flow_iat_mean,0.459792,0.459792
+A,42,DoS Slowhttptest,flow_iat_std,0.338602,0.338602
+A,42,DoS Slowhttptest,flow_iat_max,0.233075,0.225535
+A,42,DoS Slowhttptest,flow_iat_min,0.683927,0.676115
+A,42,DoS Slowhttptest,fwd_iat_total,0.150802,0.127556
+A,42,DoS Slowhttptest,fwd_iat_mean,0.204023,0.204023
+A,42,DoS Slowhttptest,fwd_iat_std,0.310257,0.310257
+A,42,DoS Slowhttptest,fwd_iat_max,0.159863,0.149211
+A,42,DoS Slowhttptest,fwd_iat_min,0.787332,0.770689
+A,42,DoS Slowhttptest,bwd_iat_total,0.786581,0.790099
+A,42,DoS Slowhttptest,bwd_iat_mean,0.826152,0.826152
+A,42,DoS Slowhttptest,bwd_iat_std,0.806622,0.806621
+A,42,DoS Slowhttptest,bwd_iat_max,0.802205,0.786609
+A,42,DoS Slowhttptest,bwd_iat_min,1.25394,1.24095
+A,42,DoS Slowhttptest,fwd_psh_flags,0.193616,0.160518
+A,42,DoS Slowhttptest,fwd_urg_flags,,
+A,42,DoS Slowhttptest,fin_flag_count,,
+A,42,DoS Slowhttptest,rst_flag_count,,
+A,42,DoS Slowhttptest,psh_flag_count,0.469229,0.600384
+A,42,DoS Slowhttptest,ack_flag_count,0.412599,0.515062
+A,42,DoS Slowhttptest,urg_flag_count,8.89456e-05,0
+A,42,DoS Slowhttptest,active_mean,0.737228,0.737227
+A,42,DoS Slowhttptest,active_std,1.35463,1.35463
+A,42,DoS Slowhttptest,active_max,0.743814,0.715841
+A,42,DoS Slowhttptest,active_min,0.642848,0.680433
+A,42,DoS Slowhttptest,idle_mean,0.735741,0.735742
+A,42,DoS Slowhttptest,idle_std,0.607117,0.607117
+A,42,DoS Slowhttptest,idle_max,0.72556,0.69573
+A,42,DoS Slowhttptest,idle_min,0.803199,0.809843
+B,42,Bot,flow_duration,1.0548,1.05486
+B,42,Bot,flow_bytes_s,1.0318,1.0318
+B,42,Bot,flow_packets_s,1.05736,1.05736
+B,42,Bot,down_up_ratio,0.540976,1.08231
+B,42,Bot,average_packet_size,0.654676,0.654676
+B,42,Bot,total_fwd_packets,0.980371,1.00003
+B,42,Bot,total_length_of_fwd_packets,0.589331,0.556999
+B,42,Bot,fwd_packet_length_max,0.596745,0.582309
+B,42,Bot,fwd_packet_length_min,1.16221,1.14016
+B,42,Bot,fwd_packet_length_mean,0.546655,0.544346
+B,42,Bot,fwd_packet_length_std,0.643504,0.643504
+B,42,Bot,fwd_header_length,1.03337,1.03352
+B,42,Bot,fwd_packets_s,1.11629,1.11629
+B,42,Bot,avg_fwd_segment_size,0.510859,0.51086
+B,42,Bot,subflow_fwd_bytes,0.642886,0.643117
+B,42,Bot,init_win_bytes_forward,1.6384,1.63832
+B,42,Bot,act_data_pkt_fwd,1.02061,1.0041
+B,42,Bot,min_seg_size_forward,2.46977,2.47917
+B,42,Bot,total_backward_packets,1.23282,1.2451
+B,42,Bot,total_length_of_bwd_packets,1.15798,1.20151
+B,42,Bot,bwd_packet_length_max,0.91629,0.963882
+B,42,Bot,bwd_packet_length_min,1.23284,1.10201
+B,42,Bot,bwd_packet_length_mean,1.13534,1.15568
+B,42,Bot,bwd_packet_length_std,0.764499,0.76485
+B,42,Bot,bwd_header_length,1.40272,1.40317
+B,42,Bot,bwd_packets_s,1.05964,1.05964
+B,42,Bot,avg_bwd_segment_size,1.23286,1.23286
+B,42,Bot,subflow_bwd_bytes,1.28628,1.29535
+B,42,Bot,init_win_bytes_backward,0.722777,0.724131
+B,42,Bot,min_packet_length,1.0656,1.07799
+B,42,Bot,max_packet_length,0.633218,0.598315
+B,42,Bot,packet_length_mean,0.683613,0.683613
+B,42,Bot,packet_length_std,0.579649,0.579649
+B,42,Bot,packet_length_variance,0.598038,0.603024
+B,42,Bot,flow_iat_mean,1.10886,1.10886
+B,42,Bot,flow_iat_std,0.787588,0.787588
+B,42,Bot,flow_iat_max,1.03175,1.01538
+B,42,Bot,flow_iat_min,0.702929,0.683655
+B,42,Bot,fwd_iat_total,0.950553,0.928655
+B,42,Bot,fwd_iat_mean,0.925288,0.925288
+B,42,Bot,fwd_iat_std,0.907639,0.90764
+B,42,Bot,fwd_iat_max,0.921169,0.912481
+B,42,Bot,fwd_iat_min,0.647855,0.649183
+B,42,Bot,bwd_iat_total,1.11173,1.03648
+B,42,Bot,bwd_iat_mean,0.926518,0.926517
+B,42,Bot,bwd_iat_std,0.95522,0.95522
+B,42,Bot,bwd_iat_max,0.969968,0.949894
+B,42,Bot,bwd_iat_min,0.489907,0.506908
+B,42,Bot,fwd_psh_flags,,
+B,42,Bot,fwd_urg_flags,,
+B,42,Bot,fin_flag_count,,
+B,42,Bot,rst_flag_count,,
+B,42,Bot,psh_flag_count,0.913454,1.06149
+B,42,Bot,ack_flag_count,0.691298,0.796919
+B,42,Bot,urg_flag_count,0.631555,0.827935
+B,42,Bot,active_mean,0.113258,0.113258
+B,42,Bot,active_std,0.5183,0.518299
+B,42,Bot,active_max,0.126472,1.50328e-06
+B,42,Bot,active_min,0.0815036,0
+B,42,Bot,idle_mean,0.00102981,0.00100983
+B,42,Bot,idle_std,0.0296875,0.0296862
+B,42,Bot,idle_max,0.000937131,0.06889
+B,42,Bot,idle_min,0.000835402,0
+B,42,PortScan,flow_duration,0.53667,0.536681
+B,42,PortScan,flow_bytes_s,0.62561,0.625611
+B,42,PortScan,flow_packets_s,0.662495,0.662495
+B,42,PortScan,down_up_ratio,0.198449,0.148353
+B,42,PortScan,average_packet_size,0.574384,0.574384
+B,42,PortScan,total_fwd_packets,0.974728,1.17005
+B,42,PortScan,total_length_of_fwd_packets,0.972298,1.02476
+B,42,PortScan,fwd_packet_length_max,0.856805,0.867359
+B,42,PortScan,fwd_packet_length_min,0.536641,0.599779
+B,42,PortScan,fwd_packet_length_mean,0.927833,0.914313
+B,42,PortScan,fwd_packet_length_std,1.16867,1.16867
+B,42,PortScan,fwd_header_length,1.25433,1.25438
+B,42,PortScan,fwd_packets_s,0.71999,0.71999
+B,42,PortScan,avg_fwd_segment_size,0.845671,0.845671
+B,42,PortScan,subflow_fwd_bytes,0.854503,0.90555
+B,42,PortScan,init_win_bytes_forward,0.721194,0.721198
+B,42,PortScan,act_data_pkt_fwd,0.686065,0.779419
+B,42,PortScan,min_seg_size_forward,0.738877,0.740194
+B,42,PortScan,total_backward_packets,2.04985,2.4027
+B,42,PortScan,total_length_of_bwd_packets,0.418585,0.573623
+B,42,PortScan,bwd_packet_length_max,0.492727,0.574138
+B,42,PortScan,bwd_packet_length_min,0.849658,0.787679
+B,42,PortScan,bwd_packet_length_mean,0.418709,0.57753
+B,42,PortScan,bwd_packet_length_std,0.171857,0.173233
+B,42,PortScan,bwd_header_length,1.33041,1.3317
+B,42,PortScan,bwd_packets_s,0.722907,0.722907
+B,42,PortScan,avg_bwd_segment_size,0.524442,0.524443
+B,42,PortScan,subflow_bwd_bytes,0.804777,0.83054
+B,42,PortScan,init_win_bytes_backward,0.376972,0.377051
+B,42,PortScan,min_packet_length,0.501325,0.54509
+B,42,PortScan,max_packet_length,0.48519,0.533345
+B,42,PortScan,packet_length_mean,0.498376,0.498377
+B,42,PortScan,packet_length_std,0.686401,0.686402
+B,42,PortScan,packet_length_variance,0.607818,0.6901
+B,42,PortScan,flow_iat_mean,0.581824,0.581824
+B,42,PortScan,flow_iat_std,0.515206,0.515206
+B,42,PortScan,flow_iat_max,0.559502,0.554884
+B,42,PortScan,flow_iat_min,0.983612,0.929954
+B,42,PortScan,fwd_iat_total,0.616436,0.612648
+B,42,PortScan,fwd_iat_mean,0.561601,0.561601
+B,42,PortScan,fwd_iat_std,0.565041,0.565042
+B,42,PortScan,fwd_iat_max,0.633604,0.606651
+B,42,PortScan,fwd_iat_min,0.443092,0.436605
+B,42,PortScan,bwd_iat_total,0.5063,0.498319
+B,42,PortScan,bwd_iat_mean,0.493279,0.493279
+B,42,PortScan,bwd_iat_std,0.722902,0.722902
+B,42,PortScan,bwd_iat_max,0.481604,0.481203
+B,42,PortScan,bwd_iat_min,0.441469,0.42087
+B,42,PortScan,fwd_psh_flags,,
+B,42,PortScan,fwd_urg_flags,,
+B,42,PortScan,fin_flag_count,,
+B,42,PortScan,rst_flag_count,,
+B,42,PortScan,psh_flag_count,0.963655,1.17128
+B,42,PortScan,ack_flag_count,0.656487,0.740995
+B,42,PortScan,urg_flag_count,0.403661,0
+B,42,PortScan,active_mean,0.00362673,0.00362434
+B,42,PortScan,active_std,,
+B,42,PortScan,active_max,0.00936265,3.56575e-07
+B,42,PortScan,active_min,0.00147797,0
+B,42,PortScan,idle_mean,4.93692e-06,4.85125e-06
+B,42,PortScan,idle_std,,
+B,42,PortScan,idle_max,7.05558e-06,0.0530534
+B,42,PortScan,idle_min,4.06731e-06,0
+B,42,DoS Slowhttptest,flow_duration,0.292982,0.292982
+B,42,DoS Slowhttptest,flow_bytes_s,0.34619,0.34619
+B,42,DoS Slowhttptest,flow_packets_s,0.107011,0.107011
+B,42,DoS Slowhttptest,down_up_ratio,0.0492985,0
+B,42,DoS Slowhttptest,average_packet_size,0.782489,0.782489
+B,42,DoS Slowhttptest,total_fwd_packets,1.07505,1.08231
+B,42,DoS Slowhttptest,total_length_of_fwd_packets,0.933339,0.938663
+B,42,DoS Slowhttptest,fwd_packet_length_max,0.866418,0.852631
+B,42,DoS Slowhttptest,fwd_packet_length_min,0.0108925,0
+B,42,DoS Slowhttptest,fwd_packet_length_mean,0.871697,0.870393
+B,42,DoS Slowhttptest,fwd_packet_length_std,0.942953,0.942953
+B,42,DoS Slowhttptest,fwd_header_length,1.27657,1.27669
+B,42,DoS Slowhttptest,fwd_packets_s,0.139096,0.139096
+B,42,DoS Slowhttptest,avg_fwd_segment_size,0.92107,0.92107
+B,42,DoS Slowhttptest,subflow_fwd_bytes,0.922741,0.936527
+B,42,DoS Slowhttptest,init_win_bytes_forward,0.48601,0.486013
+B,42,DoS Slowhttptest,act_data_pkt_fwd,1.14613,1.10449
+B,42,DoS Slowhttptest,min_seg_size_forward,2.49432,2.49419
+B,42,DoS Slowhttptest,total_backward_packets,0.647555,0.768355
+B,42,DoS Slowhttptest,total_length_of_bwd_packets,0.460855,0.482516
+B,42,DoS Slowhttptest,bwd_packet_length_max,0.290483,0.355089
+B,42,DoS Slowhttptest,bwd_packet_length_min,0.00248524,0
+B,42,DoS Slowhttptest,bwd_packet_length_mean,0.377979,0.387543
+B,42,DoS Slowhttptest,bwd_packet_length_std,0.348476,0.348868
+B,42,DoS Slowhttptest,bwd_header_length,0.6104,0.618157
+B,42,DoS Slowhttptest,bwd_packets_s,0.0383747,0.0383747
+B,42,DoS Slowhttptest,avg_bwd_segment_size,0.239838,0.239838
+B,42,DoS Slowhttptest,subflow_bwd_bytes,0.261203,0.267199
+B,42,DoS Slowhttptest,init_win_bytes_backward,0.364464,0.363157
+B,42,DoS Slowhttptest,min_packet_length,0.00209226,0
+B,42,DoS Slowhttptest,max_packet_length,0.815284,0.783782
+B,42,DoS Slowhttptest,packet_length_mean,0.829326,0.829326
+B,42,DoS Slowhttptest,packet_length_std,0.840595,0.840595
+B,42,DoS Slowhttptest,packet_length_variance,0.813832,0.847469
+B,42,DoS Slowhttptest,flow_iat_mean,0.564397,0.564397
+B,42,DoS Slowhttptest,flow_iat_std,0.284463,0.284463
+B,42,DoS Slowhttptest,flow_iat_max,0.265822,0.253749
+B,42,DoS Slowhttptest,flow_iat_min,0.735885,0.727074
+B,42,DoS Slowhttptest,fwd_iat_total,0.225013,0.191232
+B,42,DoS Slowhttptest,fwd_iat_mean,0.255311,0.255312
+B,42,DoS Slowhttptest,fwd_iat_std,0.326266,0.326266
+B,42,DoS Slowhttptest,fwd_iat_max,0.229064,0.205005
+B,42,DoS Slowhttptest,fwd_iat_min,0.719544,0.690872
+B,42,DoS Slowhttptest,bwd_iat_total,0.834314,0.843464
+B,42,DoS Slowhttptest,bwd_iat_mean,0.892064,0.892063
+B,42,DoS Slowhttptest,bwd_iat_std,0.853032,0.853032
+B,42,DoS Slowhttptest,bwd_iat_max,0.854706,0.843005
+B,42,DoS Slowhttptest,bwd_iat_min,1.34195,1.33296
+B,42,DoS Slowhttptest,fwd_psh_flags,0.370471,0.428604
+B,42,DoS Slowhttptest,fwd_urg_flags,,
+B,42,DoS Slowhttptest,fin_flag_count,,
+B,42,DoS Slowhttptest,rst_flag_count,,
+B,42,DoS Slowhttptest,psh_flag_count,0.397908,0.505315
+B,42,DoS Slowhttptest,ack_flag_count,0.480942,0.607393
+B,42,DoS Slowhttptest,urg_flag_count,0.000416384,0
+B,42,DoS Slowhttptest,active_mean,0.72933,0.72933
+B,42,DoS Slowhttptest,active_std,1.60302,1.60303
+B,42,DoS Slowhttptest,active_max,0.741009,0.711654
+B,42,DoS Slowhttptest,active_min,0.655379,0.677922
+B,42,DoS Slowhttptest,idle_mean,0.767412,0.767412
+B,42,DoS Slowhttptest,idle_std,0.715553,0.715553
+B,42,DoS Slowhttptest,idle_max,0.740985,0.7213
+B,42,DoS Slowhttptest,idle_min,0.832847,0.843594
+C_proj,42,Bot,flow_duration,1.13178,1.13182
+C_proj,42,Bot,flow_bytes_s,1.01967,1.01967
+C_proj,42,Bot,flow_packets_s,1.04915,1.04915
+C_proj,42,Bot,down_up_ratio,0.681521,1.08293
+C_proj,42,Bot,average_packet_size,0.6213,0.6213
+C_proj,42,Bot,total_fwd_packets,1.02028,1.03576
+C_proj,42,Bot,total_length_of_fwd_packets,0.534703,0.492438
+C_proj,42,Bot,fwd_packet_length_max,0.48099,0.502008
+C_proj,42,Bot,fwd_packet_length_min,0.762598,0.823853
+C_proj,42,Bot,fwd_packet_length_mean,0.52768,0.526445
+C_proj,42,Bot,fwd_packet_length_std,0.521003,0.521003
+C_proj,42,Bot,fwd_header_length,1.03043,1.03047
+C_proj,42,Bot,fwd_packets_s,1.11406,1.11406
+C_proj,42,Bot,avg_fwd_segment_size,0.494704,0.494704
+C_proj,42,Bot,subflow_fwd_bytes,0.602227,0.6021
+C_proj,42,Bot,init_win_bytes_forward,1.41273,1.41265
+C_proj,42,Bot,act_data_pkt_fwd,0.968472,0.914446
+C_proj,42,Bot,min_seg_size_forward,2.38983,2.39595
+C_proj,42,Bot,total_backward_packets,1.10678,1.1069
+C_proj,42,Bot,total_length_of_bwd_packets,1.23591,1.18141
+C_proj,42,Bot,bwd_packet_length_max,0.873435,0.951975
+C_proj,42,Bot,bwd_packet_length_min,0.876212,0.843835
+C_proj,42,Bot,bwd_packet_length_mean,1.10451,1.08934
+C_proj,42,Bot,bwd_packet_length_std,0.776197,0.776239
+C_proj,42,Bot,bwd_header_length,1.35127,1.35153
+C_proj,42,Bot,bwd_packets_s,1.05887,1.05887
+C_proj,42,Bot,avg_bwd_segment_size,1.14048,1.14048
+C_proj,42,Bot,subflow_bwd_bytes,1.3821,1.39083
+C_proj,42,Bot,init_win_bytes_backward,0.846719,0.846433
+C_proj,42,Bot,min_packet_length,0.69134,0.744179
+C_proj,42,Bot,max_packet_length,0.572097,0.546306
+C_proj,42,Bot,packet_length_mean,0.625748,0.625748
+C_proj,42,Bot,packet_length_std,0.526865,0.526865
+C_proj,42,Bot,packet_length_variance,0.536886,0.545955
+C_proj,42,Bot,flow_iat_mean,1.05453,1.05453
+C_proj,42,Bot,flow_iat_std,0.787108,0.787108
+C_proj,42,Bot,flow_iat_max,0.956366,0.933
+C_proj,42,Bot,flow_iat_min,0.720661,0.695656
+C_proj,42,Bot,fwd_iat_total,0.874333,0.860122
+C_proj,42,Bot,fwd_iat_mean,0.867706,0.867706
+C_proj,42,Bot,fwd_iat_std,0.928247,0.928248
+C_proj,42,Bot,fwd_iat_max,0.868927,0.855786
+C_proj,42,Bot,fwd_iat_min,0.543146,0.544027
+C_proj,42,Bot,bwd_iat_total,1.07563,0.983167
+C_proj,42,Bot,bwd_iat_mean,0.851529,0.851529
+C_proj,42,Bot,bwd_iat_std,0.902966,0.902966
+C_proj,42,Bot,bwd_iat_max,0.906292,0.888155
+C_proj,42,Bot,bwd_iat_min,0.314516,0.329155
+C_proj,42,Bot,fwd_psh_flags,,
+C_proj,42,Bot,fwd_urg_flags,,
+C_proj,42,Bot,fin_flag_count,,
+C_proj,42,Bot,rst_flag_count,,
+C_proj,42,Bot,psh_flag_count,0.825361,0.960574
+C_proj,42,Bot,ack_flag_count,0.597146,0.685605
+C_proj,42,Bot,urg_flag_count,0.612138,0.817132
+C_proj,42,Bot,active_mean,0.135808,0.135808
+C_proj,42,Bot,active_std,0.524028,0.524028
+C_proj,42,Bot,active_max,0.146227,0.0221202
+C_proj,42,Bot,active_min,0.10431,0.0402793
+C_proj,42,Bot,idle_mean,0.00314048,0.00312908
+C_proj,42,Bot,idle_std,0.0338861,0.0338854
+C_proj,42,Bot,idle_max,0.00318905,1.08204e-06
+C_proj,42,Bot,idle_min,0.00268197,0
+C_proj,42,PortScan,flow_duration,0.631138,0.631144
+C_proj,42,PortScan,flow_bytes_s,0.598472,0.598473
+C_proj,42,PortScan,flow_packets_s,0.688534,0.688534
+C_proj,42,PortScan,down_up_ratio,0.384519,0.671225
+C_proj,42,PortScan,average_packet_size,0.464323,0.464324
+C_proj,42,PortScan,total_fwd_packets,0.984686,1.17136
+C_proj,42,PortScan,total_length_of_fwd_packets,0.765452,0.807618
+C_proj,42,PortScan,fwd_packet_length_max,0.4665,0.578127
+C_proj,42,PortScan,fwd_packet_length_min,0.652615,0.707398
+C_proj,42,PortScan,fwd_packet_length_mean,0.666259,0.672572
+C_proj,42,PortScan,fwd_packet_length_std,0.748156,0.748156
+C_proj,42,PortScan,fwd_header_length,1.07343,1.07355
+C_proj,42,PortScan,fwd_packets_s,0.742525,0.742525
+C_proj,42,PortScan,avg_fwd_segment_size,0.656378,0.656377
+C_proj,42,PortScan,subflow_fwd_bytes,0.848878,0.887826
+C_proj,42,PortScan,init_win_bytes_forward,0.563039,0.563051
+C_proj,42,PortScan,act_data_pkt_fwd,0.652726,0.738162
+C_proj,42,PortScan,min_seg_size_forward,0.787758,0.788402
+C_proj,42,PortScan,total_backward_packets,1.73411,2.12387
+C_proj,42,PortScan,total_length_of_bwd_packets,0.35336,0.465367
+C_proj,42,PortScan,bwd_packet_length_max,0.365231,0.488433
+C_proj,42,PortScan,bwd_packet_length_min,0.879651,0.750177
+C_proj,42,PortScan,bwd_packet_length_mean,0.352411,0.519522
+C_proj,42,PortScan,bwd_packet_length_std,0.191362,0.19913
+C_proj,42,PortScan,bwd_header_length,0.899453,0.899847
+C_proj,42,PortScan,bwd_packets_s,0.753037,0.753038
+C_proj,42,PortScan,avg_bwd_segment_size,0.367298,0.367299
+C_proj,42,PortScan,subflow_bwd_bytes,0.600831,0.628154
+C_proj,42,PortScan,init_win_bytes_backward,0.403734,0.403773
+C_proj,42,PortScan,min_packet_length,0.525657,0.668709
+C_proj,42,PortScan,max_packet_length,0.327424,0.320385
+C_proj,42,PortScan,packet_length_mean,0.388143,0.388143
+C_proj,42,PortScan,packet_length_std,0.470624,0.470625
+C_proj,42,PortScan,packet_length_variance,0.394758,0.455078
+C_proj,42,PortScan,flow_iat_mean,0.612076,0.612076
+C_proj,42,PortScan,flow_iat_std,0.619492,0.619492
+C_proj,42,PortScan,flow_iat_max,0.58512,0.57804
+C_proj,42,PortScan,flow_iat_min,1.03444,0.989983
+C_proj,42,PortScan,fwd_iat_total,0.702894,0.690516
+C_proj,42,PortScan,fwd_iat_mean,0.620626,0.620627
+C_proj,42,PortScan,fwd_iat_std,0.821271,0.821271
+C_proj,42,PortScan,fwd_iat_max,0.676437,0.667374
+C_proj,42,PortScan,fwd_iat_min,0.368065,0.374492
+C_proj,42,PortScan,bwd_iat_total,0.444465,0.433756
+C_proj,42,PortScan,bwd_iat_mean,0.421156,0.421156
+C_proj,42,PortScan,bwd_iat_std,0.816074,0.816074
+C_proj,42,PortScan,bwd_iat_max,0.425537,0.415049
+C_proj,42,PortScan,bwd_iat_min,0.274024,0.281812
+C_proj,42,PortScan,fwd_psh_flags,,
+C_proj,42,PortScan,fwd_urg_flags,,
+C_proj,42,PortScan,fin_flag_count,,
+C_proj,42,PortScan,rst_flag_count,,
+C_proj,42,PortScan,psh_flag_count,1.23586,1.53733
+C_proj,42,PortScan,ack_flag_count,0.923518,1.10167
+C_proj,42,PortScan,urg_flag_count,0.753972,0.348214
+C_proj,42,PortScan,active_mean,0.00357676,0.00357459
+C_proj,42,PortScan,active_std,,
+C_proj,42,PortScan,active_max,0.00476471,3.56575e-07
+C_proj,42,PortScan,active_min,0.00126232,0
+C_proj,42,PortScan,idle_mean,8.60314e-06,8.48354e-06
+C_proj,42,PortScan,idle_std,,
+C_proj,42,PortScan,idle_max,9.71998e-06,0.0510519
+C_proj,42,PortScan,idle_min,7.11961e-06,0
+C_proj,42,DoS Slowhttptest,flow_duration,0.255585,0.255585
+C_proj,42,DoS Slowhttptest,flow_bytes_s,0.298228,0.298229
+C_proj,42,DoS Slowhttptest,flow_packets_s,0.112011,0.112011
+C_proj,42,DoS Slowhttptest,down_up_ratio,0.0954406,0
+C_proj,42,DoS Slowhttptest,average_packet_size,0.790725,0.790725
+C_proj,42,DoS Slowhttptest,total_fwd_packets,0.904307,0.910065
+C_proj,42,DoS Slowhttptest,total_length_of_fwd_packets,0.866841,0.867813
+C_proj,42,DoS Slowhttptest,fwd_packet_length_max,0.761211,0.75558
+C_proj,42,DoS Slowhttptest,fwd_packet_length_min,0.00341591,0
+C_proj,42,DoS Slowhttptest,fwd_packet_length_mean,0.796272,0.795759
+C_proj,42,DoS Slowhttptest,fwd_packet_length_std,0.801012,0.801011
+C_proj,42,DoS Slowhttptest,fwd_header_length,1.20503,1.20494
+C_proj,42,DoS Slowhttptest,fwd_packets_s,0.242941,0.242942
+C_proj,42,DoS Slowhttptest,avg_fwd_segment_size,0.879347,0.879346
+C_proj,42,DoS Slowhttptest,subflow_fwd_bytes,0.964665,0.977051
+C_proj,42,DoS Slowhttptest,init_win_bytes_forward,0.46342,0.463421
+C_proj,42,DoS Slowhttptest,act_data_pkt_fwd,1.10649,1.0924
+C_proj,42,DoS Slowhttptest,min_seg_size_forward,2.37281,2.37503
+C_proj,42,DoS Slowhttptest,total_backward_packets,0.587639,0.727643
+C_proj,42,DoS Slowhttptest,total_length_of_bwd_packets,0.427396,0.394622
+C_proj,42,DoS Slowhttptest,bwd_packet_length_max,0.27946,0.31342
+C_proj,42,DoS Slowhttptest,bwd_packet_length_min,0.000577544,0
+C_proj,42,DoS Slowhttptest,bwd_packet_length_mean,0.306367,0.320542
+C_proj,42,DoS Slowhttptest,bwd_packet_length_std,0.287977,0.28828
+C_proj,42,DoS Slowhttptest,bwd_header_length,0.584367,0.592418
+C_proj,42,DoS Slowhttptest,bwd_packets_s,0.0373509,0.0373509
+C_proj,42,DoS Slowhttptest,avg_bwd_segment_size,0.25431,0.25431
+C_proj,42,DoS Slowhttptest,subflow_bwd_bytes,0.272308,0.280457
+C_proj,42,DoS Slowhttptest,init_win_bytes_backward,0.211444,0.210693
+C_proj,42,DoS Slowhttptest,min_packet_length,0.00152686,0
+C_proj,42,DoS Slowhttptest,max_packet_length,0.67759,0.676658
+C_proj,42,DoS Slowhttptest,packet_length_mean,0.786985,0.786985
+C_proj,42,DoS Slowhttptest,packet_length_std,0.802068,0.802068
+C_proj,42,DoS Slowhttptest,packet_length_variance,0.787618,0.809061
+C_proj,42,DoS Slowhttptest,flow_iat_mean,0.517951,0.517951
+C_proj,42,DoS Slowhttptest,flow_iat_std,0.315552,0.315552
+C_proj,42,DoS Slowhttptest,flow_iat_max,0.26059,0.24811
+C_proj,42,DoS Slowhttptest,flow_iat_min,0.683481,0.675477
+C_proj,42,DoS Slowhttptest,fwd_iat_total,0.196475,0.155318
+C_proj,42,DoS Slowhttptest,fwd_iat_mean,0.209318,0.209318
+C_proj,42,DoS Slowhttptest,fwd_iat_std,0.359427,0.359427
+C_proj,42,DoS Slowhttptest,fwd_iat_max,0.171621,0.156564
+C_proj,42,DoS Slowhttptest,fwd_iat_min,0.756597,0.714129
+C_proj,42,DoS Slowhttptest,bwd_iat_total,0.781332,0.802215
+C_proj,42,DoS Slowhttptest,bwd_iat_mean,0.850367,0.850366
+C_proj,42,DoS Slowhttptest,bwd_iat_std,0.807338,0.807337
+C_proj,42,DoS Slowhttptest,bwd_iat_max,0.817591,0.803957
+C_proj,42,DoS Slowhttptest,bwd_iat_min,1.32909,1.32377
+C_proj,42,DoS Slowhttptest,fwd_psh_flags,0.353918,0.394449
+C_proj,42,DoS Slowhttptest,fwd_urg_flags,,
+C_proj,42,DoS Slowhttptest,fin_flag_count,,
+C_proj,42,DoS Slowhttptest,rst_flag_count,,
+C_proj,42,DoS Slowhttptest,psh_flag_count,0.612065,0.738486
+C_proj,42,DoS Slowhttptest,ack_flag_count,0.566856,0.697985
+C_proj,42,DoS Slowhttptest,urg_flag_count,0.000453708,0
+C_proj,42,DoS Slowhttptest,active_mean,0.724701,0.724701
+C_proj,42,DoS Slowhttptest,active_std,1.72658,1.72658
+C_proj,42,DoS Slowhttptest,active_max,0.718232,0.698771
+C_proj,42,DoS Slowhttptest,active_min,0.63297,0.657915
+C_proj,42,DoS Slowhttptest,idle_mean,0.747152,0.747152
+C_proj,42,DoS Slowhttptest,idle_std,0.666879,0.666879
+C_proj,42,DoS Slowhttptest,idle_max,0.699463,0.686375
+C_proj,42,DoS Slowhttptest,idle_min,0.790541,0.807276
+B_recon,42,Bot,flow_duration,1.09675,1.09673
+B_recon,42,Bot,flow_bytes_s,1.01961,1.01961
+B_recon,42,Bot,flow_packets_s,0.992061,0.992061
+B_recon,42,Bot,down_up_ratio,0.702343,1.18827
+B_recon,42,Bot,average_packet_size,0.730578,0.730578
+B_recon,42,Bot,total_fwd_packets,0.965528,0.981561
+B_recon,42,Bot,total_length_of_fwd_packets,0.578649,0.583355
+B_recon,42,Bot,fwd_packet_length_max,0.636184,0.614695
+B_recon,42,Bot,fwd_packet_length_min,1.1042,1.10003
+B_recon,42,Bot,fwd_packet_length_mean,0.579221,0.577787
+B_recon,42,Bot,fwd_packet_length_std,0.678212,0.678211
+B_recon,42,Bot,fwd_header_length,1.20732,1.20751
+B_recon,42,Bot,fwd_packets_s,1.04448,1.04448
+B_recon,42,Bot,avg_fwd_segment_size,0.535841,0.535841
+B_recon,42,Bot,subflow_fwd_bytes,0.645213,0.64712
+B_recon,42,Bot,init_win_bytes_forward,1.66708,1.66698
+B_recon,42,Bot,act_data_pkt_fwd,0.962219,0.923696
+B_recon,42,Bot,min_seg_size_forward,2.29514,2.3
+B_recon,42,Bot,total_backward_packets,0.950978,0.963467
+B_recon,42,Bot,total_length_of_bwd_packets,1.14535,1.15841
+B_recon,42,Bot,bwd_packet_length_max,0.947554,0.984496
+B_recon,42,Bot,bwd_packet_length_min,1.3301,1.19851
+B_recon,42,Bot,bwd_packet_length_mean,1.26716,1.2913
+B_recon,42,Bot,bwd_packet_length_std,0.774428,0.774503
+B_recon,42,Bot,bwd_header_length,1.47423,1.4746
+B_recon,42,Bot,bwd_packets_s,1.01412,1.01412
+B_recon,42,Bot,avg_bwd_segment_size,1.17657,1.17657
+B_recon,42,Bot,subflow_bwd_bytes,1.23071,1.23822
+B_recon,42,Bot,init_win_bytes_backward,0.866602,0.869044
+B_recon,42,Bot,min_packet_length,1.07691,1.08027
+B_recon,42,Bot,max_packet_length,0.710446,0.652999
+B_recon,42,Bot,packet_length_mean,0.68667,0.68667
+B_recon,42,Bot,packet_length_std,0.611714,0.611715
+B_recon,42,Bot,packet_length_variance,0.636833,0.636833
+B_recon,42,Bot,flow_iat_mean,1.04405,1.04406
+B_recon,42,Bot,flow_iat_std,0.792544,0.792544
+B_recon,42,Bot,flow_iat_max,1.0246,0.996871
+B_recon,42,Bot,flow_iat_min,0.704355,0.693658
+B_recon,42,Bot,fwd_iat_total,1.02248,0.991768
+B_recon,42,Bot,fwd_iat_mean,0.920798,0.920798
+B_recon,42,Bot,fwd_iat_std,0.896445,0.896445
+B_recon,42,Bot,fwd_iat_max,0.941813,0.936039
+B_recon,42,Bot,fwd_iat_min,0.597746,0.603431
+B_recon,42,Bot,bwd_iat_total,1.12329,1.07609
+B_recon,42,Bot,bwd_iat_mean,0.98804,0.98804
+B_recon,42,Bot,bwd_iat_std,1.03548,1.03548
+B_recon,42,Bot,bwd_iat_max,1.06413,1.03612
+B_recon,42,Bot,bwd_iat_min,0.52509,0.536308
+B_recon,42,Bot,fwd_psh_flags,,
+B_recon,42,Bot,fwd_urg_flags,,
+B_recon,42,Bot,fin_flag_count,,
+B_recon,42,Bot,rst_flag_count,,
+B_recon,42,Bot,psh_flag_count,0.906315,1.07661
+B_recon,42,Bot,ack_flag_count,0.676499,0.776301
+B_recon,42,Bot,urg_flag_count,0.621131,0.779615
+B_recon,42,Bot,active_mean,0.0844376,0.0844373
+B_recon,42,Bot,active_std,0.640137,0.640137
+B_recon,42,Bot,active_max,0.0915483,1.50328e-06
+B_recon,42,Bot,active_min,0.0604869,0
+B_recon,42,Bot,idle_mean,0.000949137,0.000937116
+B_recon,42,Bot,idle_std,0.0203959,0.020394
+B_recon,42,Bot,idle_max,0.00091074,0.119009
+B_recon,42,Bot,idle_min,0.00113923,0
+B_recon,42,PortScan,flow_duration,0.54367,0.54367
+B_recon,42,PortScan,flow_bytes_s,0.585931,0.585931
+B_recon,42,PortScan,flow_packets_s,0.616139,0.616139
+B_recon,42,PortScan,down_up_ratio,0.224884,0.222971
+B_recon,42,PortScan,average_packet_size,0.574688,0.574689
+B_recon,42,PortScan,total_fwd_packets,0.523161,0.80309
+B_recon,42,PortScan,total_length_of_fwd_packets,0.845152,0.895889
+B_recon,42,PortScan,fwd_packet_length_max,0.72175,0.819857
+B_recon,42,PortScan,fwd_packet_length_min,0.783404,0.772749
+B_recon,42,PortScan,fwd_packet_length_mean,0.868536,0.918465
+B_recon,42,PortScan,fwd_packet_length_std,0.945231,0.945231
+B_recon,42,PortScan,fwd_header_length,1.18436,1.18479
+B_recon,42,PortScan,fwd_packets_s,0.699436,0.699436
+B_recon,42,PortScan,avg_fwd_segment_size,0.772795,0.772795
+B_recon,42,PortScan,subflow_fwd_bytes,0.869393,0.918224
+B_recon,42,PortScan,init_win_bytes_forward,0.677829,0.677836
+B_recon,42,PortScan,act_data_pkt_fwd,0.546962,0.62645
+B_recon,42,PortScan,min_seg_size_forward,0.749977,0.751484
+B_recon,42,PortScan,total_backward_packets,1.24633,1.50834
+B_recon,42,PortScan,total_length_of_bwd_packets,0.532173,0.582688
+B_recon,42,PortScan,bwd_packet_length_max,0.474768,0.586105
+B_recon,42,PortScan,bwd_packet_length_min,0.977878,0.886377
+B_recon,42,PortScan,bwd_packet_length_mean,0.53507,0.629293
+B_recon,42,PortScan,bwd_packet_length_std,0.139586,0.140568
+B_recon,42,PortScan,bwd_header_length,1.03135,1.03145
+B_recon,42,PortScan,bwd_packets_s,0.650441,0.650441
+B_recon,42,PortScan,avg_bwd_segment_size,0.451525,0.451525
+B_recon,42,PortScan,subflow_bwd_bytes,0.613096,0.639424
+B_recon,42,PortScan,init_win_bytes_backward,0.403695,0.403719
+B_recon,42,PortScan,min_packet_length,0.702341,0.742916
+B_recon,42,PortScan,max_packet_length,0.421224,0.48963
+B_recon,42,PortScan,packet_length_mean,0.484473,0.484472
+B_recon,42,PortScan,packet_length_std,0.610916,0.610916
+B_recon,42,PortScan,packet_length_variance,0.623792,0.623792
+B_recon,42,PortScan,flow_iat_mean,0.56254,0.56254
+B_recon,42,PortScan,flow_iat_std,0.494365,0.494364
+B_recon,42,PortScan,flow_iat_max,0.518066,0.515436
+B_recon,42,PortScan,flow_iat_min,1.05781,0.99777
+B_recon,42,PortScan,fwd_iat_total,0.624637,0.626885
+B_recon,42,PortScan,fwd_iat_mean,0.610059,0.610059
+B_recon,42,PortScan,fwd_iat_std,0.557689,0.557689
+B_recon,42,PortScan,fwd_iat_max,0.628448,0.623746
+B_recon,42,PortScan,fwd_iat_min,0.357611,0.359341
+B_recon,42,PortScan,bwd_iat_total,0.571433,0.559743
+B_recon,42,PortScan,bwd_iat_mean,0.556239,0.55624
+B_recon,42,PortScan,bwd_iat_std,0.829584,0.829583
+B_recon,42,PortScan,bwd_iat_max,0.528316,0.537298
+B_recon,42,PortScan,bwd_iat_min,0.521676,0.491413
+B_recon,42,PortScan,fwd_psh_flags,,
+B_recon,42,PortScan,fwd_urg_flags,,
+B_recon,42,PortScan,fin_flag_count,,
+B_recon,42,PortScan,rst_flag_count,,
+B_recon,42,PortScan,psh_flag_count,0.968755,1.17525
+B_recon,42,PortScan,ack_flag_count,0.598153,0.684461
+B_recon,42,PortScan,urg_flag_count,0.37686,0
+B_recon,42,PortScan,active_mean,0.00310795,0.00310475
+B_recon,42,PortScan,active_std,,
+B_recon,42,PortScan,active_max,0.0112328,3.56575e-07
+B_recon,42,PortScan,active_min,0.00103123,0
+B_recon,42,PortScan,idle_mean,2.15638e-05,2.13803e-05
+B_recon,42,PortScan,idle_std,,
+B_recon,42,PortScan,idle_max,1.84879e-05,0.0138034
+B_recon,42,PortScan,idle_min,1.97639e-05,0
+B_recon,42,DoS Slowhttptest,flow_duration,0.279184,0.279184
+B_recon,42,DoS Slowhttptest,flow_bytes_s,0.271627,0.271627
+B_recon,42,DoS Slowhttptest,flow_packets_s,0.106316,0.106316
+B_recon,42,DoS Slowhttptest,down_up_ratio,0.0166381,0
+B_recon,42,DoS Slowhttptest,average_packet_size,0.737556,0.737556
+B_recon,42,DoS Slowhttptest,total_fwd_packets,1.06067,1.06893
+B_recon,42,DoS Slowhttptest,total_length_of_fwd_packets,0.906077,0.917989
+B_recon,42,DoS Slowhttptest,fwd_packet_length_max,0.8278,0.827946
+B_recon,42,DoS Slowhttptest,fwd_packet_length_min,0.00973433,0
+B_recon,42,DoS Slowhttptest,fwd_packet_length_mean,0.836995,0.841055
+B_recon,42,DoS Slowhttptest,fwd_packet_length_std,0.899751,0.89975
+B_recon,42,DoS Slowhttptest,fwd_header_length,1.32886,1.32888
+B_recon,42,DoS Slowhttptest,fwd_packets_s,0.112853,0.112853
+B_recon,42,DoS Slowhttptest,avg_fwd_segment_size,0.901597,0.901596
+B_recon,42,DoS Slowhttptest,subflow_fwd_bytes,1.00231,1.01424
+B_recon,42,DoS Slowhttptest,init_win_bytes_forward,0.470786,0.470786
+B_recon,42,DoS Slowhttptest,act_data_pkt_fwd,1.19062,1.14087
+B_recon,42,DoS Slowhttptest,min_seg_size_forward,2.16932,2.17113
+B_recon,42,DoS Slowhttptest,total_backward_packets,0.510046,0.719025
+B_recon,42,DoS Slowhttptest,total_length_of_bwd_packets,0.332656,0.337246
+B_recon,42,DoS Slowhttptest,bwd_packet_length_max,0.248645,0.274845
+B_recon,42,DoS Slowhttptest,bwd_packet_length_min,0.00195717,0
+B_recon,42,DoS Slowhttptest,bwd_packet_length_mean,0.287897,0.293869
+B_recon,42,DoS Slowhttptest,bwd_packet_length_std,0.260829,0.261523
+B_recon,42,DoS Slowhttptest,bwd_header_length,0.543953,0.54803
+B_recon,42,DoS Slowhttptest,bwd_packets_s,0.0419404,0.0419404
+B_recon,42,DoS Slowhttptest,avg_bwd_segment_size,0.17319,0.17319
+B_recon,42,DoS Slowhttptest,subflow_bwd_bytes,0.146809,0.154414
+B_recon,42,DoS Slowhttptest,init_win_bytes_backward,0.29041,0.289249
+B_recon,42,DoS Slowhttptest,min_packet_length,0.000378858,0
+B_recon,42,DoS Slowhttptest,max_packet_length,0.755818,0.747061
+B_recon,42,DoS Slowhttptest,packet_length_mean,0.778443,0.778444
+B_recon,42,DoS Slowhttptest,packet_length_std,0.892828,0.892828
+B_recon,42,DoS Slowhttptest,packet_length_variance,0.904734,0.90473
+B_recon,42,DoS Slowhttptest,flow_iat_mean,0.413228,0.413228
+B_recon,42,DoS Slowhttptest,flow_iat_std,0.314219,0.314219
+B_recon,42,DoS Slowhttptest,flow_iat_max,0.333235,0.318225
+B_recon,42,DoS Slowhttptest,flow_iat_min,0.694655,0.690208
+B_recon,42,DoS Slowhttptest,fwd_iat_total,0.151337,0.134784
+B_recon,42,DoS Slowhttptest,fwd_iat_mean,0.210252,0.210252
+B_recon,42,DoS Slowhttptest,fwd_iat_std,0.321333,0.321333
+B_recon,42,DoS Slowhttptest,fwd_iat_max,0.167027,0.159781
+B_recon,42,DoS Slowhttptest,fwd_iat_min,0.711923,0.702532
+B_recon,42,DoS Slowhttptest,bwd_iat_total,0.823987,0.818241
+B_recon,42,DoS Slowhttptest,bwd_iat_mean,0.854927,0.854928
+B_recon,42,DoS Slowhttptest,bwd_iat_std,0.845485,0.845484
+B_recon,42,DoS Slowhttptest,bwd_iat_max,0.832504,0.813498
+B_recon,42,DoS Slowhttptest,bwd_iat_min,1.3003,1.29668
+B_recon,42,DoS Slowhttptest,fwd_psh_flags,0.261142,0.258203
+B_recon,42,DoS Slowhttptest,fwd_urg_flags,,
+B_recon,42,DoS Slowhttptest,fin_flag_count,,
+B_recon,42,DoS Slowhttptest,rst_flag_count,,
+B_recon,42,DoS Slowhttptest,psh_flag_count,0.44561,0.5617
+B_recon,42,DoS Slowhttptest,ack_flag_count,0.442717,0.5617
+B_recon,42,DoS Slowhttptest,urg_flag_count,0.000428515,0
+B_recon,42,DoS Slowhttptest,active_mean,0.74979,0.749789
+B_recon,42,DoS Slowhttptest,active_std,1.47221,1.47221
+B_recon,42,DoS Slowhttptest,active_max,0.747463,0.728372
+B_recon,42,DoS Slowhttptest,active_min,0.668589,0.692584
+B_recon,42,DoS Slowhttptest,idle_mean,0.730607,0.730607
+B_recon,42,DoS Slowhttptest,idle_std,0.674615,0.674615
+B_recon,42,DoS Slowhttptest,idle_max,0.715999,0.6907
+B_recon,42,DoS Slowhttptest,idle_min,0.795667,0.801646
+C_aux_l0p1,42,Bot,flow_duration,0.93818,0.938165
+C_aux_l0p1,42,Bot,flow_bytes_s,0.998206,0.998207
+C_aux_l0p1,42,Bot,flow_packets_s,0.970039,0.970038
+C_aux_l0p1,42,Bot,down_up_ratio,0.511772,1.06147
+C_aux_l0p1,42,Bot,average_packet_size,0.614552,0.614552
+C_aux_l0p1,42,Bot,total_fwd_packets,0.771929,0.78675
+C_aux_l0p1,42,Bot,total_length_of_fwd_packets,0.511328,0.490744
+C_aux_l0p1,42,Bot,fwd_packet_length_max,0.49712,0.506632
+C_aux_l0p1,42,Bot,fwd_packet_length_min,0.819757,0.90709
+C_aux_l0p1,42,Bot,fwd_packet_length_mean,0.538894,0.537076
+C_aux_l0p1,42,Bot,fwd_packet_length_std,0.555815,0.555815
+C_aux_l0p1,42,Bot,fwd_header_length,0.92549,0.925556
+C_aux_l0p1,42,Bot,fwd_packets_s,0.942458,0.942459
+C_aux_l0p1,42,Bot,avg_fwd_segment_size,0.464786,0.464786
+C_aux_l0p1,42,Bot,subflow_fwd_bytes,0.573091,0.573225
+C_aux_l0p1,42,Bot,init_win_bytes_forward,0.970017,0.970039
+C_aux_l0p1,42,Bot,act_data_pkt_fwd,0.841084,0.837767
+C_aux_l0p1,42,Bot,min_seg_size_forward,3.10698,3.11249
+C_aux_l0p1,42,Bot,total_backward_packets,1.00935,1.02398
+C_aux_l0p1,42,Bot,total_length_of_bwd_packets,1.19607,1.17855
+C_aux_l0p1,42,Bot,bwd_packet_length_max,0.838948,0.971467
+C_aux_l0p1,42,Bot,bwd_packet_length_min,1.20857,1.01227
+C_aux_l0p1,42,Bot,bwd_packet_length_mean,1.05181,1.09431
+C_aux_l0p1,42,Bot,bwd_packet_length_std,0.749631,0.75012
+C_aux_l0p1,42,Bot,bwd_header_length,1.2079,1.20848
+C_aux_l0p1,42,Bot,bwd_packets_s,1.03804,1.03804
+C_aux_l0p1,42,Bot,avg_bwd_segment_size,1.1743,1.1743
+C_aux_l0p1,42,Bot,subflow_bwd_bytes,1.33561,1.34998
+C_aux_l0p1,42,Bot,init_win_bytes_backward,0.817243,0.821728
+C_aux_l0p1,42,Bot,min_packet_length,0.682005,0.788715
+C_aux_l0p1,42,Bot,max_packet_length,0.575671,0.546338
+C_aux_l0p1,42,Bot,packet_length_mean,0.583948,0.583948
+C_aux_l0p1,42,Bot,packet_length_std,0.597244,0.597243
+C_aux_l0p1,42,Bot,packet_length_variance,0.615577,0.620184
+C_aux_l0p1,42,Bot,flow_iat_mean,0.879128,0.879128
+C_aux_l0p1,42,Bot,flow_iat_std,0.818563,0.818563
+C_aux_l0p1,42,Bot,flow_iat_max,0.911641,0.875922
+C_aux_l0p1,42,Bot,flow_iat_min,0.979253,0.873215
+C_aux_l0p1,42,Bot,fwd_iat_total,0.907518,0.88322
+C_aux_l0p1,42,Bot,fwd_iat_mean,0.812669,0.812669
+C_aux_l0p1,42,Bot,fwd_iat_std,0.875851,0.875852
+C_aux_l0p1,42,Bot,fwd_iat_max,0.821597,0.808655
+C_aux_l0p1,42,Bot,fwd_iat_min,0.419767,0.443297
+C_aux_l0p1,42,Bot,bwd_iat_total,0.993115,0.929693
+C_aux_l0p1,42,Bot,bwd_iat_mean,0.814029,0.814029
+C_aux_l0p1,42,Bot,bwd_iat_std,0.836322,0.836322
+C_aux_l0p1,42,Bot,bwd_iat_max,0.920177,0.882649
+C_aux_l0p1,42,Bot,bwd_iat_min,0.42396,0.440582
+C_aux_l0p1,42,Bot,fwd_psh_flags,,
+C_aux_l0p1,42,Bot,fwd_urg_flags,,
+C_aux_l0p1,42,Bot,fin_flag_count,,
+C_aux_l0p1,42,Bot,rst_flag_count,,
+C_aux_l0p1,42,Bot,psh_flag_count,0.846027,1.01455
+C_aux_l0p1,42,Bot,ack_flag_count,0.652815,0.759725
+C_aux_l0p1,42,Bot,urg_flag_count,0.666418,0.902304
+C_aux_l0p1,42,Bot,active_mean,0.0524329,0.0524327
+C_aux_l0p1,42,Bot,active_std,0.215763,0.215763
+C_aux_l0p1,42,Bot,active_max,0.0309447,1.50328e-06
+C_aux_l0p1,42,Bot,active_min,0.0443879,0
+C_aux_l0p1,42,Bot,idle_mean,0.000998433,0.000962998
+C_aux_l0p1,42,Bot,idle_std,0.0137193,0.0137158
+C_aux_l0p1,42,Bot,idle_max,0.000590838,1.08204e-06
+C_aux_l0p1,42,Bot,idle_min,0.000414531,0
+C_aux_l0p1,42,PortScan,flow_duration,0.48327,0.483292
+C_aux_l0p1,42,PortScan,flow_bytes_s,0.501521,0.501521
+C_aux_l0p1,42,PortScan,flow_packets_s,0.598256,0.598255
+C_aux_l0p1,42,PortScan,down_up_ratio,0.137206,0.04784
+C_aux_l0p1,42,PortScan,average_packet_size,0.638412,0.638412
+C_aux_l0p1,42,PortScan,total_fwd_packets,0.749506,0.97098
+C_aux_l0p1,42,PortScan,total_length_of_fwd_packets,0.734307,0.845133
+C_aux_l0p1,42,PortScan,fwd_packet_length_max,0.642803,0.69126
+C_aux_l0p1,42,PortScan,fwd_packet_length_min,0.632309,0.744238
+C_aux_l0p1,42,PortScan,fwd_packet_length_mean,0.753829,0.780635
+C_aux_l0p1,42,PortScan,fwd_packet_length_std,0.912937,0.912937
+C_aux_l0p1,42,PortScan,fwd_header_length,1.1714,1.17112
+C_aux_l0p1,42,PortScan,fwd_packets_s,0.534857,0.534856
+C_aux_l0p1,42,PortScan,avg_fwd_segment_size,0.786248,0.786249
+C_aux_l0p1,42,PortScan,subflow_fwd_bytes,0.760692,0.799666
+C_aux_l0p1,42,PortScan,init_win_bytes_forward,0.588608,0.588595
+C_aux_l0p1,42,PortScan,act_data_pkt_fwd,0.517751,0.627809
+C_aux_l0p1,42,PortScan,min_seg_size_forward,0.98127,0.982087
+C_aux_l0p1,42,PortScan,total_backward_packets,1.14911,1.63148
+C_aux_l0p1,42,PortScan,total_length_of_bwd_packets,0.395191,0.500226
+C_aux_l0p1,42,PortScan,bwd_packet_length_max,0.425268,0.534991
+C_aux_l0p1,42,PortScan,bwd_packet_length_min,0.665097,0.617115
+C_aux_l0p1,42,PortScan,bwd_packet_length_mean,0.421617,0.575798
+C_aux_l0p1,42,PortScan,bwd_packet_length_std,0.20832,0.209905
+C_aux_l0p1,42,PortScan,bwd_header_length,1.03961,1.0407
+C_aux_l0p1,42,PortScan,bwd_packets_s,0.645688,0.645688
+C_aux_l0p1,42,PortScan,avg_bwd_segment_size,0.474943,0.474943
+C_aux_l0p1,42,PortScan,subflow_bwd_bytes,0.404755,0.436136
+C_aux_l0p1,42,PortScan,init_win_bytes_backward,0.307188,0.307228
+C_aux_l0p1,42,PortScan,min_packet_length,0.692178,0.812586
+C_aux_l0p1,42,PortScan,max_packet_length,0.417667,0.421495
+C_aux_l0p1,42,PortScan,packet_length_mean,0.458411,0.458411
+C_aux_l0p1,42,PortScan,packet_length_std,0.681056,0.681055
+C_aux_l0p1,42,PortScan,packet_length_variance,0.603111,0.66951
+C_aux_l0p1,42,PortScan,flow_iat_mean,0.459259,0.459259
+C_aux_l0p1,42,PortScan,flow_iat_std,0.527094,0.527094
+C_aux_l0p1,42,PortScan,flow_iat_max,0.53836,0.505705
+C_aux_l0p1,42,PortScan,flow_iat_min,0.853428,0.778087
+C_aux_l0p1,42,PortScan,fwd_iat_total,0.589912,0.583495
+C_aux_l0p1,42,PortScan,fwd_iat_mean,0.532116,0.532117
+C_aux_l0p1,42,PortScan,fwd_iat_std,0.634839,0.634839
+C_aux_l0p1,42,PortScan,fwd_iat_max,0.590224,0.571736
+C_aux_l0p1,42,PortScan,fwd_iat_min,0.356129,0.353911
+C_aux_l0p1,42,PortScan,bwd_iat_total,0.358323,0.406958
+C_aux_l0p1,42,PortScan,bwd_iat_mean,0.433507,0.433507
+C_aux_l0p1,42,PortScan,bwd_iat_std,0.560359,0.560359
+C_aux_l0p1,42,PortScan,bwd_iat_max,0.363845,0.404511
+C_aux_l0p1,42,PortScan,bwd_iat_min,0.349835,0.34719
+C_aux_l0p1,42,PortScan,fwd_psh_flags,,
+C_aux_l0p1,42,PortScan,fwd_urg_flags,,
+C_aux_l0p1,42,PortScan,fin_flag_count,,
+C_aux_l0p1,42,PortScan,rst_flag_count,,
+C_aux_l0p1,42,PortScan,psh_flag_count,0.963802,1.14308
+C_aux_l0p1,42,PortScan,ack_flag_count,0.730831,0.877117
+C_aux_l0p1,42,PortScan,urg_flag_count,0.497712,0
+C_aux_l0p1,42,PortScan,active_mean,0.00392159,0.00392026
+C_aux_l0p1,42,PortScan,active_std,,
+C_aux_l0p1,42,PortScan,active_max,0.00278429,3.56575e-07
+C_aux_l0p1,42,PortScan,active_min,0.00291754,0
+C_aux_l0p1,42,PortScan,idle_mean,4.06988e-06,3.8809e-06
+C_aux_l0p1,42,PortScan,idle_std,,
+C_aux_l0p1,42,PortScan,idle_max,3.79237e-06,0.0456861
+C_aux_l0p1,42,PortScan,idle_min,1.48555e-06,0
+C_aux_l0p1,42,DoS Slowhttptest,flow_duration,0.355858,0.355858
+C_aux_l0p1,42,DoS Slowhttptest,flow_bytes_s,0.44389,0.443889
+C_aux_l0p1,42,DoS Slowhttptest,flow_packets_s,0.246888,0.246888
+C_aux_l0p1,42,DoS Slowhttptest,down_up_ratio,0.0546933,0
+C_aux_l0p1,42,DoS Slowhttptest,average_packet_size,0.828093,0.828093
+C_aux_l0p1,42,DoS Slowhttptest,total_fwd_packets,0.915579,0.924977
+C_aux_l0p1,42,DoS Slowhttptest,total_length_of_fwd_packets,0.847322,0.871944
+C_aux_l0p1,42,DoS Slowhttptest,fwd_packet_length_max,0.783512,0.782491
+C_aux_l0p1,42,DoS Slowhttptest,fwd_packet_length_min,0.105314,0.0415743
+C_aux_l0p1,42,DoS Slowhttptest,fwd_packet_length_mean,0.819601,0.823928
+C_aux_l0p1,42,DoS Slowhttptest,fwd_packet_length_std,0.770894,0.770894
+C_aux_l0p1,42,DoS Slowhttptest,fwd_header_length,1.35312,1.35317
+C_aux_l0p1,42,DoS Slowhttptest,fwd_packets_s,0.341416,0.341416
+C_aux_l0p1,42,DoS Slowhttptest,avg_fwd_segment_size,0.83998,0.839981
+C_aux_l0p1,42,DoS Slowhttptest,subflow_fwd_bytes,0.730821,0.745964
+C_aux_l0p1,42,DoS Slowhttptest,init_win_bytes_forward,0.591843,0.59185
+C_aux_l0p1,42,DoS Slowhttptest,act_data_pkt_fwd,0.906134,0.911334
+C_aux_l0p1,42,DoS Slowhttptest,min_seg_size_forward,3.21617,3.21856
+C_aux_l0p1,42,DoS Slowhttptest,total_backward_packets,0.588351,0.705269
+C_aux_l0p1,42,DoS Slowhttptest,total_length_of_bwd_packets,0.508765,0.542971
+C_aux_l0p1,42,DoS Slowhttptest,bwd_packet_length_max,0.372943,0.442189
+C_aux_l0p1,42,DoS Slowhttptest,bwd_packet_length_min,0.00219159,0
+C_aux_l0p1,42,DoS Slowhttptest,bwd_packet_length_mean,0.480739,0.488296
+C_aux_l0p1,42,DoS Slowhttptest,bwd_packet_length_std,0.531329,0.531171
+C_aux_l0p1,42,DoS Slowhttptest,bwd_header_length,0.480319,0.495661
+C_aux_l0p1,42,DoS Slowhttptest,bwd_packets_s,0.0834235,0.0834235
+C_aux_l0p1,42,DoS Slowhttptest,avg_bwd_segment_size,0.408682,0.408682
+C_aux_l0p1,42,DoS Slowhttptest,subflow_bwd_bytes,0.325183,0.332976
+C_aux_l0p1,42,DoS Slowhttptest,init_win_bytes_backward,0.265249,0.2672
+C_aux_l0p1,42,DoS Slowhttptest,min_packet_length,0.0257907,0
+C_aux_l0p1,42,DoS Slowhttptest,max_packet_length,0.87639,0.809844
+C_aux_l0p1,42,DoS Slowhttptest,packet_length_mean,0.837308,0.837308
+C_aux_l0p1,42,DoS Slowhttptest,packet_length_std,0.937321,0.937321
+C_aux_l0p1,42,DoS Slowhttptest,packet_length_variance,0.939792,0.944333
+C_aux_l0p1,42,DoS Slowhttptest,flow_iat_mean,0.640518,0.640518
+C_aux_l0p1,42,DoS Slowhttptest,flow_iat_std,0.338489,0.338489
+C_aux_l0p1,42,DoS Slowhttptest,flow_iat_max,0.299101,0.288564
+C_aux_l0p1,42,DoS Slowhttptest,flow_iat_min,0.690059,0.686525
+C_aux_l0p1,42,DoS Slowhttptest,fwd_iat_total,0.330677,0.269854
+C_aux_l0p1,42,DoS Slowhttptest,fwd_iat_mean,0.365278,0.365279
+C_aux_l0p1,42,DoS Slowhttptest,fwd_iat_std,0.387689,0.38769
+C_aux_l0p1,42,DoS Slowhttptest,fwd_iat_max,0.285059,0.274454
+C_aux_l0p1,42,DoS Slowhttptest,fwd_iat_min,0.807255,0.764851
+C_aux_l0p1,42,DoS Slowhttptest,bwd_iat_total,0.742776,0.791737
+C_aux_l0p1,42,DoS Slowhttptest,bwd_iat_mean,0.842647,0.842648
+C_aux_l0p1,42,DoS Slowhttptest,bwd_iat_std,0.783218,0.783217
+C_aux_l0p1,42,DoS Slowhttptest,bwd_iat_max,0.788556,0.793849
+C_aux_l0p1,42,DoS Slowhttptest,bwd_iat_min,1.21669,1.2099
+C_aux_l0p1,42,DoS Slowhttptest,fwd_psh_flags,0.595189,0.788018
+C_aux_l0p1,42,DoS Slowhttptest,fwd_urg_flags,,
+C_aux_l0p1,42,DoS Slowhttptest,fin_flag_count,,
+C_aux_l0p1,42,DoS Slowhttptest,rst_flag_count,,
+C_aux_l0p1,42,DoS Slowhttptest,psh_flag_count,0.597556,0.769055
+C_aux_l0p1,42,DoS Slowhttptest,ack_flag_count,0.637029,0.797754
+C_aux_l0p1,42,DoS Slowhttptest,urg_flag_count,0.00281894,0
+C_aux_l0p1,42,DoS Slowhttptest,active_mean,0.810784,0.810784
+C_aux_l0p1,42,DoS Slowhttptest,active_std,1.43838,1.43838
+C_aux_l0p1,42,DoS Slowhttptest,active_max,0.828909,0.79154
+C_aux_l0p1,42,DoS Slowhttptest,active_min,0.727479,0.758575
+C_aux_l0p1,42,DoS Slowhttptest,idle_mean,0.823867,0.823867
+C_aux_l0p1,42,DoS Slowhttptest,idle_std,0.676695,0.676695
+C_aux_l0p1,42,DoS Slowhttptest,idle_max,0.814606,0.784777
+C_aux_l0p1,42,DoS Slowhttptest,idle_min,0.880294,0.890901
+C_aux_l0p5,42,Bot,flow_duration,0.946685,0.946632
+C_aux_l0p5,42,Bot,flow_bytes_s,0.907254,0.907254
+C_aux_l0p5,42,Bot,flow_packets_s,0.993778,0.993778
+C_aux_l0p5,42,Bot,down_up_ratio,0.394805,1.00016
+C_aux_l0p5,42,Bot,average_packet_size,0.73093,0.730929
+C_aux_l0p5,42,Bot,total_fwd_packets,0.803113,0.80772
+C_aux_l0p5,42,Bot,total_length_of_fwd_packets,0.480768,0.472184
+C_aux_l0p5,42,Bot,fwd_packet_length_max,0.445502,0.441973
+C_aux_l0p5,42,Bot,fwd_packet_length_min,0.808344,0.751736
+C_aux_l0p5,42,Bot,fwd_packet_length_mean,0.475965,0.475449
+C_aux_l0p5,42,Bot,fwd_packet_length_std,0.454644,0.454643
+C_aux_l0p5,42,Bot,fwd_header_length,0.980097,0.980096
+C_aux_l0p5,42,Bot,fwd_packets_s,1.09164,1.09164
+C_aux_l0p5,42,Bot,avg_fwd_segment_size,0.372463,0.372463
+C_aux_l0p5,42,Bot,subflow_fwd_bytes,0.644586,0.644666
+C_aux_l0p5,42,Bot,init_win_bytes_forward,0.964864,0.964819
+C_aux_l0p5,42,Bot,act_data_pkt_fwd,1.01974,0.894943
+C_aux_l0p5,42,Bot,min_seg_size_forward,3.45644,3.45874
+C_aux_l0p5,42,Bot,total_backward_packets,1.002,1.00759
+C_aux_l0p5,42,Bot,total_length_of_bwd_packets,1.39926,1.31159
+C_aux_l0p5,42,Bot,bwd_packet_length_max,1.07008,1.0929
+C_aux_l0p5,42,Bot,bwd_packet_length_min,0.898932,0.689873
+C_aux_l0p5,42,Bot,bwd_packet_length_mean,1.18519,1.18353
+C_aux_l0p5,42,Bot,bwd_packet_length_std,0.841596,0.84219
+C_aux_l0p5,42,Bot,bwd_header_length,1.4945,1.49487
+C_aux_l0p5,42,Bot,bwd_packets_s,0.971037,0.971037
+C_aux_l0p5,42,Bot,avg_bwd_segment_size,1.26154,1.26154
+C_aux_l0p5,42,Bot,subflow_bwd_bytes,1.61546,1.62465
+C_aux_l0p5,42,Bot,init_win_bytes_backward,1.07044,1.07266
+C_aux_l0p5,42,Bot,min_packet_length,0.776911,0.745018
+C_aux_l0p5,42,Bot,max_packet_length,0.584591,0.550588
+C_aux_l0p5,42,Bot,packet_length_mean,0.65219,0.65219
+C_aux_l0p5,42,Bot,packet_length_std,0.613087,0.613086
+C_aux_l0p5,42,Bot,packet_length_variance,0.651561,0.641815
+C_aux_l0p5,42,Bot,flow_iat_mean,0.880701,0.880701
+C_aux_l0p5,42,Bot,flow_iat_std,0.867185,0.867184
+C_aux_l0p5,42,Bot,flow_iat_max,0.959818,0.920432
+C_aux_l0p5,42,Bot,flow_iat_min,0.772994,0.705319
+C_aux_l0p5,42,Bot,fwd_iat_total,0.771981,0.738863
+C_aux_l0p5,42,Bot,fwd_iat_mean,0.646079,0.64608
+C_aux_l0p5,42,Bot,fwd_iat_std,0.880855,0.880855
+C_aux_l0p5,42,Bot,fwd_iat_max,0.762216,0.721621
+C_aux_l0p5,42,Bot,fwd_iat_min,0.299704,0.286125
+C_aux_l0p5,42,Bot,bwd_iat_total,1.06405,1.0093
+C_aux_l0p5,42,Bot,bwd_iat_mean,0.841943,0.841943
+C_aux_l0p5,42,Bot,bwd_iat_std,0.860481,0.86048
+C_aux_l0p5,42,Bot,bwd_iat_max,1.01505,0.981369
+C_aux_l0p5,42,Bot,bwd_iat_min,0.449752,0.457727
+C_aux_l0p5,42,Bot,fwd_psh_flags,,
+C_aux_l0p5,42,Bot,fwd_urg_flags,,
+C_aux_l0p5,42,Bot,fin_flag_count,,
+C_aux_l0p5,42,Bot,rst_flag_count,,
+C_aux_l0p5,42,Bot,psh_flag_count,0.806031,1.00727
+C_aux_l0p5,42,Bot,ack_flag_count,0.787785,0.97981
+C_aux_l0p5,42,Bot,urg_flag_count,0.653798,0.935648
+C_aux_l0p5,42,Bot,active_mean,0.0515723,0.0515722
+C_aux_l0p5,42,Bot,active_std,0.318548,0.318548
+C_aux_l0p5,42,Bot,active_max,0.0459278,1.50328e-06
+C_aux_l0p5,42,Bot,active_min,0.0291674,0
+C_aux_l0p5,42,Bot,idle_mean,0.00783606,0.00782962
+C_aux_l0p5,42,Bot,idle_std,0.0109636,0.0109588
+C_aux_l0p5,42,Bot,idle_max,0.0071528,1.08204e-06
+C_aux_l0p5,42,Bot,idle_min,0.00419059,0
+C_aux_l0p5,42,PortScan,flow_duration,0.460333,0.46034
+C_aux_l0p5,42,PortScan,flow_bytes_s,0.432382,0.432382
+C_aux_l0p5,42,PortScan,flow_packets_s,0.638503,0.638503
+C_aux_l0p5,42,PortScan,down_up_ratio,0.195748,0.165175
+C_aux_l0p5,42,PortScan,average_packet_size,0.324652,0.324652
+C_aux_l0p5,42,PortScan,total_fwd_packets,0.817616,0.863568
+C_aux_l0p5,42,PortScan,total_length_of_fwd_packets,0.677487,0.662982
+C_aux_l0p5,42,PortScan,fwd_packet_length_max,0.52109,0.55119
+C_aux_l0p5,42,PortScan,fwd_packet_length_min,0.695991,0.415814
+C_aux_l0p5,42,PortScan,fwd_packet_length_mean,0.551933,0.552606
+C_aux_l0p5,42,PortScan,fwd_packet_length_std,0.65733,0.65733
+C_aux_l0p5,42,PortScan,fwd_header_length,1.26702,1.26729
+C_aux_l0p5,42,PortScan,fwd_packets_s,0.708545,0.708545
+C_aux_l0p5,42,PortScan,avg_fwd_segment_size,0.514148,0.514148
+C_aux_l0p5,42,PortScan,subflow_fwd_bytes,0.757611,0.763525
+C_aux_l0p5,42,PortScan,init_win_bytes_forward,0.507491,0.507492
+C_aux_l0p5,42,PortScan,act_data_pkt_fwd,0.540932,0.672849
+C_aux_l0p5,42,PortScan,min_seg_size_forward,0.835235,0.835412
+C_aux_l0p5,42,PortScan,total_backward_packets,0.995715,1.03674
+C_aux_l0p5,42,PortScan,total_length_of_bwd_packets,0.415418,0.518508
+C_aux_l0p5,42,PortScan,bwd_packet_length_max,0.295966,0.414024
+C_aux_l0p5,42,PortScan,bwd_packet_length_min,0.764172,0.467545
+C_aux_l0p5,42,PortScan,bwd_packet_length_mean,0.402298,0.446886
+C_aux_l0p5,42,PortScan,bwd_packet_length_std,0.192544,0.192669
+C_aux_l0p5,42,PortScan,bwd_header_length,1.08325,1.0836
+C_aux_l0p5,42,PortScan,bwd_packets_s,0.613827,0.613827
+C_aux_l0p5,42,PortScan,avg_bwd_segment_size,0.257436,0.257436
+C_aux_l0p5,42,PortScan,subflow_bwd_bytes,0.543598,0.577474
+C_aux_l0p5,42,PortScan,init_win_bytes_backward,0.245529,0.245527
+C_aux_l0p5,42,PortScan,min_packet_length,0.66518,0.667428
+C_aux_l0p5,42,PortScan,max_packet_length,0.385271,0.322675
+C_aux_l0p5,42,PortScan,packet_length_mean,0.339931,0.339931
+C_aux_l0p5,42,PortScan,packet_length_std,0.524674,0.524674
+C_aux_l0p5,42,PortScan,packet_length_variance,0.432017,0.512385
+C_aux_l0p5,42,PortScan,flow_iat_mean,0.471409,0.47141
+C_aux_l0p5,42,PortScan,flow_iat_std,0.444913,0.444913
+C_aux_l0p5,42,PortScan,flow_iat_max,0.484126,0.478455
+C_aux_l0p5,42,PortScan,flow_iat_min,0.886214,0.814109
+C_aux_l0p5,42,PortScan,fwd_iat_total,0.4914,0.463393
+C_aux_l0p5,42,PortScan,fwd_iat_mean,0.390356,0.390356
+C_aux_l0p5,42,PortScan,fwd_iat_std,0.677511,0.677511
+C_aux_l0p5,42,PortScan,fwd_iat_max,0.453583,0.437793
+C_aux_l0p5,42,PortScan,fwd_iat_min,0.148395,0.148668
+C_aux_l0p5,42,PortScan,bwd_iat_total,0.21455,0.207216
+C_aux_l0p5,42,PortScan,bwd_iat_mean,0.17729,0.17729
+C_aux_l0p5,42,PortScan,bwd_iat_std,0.305024,0.305023
+C_aux_l0p5,42,PortScan,bwd_iat_max,0.214355,0.19408
+C_aux_l0p5,42,PortScan,bwd_iat_min,0.155188,0.151826
+C_aux_l0p5,42,PortScan,fwd_psh_flags,,
+C_aux_l0p5,42,PortScan,fwd_urg_flags,,
+C_aux_l0p5,42,PortScan,fin_flag_count,,
+C_aux_l0p5,42,PortScan,rst_flag_count,,
+C_aux_l0p5,42,PortScan,psh_flag_count,1.35028,1.76423
+C_aux_l0p5,42,PortScan,ack_flag_count,1.1491,1.44781
+C_aux_l0p5,42,PortScan,urg_flag_count,1.07078,0.42643
+C_aux_l0p5,42,PortScan,active_mean,0.00265829,0.00265694
+C_aux_l0p5,42,PortScan,active_std,,
+C_aux_l0p5,42,PortScan,active_max,0.0030316,3.56575e-07
+C_aux_l0p5,42,PortScan,active_min,0.00172312,0
+C_aux_l0p5,42,PortScan,idle_mean,1.75504e-05,1.4675e-05
+C_aux_l0p5,42,PortScan,idle_std,,
+C_aux_l0p5,42,PortScan,idle_max,1.98718e-05,8.49174e-08
+C_aux_l0p5,42,PortScan,idle_min,6.95828e-06,0
+C_aux_l0p5,42,DoS Slowhttptest,flow_duration,0.250327,0.250327
+C_aux_l0p5,42,DoS Slowhttptest,flow_bytes_s,0.234563,0.234563
+C_aux_l0p5,42,DoS Slowhttptest,flow_packets_s,0.193166,0.193166
+C_aux_l0p5,42,DoS Slowhttptest,down_up_ratio,0.0855908,0
+C_aux_l0p5,42,DoS Slowhttptest,average_packet_size,0.864979,0.86498
+C_aux_l0p5,42,DoS Slowhttptest,total_fwd_packets,0.994366,0.999783
+C_aux_l0p5,42,DoS Slowhttptest,total_length_of_fwd_packets,0.690426,0.694868
+C_aux_l0p5,42,DoS Slowhttptest,fwd_packet_length_max,0.505776,0.559201
+C_aux_l0p5,42,DoS Slowhttptest,fwd_packet_length_min,0.223011,0.0117957
+C_aux_l0p5,42,DoS Slowhttptest,fwd_packet_length_mean,0.633178,0.641401
+C_aux_l0p5,42,DoS Slowhttptest,fwd_packet_length_std,0.45952,0.45952
+C_aux_l0p5,42,DoS Slowhttptest,fwd_header_length,1.82432,1.82443
+C_aux_l0p5,42,DoS Slowhttptest,fwd_packets_s,0.206436,0.206436
+C_aux_l0p5,42,DoS Slowhttptest,avg_fwd_segment_size,0.655548,0.655548
+C_aux_l0p5,42,DoS Slowhttptest,subflow_fwd_bytes,0.431534,0.449903
+C_aux_l0p5,42,DoS Slowhttptest,init_win_bytes_forward,0.555752,0.55575
+C_aux_l0p5,42,DoS Slowhttptest,act_data_pkt_fwd,0.404611,0.446383
+C_aux_l0p5,42,DoS Slowhttptest,min_seg_size_forward,3.87969,3.88637
+C_aux_l0p5,42,DoS Slowhttptest,total_backward_packets,0.491212,0.651525
+C_aux_l0p5,42,DoS Slowhttptest,total_length_of_bwd_packets,0.452624,0.449679
+C_aux_l0p5,42,DoS Slowhttptest,bwd_packet_length_max,0.409608,0.439485
+C_aux_l0p5,42,DoS Slowhttptest,bwd_packet_length_min,0.007322,0
+C_aux_l0p5,42,DoS Slowhttptest,bwd_packet_length_mean,0.602854,0.502863
+C_aux_l0p5,42,DoS Slowhttptest,bwd_packet_length_std,0.700103,0.580805
+C_aux_l0p5,42,DoS Slowhttptest,bwd_header_length,0.363039,0.36608
+C_aux_l0p5,42,DoS Slowhttptest,bwd_packets_s,0.0953956,0.0953956
+C_aux_l0p5,42,DoS Slowhttptest,avg_bwd_segment_size,0.567149,0.567149
+C_aux_l0p5,42,DoS Slowhttptest,subflow_bwd_bytes,0.449373,0.464768
+C_aux_l0p5,42,DoS Slowhttptest,init_win_bytes_backward,0.436446,0.440731
+C_aux_l0p5,42,DoS Slowhttptest,min_packet_length,0.145083,0
+C_aux_l0p5,42,DoS Slowhttptest,max_packet_length,0.932899,0.849955
+C_aux_l0p5,42,DoS Slowhttptest,packet_length_mean,0.818063,0.818063
+C_aux_l0p5,42,DoS Slowhttptest,packet_length_std,0.932252,0.932252
+C_aux_l0p5,42,DoS Slowhttptest,packet_length_variance,0.914908,0.945512
+C_aux_l0p5,42,DoS Slowhttptest,flow_iat_mean,0.496805,0.496806
+C_aux_l0p5,42,DoS Slowhttptest,flow_iat_std,0.280524,0.280524
+C_aux_l0p5,42,DoS Slowhttptest,flow_iat_max,0.245045,0.231997
+C_aux_l0p5,42,DoS Slowhttptest,flow_iat_min,0.644285,0.642826
+C_aux_l0p5,42,DoS Slowhttptest,fwd_iat_total,0.234077,0.177478
+C_aux_l0p5,42,DoS Slowhttptest,fwd_iat_mean,0.316108,0.316108
+C_aux_l0p5,42,DoS Slowhttptest,fwd_iat_std,0.281101,0.281101
+C_aux_l0p5,42,DoS Slowhttptest,fwd_iat_max,0.225562,0.212965
+C_aux_l0p5,42,DoS Slowhttptest,fwd_iat_min,0.769662,0.747892
+C_aux_l0p5,42,DoS Slowhttptest,bwd_iat_total,0.657712,0.72757
+C_aux_l0p5,42,DoS Slowhttptest,bwd_iat_mean,0.777953,0.777952
+C_aux_l0p5,42,DoS Slowhttptest,bwd_iat_std,0.68259,0.68259
+C_aux_l0p5,42,DoS Slowhttptest,bwd_iat_max,0.647397,0.727217
+C_aux_l0p5,42,DoS Slowhttptest,bwd_iat_min,0.75417,0.764493
+C_aux_l0p5,42,DoS Slowhttptest,fwd_psh_flags,0.407854,0.49906
+C_aux_l0p5,42,DoS Slowhttptest,fwd_urg_flags,,
+C_aux_l0p5,42,DoS Slowhttptest,fin_flag_count,,
+C_aux_l0p5,42,DoS Slowhttptest,rst_flag_count,,
+C_aux_l0p5,42,DoS Slowhttptest,psh_flag_count,0.426706,0.57683
+C_aux_l0p5,42,DoS Slowhttptest,ack_flag_count,0.553834,0.710014
+C_aux_l0p5,42,DoS Slowhttptest,urg_flag_count,0.017037,0
+C_aux_l0p5,42,DoS Slowhttptest,active_mean,0.750029,0.750028
+C_aux_l0p5,42,DoS Slowhttptest,active_std,1.1864,1.1864
+C_aux_l0p5,42,DoS Slowhttptest,active_max,0.781253,0.72439
+C_aux_l0p5,42,DoS Slowhttptest,active_min,0.751981,0.776747
+C_aux_l0p5,42,DoS Slowhttptest,idle_mean,0.722243,0.722243
+C_aux_l0p5,42,DoS Slowhttptest,idle_std,0.672717,0.672718
+C_aux_l0p5,42,DoS Slowhttptest,idle_max,0.684743,0.659309
+C_aux_l0p5,42,DoS Slowhttptest,idle_min,0.755299,0.782069
+C_aux_l1p0,42,Bot,flow_duration,0.789666,0.789672
+C_aux_l1p0,42,Bot,flow_bytes_s,0.901626,0.901626
+C_aux_l1p0,42,Bot,flow_packets_s,0.919975,0.919975
+C_aux_l1p0,42,Bot,down_up_ratio,0.451319,0.945561
+C_aux_l1p0,42,Bot,average_packet_size,0.995276,0.995276
+C_aux_l1p0,42,Bot,total_fwd_packets,0.826244,0.835677
+C_aux_l1p0,42,Bot,total_length_of_fwd_packets,0.558759,0.526167
+C_aux_l1p0,42,Bot,fwd_packet_length_max,0.491751,0.472637
+C_aux_l1p0,42,Bot,fwd_packet_length_min,0.767317,0.686612
+C_aux_l1p0,42,Bot,fwd_packet_length_mean,0.544131,0.544356
+C_aux_l1p0,42,Bot,fwd_packet_length_std,0.463127,0.463127
+C_aux_l1p0,42,Bot,fwd_header_length,1.17528,1.17542
+C_aux_l1p0,42,Bot,fwd_packets_s,0.848654,0.848653
+C_aux_l1p0,42,Bot,avg_fwd_segment_size,0.574479,0.574479
+C_aux_l1p0,42,Bot,subflow_fwd_bytes,0.660018,0.660264
+C_aux_l1p0,42,Bot,init_win_bytes_forward,0.73474,0.734737
+C_aux_l1p0,42,Bot,act_data_pkt_fwd,1.21782,0.914264
+C_aux_l1p0,42,Bot,min_seg_size_forward,4.86524,4.86382
+C_aux_l1p0,42,Bot,total_backward_packets,1.09255,1.099
+C_aux_l1p0,42,Bot,total_length_of_bwd_packets,1.37265,1.35149
+C_aux_l1p0,42,Bot,bwd_packet_length_max,1.09924,1.12454
+C_aux_l1p0,42,Bot,bwd_packet_length_min,0.75046,0.590502
+C_aux_l1p0,42,Bot,bwd_packet_length_mean,1.19852,1.23528
+C_aux_l1p0,42,Bot,bwd_packet_length_std,0.829204,0.834049
+C_aux_l1p0,42,Bot,bwd_header_length,1.72518,1.72542
+C_aux_l1p0,42,Bot,bwd_packets_s,0.800055,0.800055
+C_aux_l1p0,42,Bot,avg_bwd_segment_size,1.20218,1.20218
+C_aux_l1p0,42,Bot,subflow_bwd_bytes,1.49589,1.49731
+C_aux_l1p0,42,Bot,init_win_bytes_backward,0.986593,0.986901
+C_aux_l1p0,42,Bot,min_packet_length,0.653742,0.514478
+C_aux_l1p0,42,Bot,max_packet_length,0.664833,0.635543
+C_aux_l1p0,42,Bot,packet_length_mean,0.990542,0.990542
+C_aux_l1p0,42,Bot,packet_length_std,0.803735,0.803736
+C_aux_l1p0,42,Bot,packet_length_variance,0.872717,0.835299
+C_aux_l1p0,42,Bot,flow_iat_mean,0.651542,0.651542
+C_aux_l1p0,42,Bot,flow_iat_std,0.959802,0.959802
+C_aux_l1p0,42,Bot,flow_iat_max,0.906344,0.794578
+C_aux_l1p0,42,Bot,flow_iat_min,1.02938,0.937909
+C_aux_l1p0,42,Bot,fwd_iat_total,0.671968,0.639726
+C_aux_l1p0,42,Bot,fwd_iat_mean,0.542572,0.542572
+C_aux_l1p0,42,Bot,fwd_iat_std,0.807806,0.807806
+C_aux_l1p0,42,Bot,fwd_iat_max,0.6781,0.623854
+C_aux_l1p0,42,Bot,fwd_iat_min,0.481825,0.412035
+C_aux_l1p0,42,Bot,bwd_iat_total,0.974028,0.960632
+C_aux_l1p0,42,Bot,bwd_iat_mean,0.883606,0.883606
+C_aux_l1p0,42,Bot,bwd_iat_std,0.924529,0.924529
+C_aux_l1p0,42,Bot,bwd_iat_max,0.999354,0.963491
+C_aux_l1p0,42,Bot,bwd_iat_min,0.628395,0.635162
+C_aux_l1p0,42,Bot,fwd_psh_flags,,
+C_aux_l1p0,42,Bot,fwd_urg_flags,,
+C_aux_l1p0,42,Bot,fin_flag_count,,
+C_aux_l1p0,42,Bot,rst_flag_count,,
+C_aux_l1p0,42,Bot,psh_flag_count,0.75813,1.00645
+C_aux_l1p0,42,Bot,ack_flag_count,0.827643,1.04932
+C_aux_l1p0,42,Bot,urg_flag_count,0.569436,0.878126
+C_aux_l1p0,42,Bot,active_mean,0.321738,0.321738
+C_aux_l1p0,42,Bot,active_std,1.85745,1.85745
+C_aux_l1p0,42,Bot,active_max,0.412065,0.120639
+C_aux_l1p0,42,Bot,active_min,0.214529,0.115589
+C_aux_l1p0,42,Bot,idle_mean,0.276923,0.276923
+C_aux_l1p0,42,Bot,idle_std,0.212919,0.212919
+C_aux_l1p0,42,Bot,idle_max,0.198531,0.183369
+C_aux_l1p0,42,Bot,idle_min,0.156561,0.13663
+C_aux_l1p0,42,PortScan,flow_duration,0.496647,0.49661
+C_aux_l1p0,42,PortScan,flow_bytes_s,0.417708,0.417708
+C_aux_l1p0,42,PortScan,flow_packets_s,0.660549,0.660548
+C_aux_l1p0,42,PortScan,down_up_ratio,0.283784,0.557254
+C_aux_l1p0,42,PortScan,average_packet_size,0.385683,0.385683
+C_aux_l1p0,42,PortScan,total_fwd_packets,0.839257,0.859838
+C_aux_l1p0,42,PortScan,total_length_of_fwd_packets,0.60365,0.620525
+C_aux_l1p0,42,PortScan,fwd_packet_length_max,0.563447,0.538884
+C_aux_l1p0,42,PortScan,fwd_packet_length_min,0.53508,0.221309
+C_aux_l1p0,42,PortScan,fwd_packet_length_mean,0.466338,0.49516
+C_aux_l1p0,42,PortScan,fwd_packet_length_std,0.451933,0.451934
+C_aux_l1p0,42,PortScan,fwd_header_length,1.44899,1.44944
+C_aux_l1p0,42,PortScan,fwd_packets_s,0.637839,0.637839
+C_aux_l1p0,42,PortScan,avg_fwd_segment_size,0.772133,0.772133
+C_aux_l1p0,42,PortScan,subflow_fwd_bytes,0.765702,0.766936
+C_aux_l1p0,42,PortScan,init_win_bytes_forward,0.408674,0.408675
+C_aux_l1p0,42,PortScan,act_data_pkt_fwd,1.08813,1.32068
+C_aux_l1p0,42,PortScan,min_seg_size_forward,1.1087,1.10949
+C_aux_l1p0,42,PortScan,total_backward_packets,1.53906,1.58058
+C_aux_l1p0,42,PortScan,total_length_of_bwd_packets,0.455215,0.446489
+C_aux_l1p0,42,PortScan,bwd_packet_length_max,0.281953,0.276227
+C_aux_l1p0,42,PortScan,bwd_packet_length_min,0.894828,0.366307
+C_aux_l1p0,42,PortScan,bwd_packet_length_mean,0.208006,0.253847
+C_aux_l1p0,42,PortScan,bwd_packet_length_std,0.322294,0.322318
+C_aux_l1p0,42,PortScan,bwd_header_length,1.12326,1.12338
+C_aux_l1p0,42,PortScan,bwd_packets_s,0.593982,0.593982
+C_aux_l1p0,42,PortScan,avg_bwd_segment_size,0.126973,0.126973
+C_aux_l1p0,42,PortScan,subflow_bwd_bytes,0.485944,0.516284
+C_aux_l1p0,42,PortScan,init_win_bytes_backward,0.127125,0.127125
+C_aux_l1p0,42,PortScan,min_packet_length,0.70499,0.252797
+C_aux_l1p0,42,PortScan,max_packet_length,0.437351,0.428806
+C_aux_l1p0,42,PortScan,packet_length_mean,0.394742,0.394742
+C_aux_l1p0,42,PortScan,packet_length_std,0.680771,0.680771
+C_aux_l1p0,42,PortScan,packet_length_variance,0.623704,0.684432
+C_aux_l1p0,42,PortScan,flow_iat_mean,0.433587,0.433587
+C_aux_l1p0,42,PortScan,flow_iat_std,0.487703,0.487704
+C_aux_l1p0,42,PortScan,flow_iat_max,0.59382,0.534914
+C_aux_l1p0,42,PortScan,flow_iat_min,0.833532,0.785776
+C_aux_l1p0,42,PortScan,fwd_iat_total,0.498759,0.472271
+C_aux_l1p0,42,PortScan,fwd_iat_mean,0.395654,0.395654
+C_aux_l1p0,42,PortScan,fwd_iat_std,0.669666,0.669666
+C_aux_l1p0,42,PortScan,fwd_iat_max,0.451672,0.435456
+C_aux_l1p0,42,PortScan,fwd_iat_min,0.171605,0.155648
+C_aux_l1p0,42,PortScan,bwd_iat_total,0.231353,0.22076
+C_aux_l1p0,42,PortScan,bwd_iat_mean,0.168154,0.168154
+C_aux_l1p0,42,PortScan,bwd_iat_std,0.35226,0.35226
+C_aux_l1p0,42,PortScan,bwd_iat_max,0.213892,0.197743
+C_aux_l1p0,42,PortScan,bwd_iat_min,0.0978769,0.11091
+C_aux_l1p0,42,PortScan,fwd_psh_flags,,
+C_aux_l1p0,42,PortScan,fwd_urg_flags,,
+C_aux_l1p0,42,PortScan,fin_flag_count,,
+C_aux_l1p0,42,PortScan,rst_flag_count,,
+C_aux_l1p0,42,PortScan,psh_flag_count,1.09083,1.38033
+C_aux_l1p0,42,PortScan,ack_flag_count,1.12844,1.4082
+C_aux_l1p0,42,PortScan,urg_flag_count,1.78678,1.57044
+C_aux_l1p0,42,PortScan,active_mean,0.0139146,0.0139146
+C_aux_l1p0,42,PortScan,active_std,,
+C_aux_l1p0,42,PortScan,active_max,0.0231758,3.56575e-07
+C_aux_l1p0,42,PortScan,active_min,0.0152932,0
+C_aux_l1p0,42,PortScan,idle_mean,0.000413752,0.000413363
+C_aux_l1p0,42,PortScan,idle_std,,
+C_aux_l1p0,42,PortScan,idle_max,0.000209763,8.49174e-08
+C_aux_l1p0,42,PortScan,idle_min,0.000155163,0
+C_aux_l1p0,42,DoS Slowhttptest,flow_duration,0.23841,0.238411
+C_aux_l1p0,42,DoS Slowhttptest,flow_bytes_s,0.164745,0.164745
+C_aux_l1p0,42,DoS Slowhttptest,flow_packets_s,0.146458,0.146458
+C_aux_l1p0,42,DoS Slowhttptest,down_up_ratio,0.0969792,0.0282349
+C_aux_l1p0,42,DoS Slowhttptest,average_packet_size,0.742853,0.742853
+C_aux_l1p0,42,DoS Slowhttptest,total_fwd_packets,1.03973,1.05045
+C_aux_l1p0,42,DoS Slowhttptest,total_length_of_fwd_packets,0.538748,0.555329
+C_aux_l1p0,42,DoS Slowhttptest,fwd_packet_length_max,0.289362,0.384413
+C_aux_l1p0,42,DoS Slowhttptest,fwd_packet_length_min,0.353859,0.0263444
+C_aux_l1p0,42,DoS Slowhttptest,fwd_packet_length_mean,0.449037,0.461498
+C_aux_l1p0,42,DoS Slowhttptest,fwd_packet_length_std,0.347923,0.347923
+C_aux_l1p0,42,DoS Slowhttptest,fwd_header_length,1.74396,1.74378
+C_aux_l1p0,42,DoS Slowhttptest,fwd_packets_s,0.282013,0.282013
+C_aux_l1p0,42,DoS Slowhttptest,avg_fwd_segment_size,0.395989,0.395989
+C_aux_l1p0,42,DoS Slowhttptest,subflow_fwd_bytes,0.308829,0.327386
+C_aux_l1p0,42,DoS Slowhttptest,init_win_bytes_forward,0.599085,0.599069
+C_aux_l1p0,42,DoS Slowhttptest,act_data_pkt_fwd,0.444473,0.498462
+C_aux_l1p0,42,DoS Slowhttptest,min_seg_size_forward,3.34692,3.34746
+C_aux_l1p0,42,DoS Slowhttptest,total_backward_packets,0.299645,0.389722
+C_aux_l1p0,42,DoS Slowhttptest,total_length_of_bwd_packets,0.34924,0.347882
+C_aux_l1p0,42,DoS Slowhttptest,bwd_packet_length_max,0.327793,0.327138
+C_aux_l1p0,42,DoS Slowhttptest,bwd_packet_length_min,0.0386769,0
+C_aux_l1p0,42,DoS Slowhttptest,bwd_packet_length_mean,0.408635,0.371839
+C_aux_l1p0,42,DoS Slowhttptest,bwd_packet_length_std,0.550656,0.473333
+C_aux_l1p0,42,DoS Slowhttptest,bwd_header_length,0.377093,0.379792
+C_aux_l1p0,42,DoS Slowhttptest,bwd_packets_s,0.14045,0.14045
+C_aux_l1p0,42,DoS Slowhttptest,avg_bwd_segment_size,0.386672,0.386672
+C_aux_l1p0,42,DoS Slowhttptest,subflow_bwd_bytes,0.394152,0.42288
+C_aux_l1p0,42,DoS Slowhttptest,init_win_bytes_backward,0.456516,0.460977
+C_aux_l1p0,42,DoS Slowhttptest,min_packet_length,0.188137,0.0503806
+C_aux_l1p0,42,DoS Slowhttptest,max_packet_length,0.796001,0.714627
+C_aux_l1p0,42,DoS Slowhttptest,packet_length_mean,0.631467,0.631467
+C_aux_l1p0,42,DoS Slowhttptest,packet_length_std,0.756234,0.756235
+C_aux_l1p0,42,DoS Slowhttptest,packet_length_variance,0.739682,0.77244
+C_aux_l1p0,42,DoS Slowhttptest,flow_iat_mean,0.398144,0.398144
+C_aux_l1p0,42,DoS Slowhttptest,flow_iat_std,0.214989,0.214989
+C_aux_l1p0,42,DoS Slowhttptest,flow_iat_max,0.304,0.241702
+C_aux_l1p0,42,DoS Slowhttptest,flow_iat_min,0.537472,0.53661
+C_aux_l1p0,42,DoS Slowhttptest,fwd_iat_total,0.212673,0.121845
+C_aux_l1p0,42,DoS Slowhttptest,fwd_iat_mean,0.220052,0.220052
+C_aux_l1p0,42,DoS Slowhttptest,fwd_iat_std,0.197265,0.197265
+C_aux_l1p0,42,DoS Slowhttptest,fwd_iat_max,0.167932,0.14728
+C_aux_l1p0,42,DoS Slowhttptest,fwd_iat_min,0.642198,0.636976
+C_aux_l1p0,42,DoS Slowhttptest,bwd_iat_total,0.518957,0.562419
+C_aux_l1p0,42,DoS Slowhttptest,bwd_iat_mean,0.576154,0.576154
+C_aux_l1p0,42,DoS Slowhttptest,bwd_iat_std,0.556117,0.556117
+C_aux_l1p0,42,DoS Slowhttptest,bwd_iat_max,0.516402,0.553519
+C_aux_l1p0,42,DoS Slowhttptest,bwd_iat_min,0.443966,0.461403
+C_aux_l1p0,42,DoS Slowhttptest,fwd_psh_flags,0.392111,0.487548
+C_aux_l1p0,42,DoS Slowhttptest,fwd_urg_flags,,
+C_aux_l1p0,42,DoS Slowhttptest,fin_flag_count,,
+C_aux_l1p0,42,DoS Slowhttptest,rst_flag_count,,
+C_aux_l1p0,42,DoS Slowhttptest,psh_flag_count,0.469791,0.608262
+C_aux_l1p0,42,DoS Slowhttptest,ack_flag_count,0.632163,0.783027
+C_aux_l1p0,42,DoS Slowhttptest,urg_flag_count,0.0171419,0
+C_aux_l1p0,42,DoS Slowhttptest,active_mean,0.718564,0.718564
+C_aux_l1p0,42,DoS Slowhttptest,active_std,1.02397,1.02397
+C_aux_l1p0,42,DoS Slowhttptest,active_max,0.725387,0.683552
+C_aux_l1p0,42,DoS Slowhttptest,active_min,0.687924,0.73526
+C_aux_l1p0,42,DoS Slowhttptest,idle_mean,0.600921,0.600921
+C_aux_l1p0,42,DoS Slowhttptest,idle_std,0.613495,0.613495
+C_aux_l1p0,42,DoS Slowhttptest,idle_max,0.518816,0.50492
+C_aux_l1p0,42,DoS Slowhttptest,idle_min,0.658854,0.678038
+A,43,Bot,flow_duration,1.44013,1.44016
+A,43,Bot,flow_bytes_s,1.33377,1.33377
+A,43,Bot,flow_packets_s,1.27238,1.27238
+A,43,Bot,down_up_ratio,0.81073,1.23711
+A,43,Bot,average_packet_size,0.600006,0.600005
+A,43,Bot,total_fwd_packets,0.98582,1.00953
+A,43,Bot,total_length_of_fwd_packets,0.586387,0.589274
+A,43,Bot,fwd_packet_length_max,0.607814,0.598532
+A,43,Bot,fwd_packet_length_min,0.622698,0.683496
+A,43,Bot,fwd_packet_length_mean,0.556393,0.554556
+A,43,Bot,fwd_packet_length_std,0.579097,0.579097
+A,43,Bot,fwd_header_length,1.13575,1.13563
+A,43,Bot,fwd_packets_s,1.27384,1.27384
+A,43,Bot,avg_fwd_segment_size,0.566187,0.566187
+A,43,Bot,subflow_fwd_bytes,0.608511,0.608725
+A,43,Bot,init_win_bytes_forward,1.15338,1.15326
+A,43,Bot,act_data_pkt_fwd,0.894029,0.868026
+A,43,Bot,min_seg_size_forward,2.78089,2.78653
+A,43,Bot,total_backward_packets,1.21862,1.25063
+A,43,Bot,total_length_of_bwd_packets,1.36813,1.37857
+A,43,Bot,bwd_packet_length_max,1.09593,1.16452
+A,43,Bot,bwd_packet_length_min,0.735693,0.667921
+A,43,Bot,bwd_packet_length_mean,1.16112,1.27008
+A,43,Bot,bwd_packet_length_std,0.815177,0.817121
+A,43,Bot,bwd_header_length,1.21138,1.21137
+A,43,Bot,bwd_packets_s,1.23234,1.23234
+A,43,Bot,avg_bwd_segment_size,1.18366,1.18366
+A,43,Bot,subflow_bwd_bytes,1.30021,1.30395
+A,43,Bot,init_win_bytes_backward,0.901999,0.904071
+A,43,Bot,min_packet_length,0.675411,0.723255
+A,43,Bot,max_packet_length,0.654765,0.621474
+A,43,Bot,packet_length_mean,0.609406,0.609406
+A,43,Bot,packet_length_std,0.643996,0.643995
+A,43,Bot,packet_length_variance,0.611284,0.669133
+A,43,Bot,flow_iat_mean,1.18581,1.18581
+A,43,Bot,flow_iat_std,0.97334,0.97334
+A,43,Bot,flow_iat_max,1.12449,1.11907
+A,43,Bot,flow_iat_min,0.652858,0.599397
+A,43,Bot,fwd_iat_total,1.06971,0.999518
+A,43,Bot,fwd_iat_mean,0.916632,0.916632
+A,43,Bot,fwd_iat_std,0.981297,0.981298
+A,43,Bot,fwd_iat_max,0.969747,0.941607
+A,43,Bot,fwd_iat_min,0.577068,0.583806
+A,43,Bot,bwd_iat_total,1.13226,1.07892
+A,43,Bot,bwd_iat_mean,0.944991,0.944992
+A,43,Bot,bwd_iat_std,1.03533,1.03533
+A,43,Bot,bwd_iat_max,1.0605,1.01786
+A,43,Bot,bwd_iat_min,0.440592,0.46066
+A,43,Bot,fwd_psh_flags,,
+A,43,Bot,fwd_urg_flags,,
+A,43,Bot,fin_flag_count,,
+A,43,Bot,rst_flag_count,,
+A,43,Bot,psh_flag_count,0.951111,1.08621
+A,43,Bot,ack_flag_count,0.840821,0.983725
+A,43,Bot,urg_flag_count,0.862975,1.046
+A,43,Bot,active_mean,0.122206,0.122206
+A,43,Bot,active_std,0.322803,0.322803
+A,43,Bot,active_max,0.0653731,0.0156429
+A,43,Bot,active_min,0.071565,0
+A,43,Bot,idle_mean,0.00476695,0.00475736
+A,43,Bot,idle_std,0.0515516,0.0515514
+A,43,Bot,idle_max,0.00450758,1.08204e-06
+A,43,Bot,idle_min,0.0027565,0
+A,43,PortScan,flow_duration,0.670942,0.670948
+A,43,PortScan,flow_bytes_s,0.744193,0.744193
+A,43,PortScan,flow_packets_s,0.784126,0.784127
+A,43,PortScan,down_up_ratio,0.559638,0.797965
+A,43,PortScan,average_packet_size,0.491117,0.491117
+A,43,PortScan,total_fwd_packets,0.517777,0.758416
+A,43,PortScan,total_length_of_fwd_packets,0.806027,0.783322
+A,43,PortScan,fwd_packet_length_max,0.69547,0.706004
+A,43,PortScan,fwd_packet_length_min,0.689393,0.765997
+A,43,PortScan,fwd_packet_length_mean,0.76386,0.787472
+A,43,PortScan,fwd_packet_length_std,0.756864,0.756864
+A,43,PortScan,fwd_header_length,1.18062,1.18042
+A,43,PortScan,fwd_packets_s,0.791176,0.791175
+A,43,PortScan,avg_fwd_segment_size,0.724759,0.724759
+A,43,PortScan,subflow_fwd_bytes,0.801276,0.83008
+A,43,PortScan,init_win_bytes_forward,0.620054,0.620064
+A,43,PortScan,act_data_pkt_fwd,0.505801,0.56016
+A,43,PortScan,min_seg_size_forward,0.877543,0.879668
+A,43,PortScan,total_backward_packets,1.2535,1.44847
+A,43,PortScan,total_length_of_bwd_packets,0.391964,0.563897
+A,43,PortScan,bwd_packet_length_max,0.43096,0.551132
+A,43,PortScan,bwd_packet_length_min,1.03572,0.854028
+A,43,PortScan,bwd_packet_length_mean,0.472565,0.592472
+A,43,PortScan,bwd_packet_length_std,0.286092,0.286628
+A,43,PortScan,bwd_header_length,0.940453,0.940762
+A,43,PortScan,bwd_packets_s,0.785034,0.785033
+A,43,PortScan,avg_bwd_segment_size,0.514458,0.514458
+A,43,PortScan,subflow_bwd_bytes,0.512596,0.546312
+A,43,PortScan,init_win_bytes_backward,0.413134,0.4132
+A,43,PortScan,min_packet_length,0.810827,0.834219
+A,43,PortScan,max_packet_length,0.534485,0.47679
+A,43,PortScan,packet_length_mean,0.367632,0.367632
+A,43,PortScan,packet_length_std,0.511238,0.511238
+A,43,PortScan,packet_length_variance,0.440905,0.497942
+A,43,PortScan,flow_iat_mean,0.631239,0.631239
+A,43,PortScan,flow_iat_std,0.545159,0.545159
+A,43,PortScan,flow_iat_max,0.696742,0.674699
+A,43,PortScan,flow_iat_min,0.999021,0.955166
+A,43,PortScan,fwd_iat_total,0.67795,0.689864
+A,43,PortScan,fwd_iat_mean,0.637666,0.637666
+A,43,PortScan,fwd_iat_std,0.676,0.676
+A,43,PortScan,fwd_iat_max,0.705007,0.683597
+A,43,PortScan,fwd_iat_min,0.417163,0.426022
+A,43,PortScan,bwd_iat_total,0.58219,0.609587
+A,43,PortScan,bwd_iat_mean,0.549513,0.549513
+A,43,PortScan,bwd_iat_std,1.1131,1.1131
+A,43,PortScan,bwd_iat_max,0.62855,0.603059
+A,43,PortScan,bwd_iat_min,0.438892,0.427306
+A,43,PortScan,fwd_psh_flags,,
+A,43,PortScan,fwd_urg_flags,,
+A,43,PortScan,fin_flag_count,,
+A,43,PortScan,rst_flag_count,,
+A,43,PortScan,psh_flag_count,0.869264,1.02618
+A,43,PortScan,ack_flag_count,0.780456,0.871415
+A,43,PortScan,urg_flag_count,0.722096,0.348214
+A,43,PortScan,active_mean,0.00619962,0.00619828
+A,43,PortScan,active_std,,
+A,43,PortScan,active_max,0.00421012,3.56575e-07
+A,43,PortScan,active_min,0.00112173,0
+A,43,PortScan,idle_mean,2.27125e-05,2.20663e-05
+A,43,PortScan,idle_std,,
+A,43,PortScan,idle_max,5.82281e-05,8.49174e-08
+A,43,PortScan,idle_min,2.34221e-05,0
+A,43,DoS Slowhttptest,flow_duration,0.402285,0.402285
+A,43,DoS Slowhttptest,flow_bytes_s,0.427252,0.427252
+A,43,DoS Slowhttptest,flow_packets_s,0.117054,0.117054
+A,43,DoS Slowhttptest,down_up_ratio,0.0803722,0
+A,43,DoS Slowhttptest,average_packet_size,0.760233,0.760234
+A,43,DoS Slowhttptest,total_fwd_packets,1.18668,1.19079
+A,43,DoS Slowhttptest,total_length_of_fwd_packets,0.955553,0.92197
+A,43,DoS Slowhttptest,fwd_packet_length_max,0.911615,0.880922
+A,43,DoS Slowhttptest,fwd_packet_length_min,0.117361,0.106374
+A,43,DoS Slowhttptest,fwd_packet_length_mean,0.841327,0.850601
+A,43,DoS Slowhttptest,fwd_packet_length_std,0.962281,0.962282
+A,43,DoS Slowhttptest,fwd_header_length,1.17349,1.17351
+A,43,DoS Slowhttptest,fwd_packets_s,0.247926,0.247926
+A,43,DoS Slowhttptest,avg_fwd_segment_size,0.871129,0.87113
+A,43,DoS Slowhttptest,subflow_fwd_bytes,0.906988,0.920168
+A,43,DoS Slowhttptest,init_win_bytes_forward,0.505379,0.505379
+A,43,DoS Slowhttptest,act_data_pkt_fwd,1.15023,1.11287
+A,43,DoS Slowhttptest,min_seg_size_forward,2.66003,2.65858
+A,43,DoS Slowhttptest,total_backward_packets,0.604006,0.771244
+A,43,DoS Slowhttptest,total_length_of_bwd_packets,0.352077,0.397127
+A,43,DoS Slowhttptest,bwd_packet_length_max,0.438306,0.372471
+A,43,DoS Slowhttptest,bwd_packet_length_min,1.20717,0.567458
+A,43,DoS Slowhttptest,bwd_packet_length_mean,0.342773,0.353293
+A,43,DoS Slowhttptest,bwd_packet_length_std,0.423412,0.423899
+A,43,DoS Slowhttptest,bwd_header_length,0.626965,0.625918
+A,43,DoS Slowhttptest,bwd_packets_s,0.0810457,0.0810457
+A,43,DoS Slowhttptest,avg_bwd_segment_size,0.443851,0.443851
+A,43,DoS Slowhttptest,subflow_bwd_bytes,0.372235,0.393699
+A,43,DoS Slowhttptest,init_win_bytes_backward,0.331549,0.330282
+A,43,DoS Slowhttptest,min_packet_length,0.083081,0.0603299
+A,43,DoS Slowhttptest,max_packet_length,0.853534,0.837784
+A,43,DoS Slowhttptest,packet_length_mean,0.911577,0.911578
+A,43,DoS Slowhttptest,packet_length_std,0.915959,0.915959
+A,43,DoS Slowhttptest,packet_length_variance,0.939863,0.931624
+A,43,DoS Slowhttptest,flow_iat_mean,0.60135,0.60135
+A,43,DoS Slowhttptest,flow_iat_std,0.401642,0.401642
+A,43,DoS Slowhttptest,flow_iat_max,0.407782,0.387534
+A,43,DoS Slowhttptest,flow_iat_min,0.747766,0.744745
+A,43,DoS Slowhttptest,fwd_iat_total,0.2468,0.198028
+A,43,DoS Slowhttptest,fwd_iat_mean,0.336394,0.336394
+A,43,DoS Slowhttptest,fwd_iat_std,0.358961,0.358961
+A,43,DoS Slowhttptest,fwd_iat_max,0.233554,0.225261
+A,43,DoS Slowhttptest,fwd_iat_min,0.77659,0.766407
+A,43,DoS Slowhttptest,bwd_iat_total,0.890356,0.875169
+A,43,DoS Slowhttptest,bwd_iat_mean,0.910614,0.910615
+A,43,DoS Slowhttptest,bwd_iat_std,0.854903,0.854903
+A,43,DoS Slowhttptest,bwd_iat_max,0.878545,0.866026
+A,43,DoS Slowhttptest,bwd_iat_min,1.33171,1.33561
+A,43,DoS Slowhttptest,fwd_psh_flags,0.302348,0.319583
+A,43,DoS Slowhttptest,fwd_urg_flags,,
+A,43,DoS Slowhttptest,fin_flag_count,,
+A,43,DoS Slowhttptest,rst_flag_count,,
+A,43,DoS Slowhttptest,psh_flag_count,0.387341,0.497575
+A,43,DoS Slowhttptest,ack_flag_count,0.243416,0.274814
+A,43,DoS Slowhttptest,urg_flag_count,0.00147937,0
+A,43,DoS Slowhttptest,active_mean,0.688784,0.688785
+A,43,DoS Slowhttptest,active_std,1.44389,1.44389
+A,43,DoS Slowhttptest,active_max,0.721198,0.68305
+A,43,DoS Slowhttptest,active_min,0.601642,0.630663
+A,43,DoS Slowhttptest,idle_mean,0.748317,0.748317
+A,43,DoS Slowhttptest,idle_std,0.628853,0.628853
+A,43,DoS Slowhttptest,idle_max,0.753112,0.71269
+A,43,DoS Slowhttptest,idle_min,0.826714,0.833519
+B,43,Bot,flow_duration,1.33387,1.33399
+B,43,Bot,flow_bytes_s,1.32807,1.32807
+B,43,Bot,flow_packets_s,1.19316,1.19316
+B,43,Bot,down_up_ratio,0.77559,1.21848
+B,43,Bot,average_packet_size,0.609489,0.609489
+B,43,Bot,total_fwd_packets,0.941682,0.951004
+B,43,Bot,total_length_of_fwd_packets,0.539603,0.509012
+B,43,Bot,fwd_packet_length_max,0.572241,0.504966
+B,43,Bot,fwd_packet_length_min,0.763943,0.825559
+B,43,Bot,fwd_packet_length_mean,0.502832,0.503044
+B,43,Bot,fwd_packet_length_std,0.551576,0.551577
+B,43,Bot,fwd_header_length,1.11268,1.11267
+B,43,Bot,fwd_packets_s,1.22589,1.22589
+B,43,Bot,avg_fwd_segment_size,0.53213,0.53213
+B,43,Bot,subflow_fwd_bytes,0.585317,0.585005
+B,43,Bot,init_win_bytes_forward,1.31244,1.31254
+B,43,Bot,act_data_pkt_fwd,0.915746,0.929857
+B,43,Bot,min_seg_size_forward,2.78244,2.78713
+B,43,Bot,total_backward_packets,1.07913,1.08166
+B,43,Bot,total_length_of_bwd_packets,1.22963,1.16482
+B,43,Bot,bwd_packet_length_max,0.982123,0.990573
+B,43,Bot,bwd_packet_length_min,0.932931,0.874712
+B,43,Bot,bwd_packet_length_mean,1.02312,1.04089
+B,43,Bot,bwd_packet_length_std,0.794269,0.794835
+B,43,Bot,bwd_header_length,1.2054,1.20511
+B,43,Bot,bwd_packets_s,1.20768,1.20768
+B,43,Bot,avg_bwd_segment_size,1.04845,1.04845
+B,43,Bot,subflow_bwd_bytes,1.20013,1.20104
+B,43,Bot,init_win_bytes_backward,0.90616,0.908366
+B,43,Bot,min_packet_length,0.988725,1.02364
+B,43,Bot,max_packet_length,0.605715,0.564359
+B,43,Bot,packet_length_mean,0.626506,0.626506
+B,43,Bot,packet_length_std,0.523101,0.523101
+B,43,Bot,packet_length_variance,0.567537,0.547557
+B,43,Bot,flow_iat_mean,1.16091,1.16091
+B,43,Bot,flow_iat_std,0.956859,0.956858
+B,43,Bot,flow_iat_max,1.06093,1.05679
+B,43,Bot,flow_iat_min,0.585808,0.530582
+B,43,Bot,fwd_iat_total,1.06426,1.01245
+B,43,Bot,fwd_iat_mean,0.915948,0.915948
+B,43,Bot,fwd_iat_std,0.943283,0.943283
+B,43,Bot,fwd_iat_max,0.944514,0.924709
+B,43,Bot,fwd_iat_min,0.60284,0.615265
+B,43,Bot,bwd_iat_total,1.07784,1.03787
+B,43,Bot,bwd_iat_mean,0.91138,0.91138
+B,43,Bot,bwd_iat_std,0.976026,0.976026
+B,43,Bot,bwd_iat_max,0.995893,0.954635
+B,43,Bot,bwd_iat_min,0.469256,0.475438
+B,43,Bot,fwd_psh_flags,,
+B,43,Bot,fwd_urg_flags,,
+B,43,Bot,fin_flag_count,,
+B,43,Bot,rst_flag_count,,
+B,43,Bot,psh_flag_count,0.927324,1.06254
+B,43,Bot,ack_flag_count,0.784474,0.902913
+B,43,Bot,urg_flag_count,0.842873,1.04558
+B,43,Bot,active_mean,0.0572414,0.0572412
+B,43,Bot,active_std,0.290939,0.290939
+B,43,Bot,active_max,0.087813,1.50328e-06
+B,43,Bot,active_min,0.0344316,0
+B,43,Bot,idle_mean,0.000519375,0.000501356
+B,43,Bot,idle_std,0.0454976,0.0454972
+B,43,Bot,idle_max,0.000839311,0.0810219
+B,43,Bot,idle_min,0.000302445,0
+B,43,PortScan,flow_duration,0.589035,0.58903
+B,43,PortScan,flow_bytes_s,0.669735,0.669735
+B,43,PortScan,flow_packets_s,0.722806,0.722805
+B,43,PortScan,down_up_ratio,0.491617,0.793422
+B,43,PortScan,average_packet_size,0.560521,0.560521
+B,43,PortScan,total_fwd_packets,0.580955,0.615237
+B,43,PortScan,total_length_of_fwd_packets,0.834264,0.797908
+B,43,PortScan,fwd_packet_length_max,0.622949,0.639589
+B,43,PortScan,fwd_packet_length_min,0.832596,0.784838
+B,43,PortScan,fwd_packet_length_mean,0.799838,0.797085
+B,43,PortScan,fwd_packet_length_std,1,1
+B,43,PortScan,fwd_header_length,1.30532,1.30581
+B,43,PortScan,fwd_packets_s,0.683798,0.683798
+B,43,PortScan,avg_fwd_segment_size,0.820924,0.820924
+B,43,PortScan,subflow_fwd_bytes,0.850617,0.885239
+B,43,PortScan,init_win_bytes_forward,0.630179,0.630155
+B,43,PortScan,act_data_pkt_fwd,0.697064,0.781923
+B,43,PortScan,min_seg_size_forward,0.984432,0.98559
+B,43,PortScan,total_backward_packets,0.99724,1.29918
+B,43,PortScan,total_length_of_bwd_packets,0.450281,0.531148
+B,43,PortScan,bwd_packet_length_max,0.406966,0.568209
+B,43,PortScan,bwd_packet_length_min,0.972623,0.753618
+B,43,PortScan,bwd_packet_length_mean,0.509621,0.611952
+B,43,PortScan,bwd_packet_length_std,0.273677,0.275197
+B,43,PortScan,bwd_header_length,0.921936,0.922276
+B,43,PortScan,bwd_packets_s,0.726228,0.726228
+B,43,PortScan,avg_bwd_segment_size,0.50958,0.50958
+B,43,PortScan,subflow_bwd_bytes,0.531592,0.567169
+B,43,PortScan,init_win_bytes_backward,0.458227,0.458537
+B,43,PortScan,min_packet_length,0.761954,0.873406
+B,43,PortScan,max_packet_length,0.501137,0.504494
+B,43,PortScan,packet_length_mean,0.518108,0.518109
+B,43,PortScan,packet_length_std,0.482544,0.482544
+B,43,PortScan,packet_length_variance,0.54959,0.47979
+B,43,PortScan,flow_iat_mean,0.565141,0.565141
+B,43,PortScan,flow_iat_std,0.493049,0.493049
+B,43,PortScan,flow_iat_max,0.619569,0.602788
+B,43,PortScan,flow_iat_min,0.795664,0.780128
+B,43,PortScan,fwd_iat_total,0.697865,0.698883
+B,43,PortScan,fwd_iat_mean,0.649582,0.649582
+B,43,PortScan,fwd_iat_std,0.595979,0.595979
+B,43,PortScan,fwd_iat_max,0.698217,0.685311
+B,43,PortScan,fwd_iat_min,0.445808,0.448498
+B,43,PortScan,bwd_iat_total,0.474387,0.527451
+B,43,PortScan,bwd_iat_mean,0.516617,0.516617
+B,43,PortScan,bwd_iat_std,0.902273,0.902273
+B,43,PortScan,bwd_iat_max,0.541819,0.526481
+B,43,PortScan,bwd_iat_min,0.412789,0.398705
+B,43,PortScan,fwd_psh_flags,,
+B,43,PortScan,fwd_urg_flags,,
+B,43,PortScan,fin_flag_count,,
+B,43,PortScan,rst_flag_count,,
+B,43,PortScan,psh_flag_count,0.975013,1.24423
+B,43,PortScan,ack_flag_count,0.842442,1.05158
+B,43,PortScan,urg_flag_count,0.748243,0.42643
+B,43,PortScan,active_mean,0.00274207,0.0027402
+B,43,PortScan,active_std,,
+B,43,PortScan,active_max,0.00342058,3.56575e-07
+B,43,PortScan,active_min,0.000695684,0
+B,43,PortScan,idle_mean,2.85681e-06,2.76282e-06
+B,43,PortScan,idle_std,,
+B,43,PortScan,idle_max,5.21429e-06,0.049921
+B,43,PortScan,idle_min,1.81529e-06,0
+B,43,DoS Slowhttptest,flow_duration,0.324183,0.324183
+B,43,DoS Slowhttptest,flow_bytes_s,0.502524,0.502524
+B,43,DoS Slowhttptest,flow_packets_s,0.121071,0.121071
+B,43,DoS Slowhttptest,down_up_ratio,0.0739604,0
+B,43,DoS Slowhttptest,average_packet_size,0.837678,0.837678
+B,43,DoS Slowhttptest,total_fwd_packets,0.927981,0.934611
+B,43,DoS Slowhttptest,total_length_of_fwd_packets,0.86628,0.863887
+B,43,DoS Slowhttptest,fwd_packet_length_max,0.832707,0.803875
+B,43,DoS Slowhttptest,fwd_packet_length_min,0.0568577,0.0470339
+B,43,DoS Slowhttptest,fwd_packet_length_mean,0.833065,0.83557
+B,43,DoS Slowhttptest,fwd_packet_length_std,0.880867,0.880867
+B,43,DoS Slowhttptest,fwd_header_length,1.20016,1.20013
+B,43,DoS Slowhttptest,fwd_packets_s,0.245252,0.245252
+B,43,DoS Slowhttptest,avg_fwd_segment_size,0.858984,0.858984
+B,43,DoS Slowhttptest,subflow_fwd_bytes,0.884017,0.898514
+B,43,DoS Slowhttptest,init_win_bytes_forward,0.611972,0.612
+B,43,DoS Slowhttptest,act_data_pkt_fwd,0.914902,0.946885
+B,43,DoS Slowhttptest,min_seg_size_forward,2.53926,2.5423
+B,43,DoS Slowhttptest,total_backward_packets,0.796914,0.884109
+B,43,DoS Slowhttptest,total_length_of_bwd_packets,0.474175,0.513171
+B,43,DoS Slowhttptest,bwd_packet_length_max,0.444887,0.435511
+B,43,DoS Slowhttptest,bwd_packet_length_min,0.166595,0.0803118
+B,43,DoS Slowhttptest,bwd_packet_length_mean,0.423914,0.428671
+B,43,DoS Slowhttptest,bwd_packet_length_std,0.465106,0.465143
+B,43,DoS Slowhttptest,bwd_header_length,0.539924,0.541537
+B,43,DoS Slowhttptest,bwd_packets_s,0.0660648,0.0660648
+B,43,DoS Slowhttptest,avg_bwd_segment_size,0.484885,0.484884
+B,43,DoS Slowhttptest,subflow_bwd_bytes,0.571966,0.587016
+B,43,DoS Slowhttptest,init_win_bytes_backward,0.273495,0.271306
+B,43,DoS Slowhttptest,min_packet_length,0.0201485,0
+B,43,DoS Slowhttptest,max_packet_length,0.882204,0.835867
+B,43,DoS Slowhttptest,packet_length_mean,0.888999,0.888999
+B,43,DoS Slowhttptest,packet_length_std,0.863573,0.863574
+B,43,DoS Slowhttptest,packet_length_variance,0.92776,0.881432
+B,43,DoS Slowhttptest,flow_iat_mean,0.558899,0.558899
+B,43,DoS Slowhttptest,flow_iat_std,0.411853,0.411853
+B,43,DoS Slowhttptest,flow_iat_max,0.4433,0.413785
+B,43,DoS Slowhttptest,flow_iat_min,0.707443,0.698905
+B,43,DoS Slowhttptest,fwd_iat_total,0.274831,0.225528
+B,43,DoS Slowhttptest,fwd_iat_mean,0.369176,0.369176
+B,43,DoS Slowhttptest,fwd_iat_std,0.433382,0.433381
+B,43,DoS Slowhttptest,fwd_iat_max,0.267485,0.2577
+B,43,DoS Slowhttptest,fwd_iat_min,0.783073,0.766008
+B,43,DoS Slowhttptest,bwd_iat_total,0.875597,0.863887
+B,43,DoS Slowhttptest,bwd_iat_mean,0.897238,0.897238
+B,43,DoS Slowhttptest,bwd_iat_std,0.840547,0.840547
+B,43,DoS Slowhttptest,bwd_iat_max,0.874317,0.856482
+B,43,DoS Slowhttptest,bwd_iat_min,1.37194,1.36521
+B,43,DoS Slowhttptest,fwd_psh_flags,0.436868,0.537914
+B,43,DoS Slowhttptest,fwd_urg_flags,,
+B,43,DoS Slowhttptest,fin_flag_count,,
+B,43,DoS Slowhttptest,rst_flag_count,,
+B,43,DoS Slowhttptest,psh_flag_count,0.504591,0.652116
+B,43,DoS Slowhttptest,ack_flag_count,0.466386,0.5995
+B,43,DoS Slowhttptest,urg_flag_count,0.00029523,0
+B,43,DoS Slowhttptest,active_mean,0.753485,0.753485
+B,43,DoS Slowhttptest,active_std,1.55025,1.55025
+B,43,DoS Slowhttptest,active_max,0.769128,0.74437
+B,43,DoS Slowhttptest,active_min,0.635983,0.673739
+B,43,DoS Slowhttptest,idle_mean,0.785552,0.785552
+B,43,DoS Slowhttptest,idle_std,0.702981,0.702981
+B,43,DoS Slowhttptest,idle_max,0.763057,0.742029
+B,43,DoS Slowhttptest,idle_min,0.831875,0.845656
+B_recon,43,Bot,flow_duration,1.33983,1.34006
+B_recon,43,Bot,flow_bytes_s,1.19991,1.19991
+B_recon,43,Bot,flow_packets_s,1.20381,1.20381
+B_recon,43,Bot,down_up_ratio,0.791424,1.22395
+B_recon,43,Bot,average_packet_size,0.626928,0.626928
+B_recon,43,Bot,total_fwd_packets,0.818205,0.826443
+B_recon,43,Bot,total_length_of_fwd_packets,0.546852,0.548187
+B_recon,43,Bot,fwd_packet_length_max,0.582864,0.566735
+B_recon,43,Bot,fwd_packet_length_min,0.501706,0.576593
+B_recon,43,Bot,fwd_packet_length_mean,0.54278,0.543603
+B_recon,43,Bot,fwd_packet_length_std,0.596342,0.596342
+B_recon,43,Bot,fwd_header_length,1.19188,1.19163
+B_recon,43,Bot,fwd_packets_s,1.23033,1.23032
+B_recon,43,Bot,avg_fwd_segment_size,0.50901,0.50901
+B_recon,43,Bot,subflow_fwd_bytes,0.607824,0.608531
+B_recon,43,Bot,init_win_bytes_forward,1.17399,1.17395
+B_recon,43,Bot,act_data_pkt_fwd,0.836897,0.819462
+B_recon,43,Bot,min_seg_size_forward,2.75502,2.75899
+B_recon,43,Bot,total_backward_packets,1.16001,1.18136
+B_recon,43,Bot,total_length_of_bwd_packets,1.31273,1.3306
+B_recon,43,Bot,bwd_packet_length_max,0.990046,1.11473
+B_recon,43,Bot,bwd_packet_length_min,0.84332,0.752182
+B_recon,43,Bot,bwd_packet_length_mean,1.11107,1.23258
+B_recon,43,Bot,bwd_packet_length_std,0.799269,0.801853
+B_recon,43,Bot,bwd_header_length,1.15675,1.1572
+B_recon,43,Bot,bwd_packets_s,1.21102,1.21102
+B_recon,43,Bot,avg_bwd_segment_size,1.13325,1.13325
+B_recon,43,Bot,subflow_bwd_bytes,1.45846,1.46708
+B_recon,43,Bot,init_win_bytes_backward,0.814923,0.817396
+B_recon,43,Bot,min_packet_length,0.570518,0.628984
+B_recon,43,Bot,max_packet_length,0.668998,0.634692
+B_recon,43,Bot,packet_length_mean,0.626102,0.626102
+B_recon,43,Bot,packet_length_std,0.635592,0.635592
+B_recon,43,Bot,packet_length_variance,0.667743,0.667743
+B_recon,43,Bot,flow_iat_mean,1.17482,1.17482
+B_recon,43,Bot,flow_iat_std,0.930108,0.930108
+B_recon,43,Bot,flow_iat_max,1.06418,1.05965
+B_recon,43,Bot,flow_iat_min,0.58635,0.589195
+B_recon,43,Bot,fwd_iat_total,1.02726,0.964937
+B_recon,43,Bot,fwd_iat_mean,0.899394,0.899394
+B_recon,43,Bot,fwd_iat_std,0.898629,0.898629
+B_recon,43,Bot,fwd_iat_max,0.924698,0.898646
+B_recon,43,Bot,fwd_iat_min,0.543184,0.550119
+B_recon,43,Bot,bwd_iat_total,1.10435,1.05395
+B_recon,43,Bot,bwd_iat_mean,0.961852,0.961851
+B_recon,43,Bot,bwd_iat_std,0.969916,0.969916
+B_recon,43,Bot,bwd_iat_max,1.02792,0.991979
+B_recon,43,Bot,bwd_iat_min,0.496019,0.507609
+B_recon,43,Bot,fwd_psh_flags,,
+B_recon,43,Bot,fwd_urg_flags,,
+B_recon,43,Bot,fin_flag_count,,
+B_recon,43,Bot,rst_flag_count,,
+B_recon,43,Bot,psh_flag_count,0.918663,1.05866
+B_recon,43,Bot,ack_flag_count,0.808982,0.952254
+B_recon,43,Bot,urg_flag_count,0.830715,1.01749
+B_recon,43,Bot,active_mean,0.165186,0.165186
+B_recon,43,Bot,active_std,0.201563,0.201563
+B_recon,43,Bot,active_max,0.159288,0.0309783
+B_recon,43,Bot,active_min,0.0842342,0
+B_recon,43,Bot,idle_mean,0.00400589,0.00399744
+B_recon,43,Bot,idle_std,0.177232,0.177232
+B_recon,43,Bot,idle_max,0.00604091,1.08204e-06
+B_recon,43,Bot,idle_min,0.00301829,0
+B_recon,43,PortScan,flow_duration,0.641497,0.641498
+B_recon,43,PortScan,flow_bytes_s,0.665151,0.665151
+B_recon,43,PortScan,flow_packets_s,0.692446,0.692446
+B_recon,43,PortScan,down_up_ratio,0.467304,0.703461
+B_recon,43,PortScan,average_packet_size,0.440396,0.440396
+B_recon,43,PortScan,total_fwd_packets,0.53914,0.557833
+B_recon,43,PortScan,total_length_of_fwd_packets,0.747204,0.793417
+B_recon,43,PortScan,fwd_packet_length_max,0.701283,0.73966
+B_recon,43,PortScan,fwd_packet_length_min,0.762002,0.776566
+B_recon,43,PortScan,fwd_packet_length_mean,0.731919,0.772011
+B_recon,43,PortScan,fwd_packet_length_std,0.846347,0.846347
+B_recon,43,PortScan,fwd_header_length,1.0475,1.04751
+B_recon,43,PortScan,fwd_packets_s,0.685834,0.685834
+B_recon,43,PortScan,avg_fwd_segment_size,0.722397,0.722396
+B_recon,43,PortScan,subflow_fwd_bytes,0.779496,0.819696
+B_recon,43,PortScan,init_win_bytes_forward,0.583195,0.583204
+B_recon,43,PortScan,act_data_pkt_fwd,0.611239,0.700637
+B_recon,43,PortScan,min_seg_size_forward,0.781787,0.781972
+B_recon,43,PortScan,total_backward_packets,1.04029,1.14114
+B_recon,43,PortScan,total_length_of_bwd_packets,0.476314,0.503638
+B_recon,43,PortScan,bwd_packet_length_max,0.348929,0.492475
+B_recon,43,PortScan,bwd_packet_length_min,0.944394,0.771956
+B_recon,43,PortScan,bwd_packet_length_mean,0.440244,0.53295
+B_recon,43,PortScan,bwd_packet_length_std,0.279157,0.279524
+B_recon,43,PortScan,bwd_header_length,0.895631,0.896745
+B_recon,43,PortScan,bwd_packets_s,0.723179,0.723179
+B_recon,43,PortScan,avg_bwd_segment_size,0.432072,0.432072
+B_recon,43,PortScan,subflow_bwd_bytes,0.343797,0.391862
+B_recon,43,PortScan,init_win_bytes_backward,0.384558,0.384515
+B_recon,43,PortScan,min_packet_length,0.760031,0.823599
+B_recon,43,PortScan,max_packet_length,0.481544,0.453297
+B_recon,43,PortScan,packet_length_mean,0.37448,0.37448
+B_recon,43,PortScan,packet_length_std,0.422918,0.422918
+B_recon,43,PortScan,packet_length_variance,0.426519,0.426519
+B_recon,43,PortScan,flow_iat_mean,0.612288,0.612288
+B_recon,43,PortScan,flow_iat_std,0.52609,0.52609
+B_recon,43,PortScan,flow_iat_max,0.628898,0.619046
+B_recon,43,PortScan,flow_iat_min,0.994693,0.991324
+B_recon,43,PortScan,fwd_iat_total,0.689612,0.678664
+B_recon,43,PortScan,fwd_iat_mean,0.64333,0.643331
+B_recon,43,PortScan,fwd_iat_std,0.617114,0.617114
+B_recon,43,PortScan,fwd_iat_max,0.671931,0.661152
+B_recon,43,PortScan,fwd_iat_min,0.429947,0.434128
+B_recon,43,PortScan,bwd_iat_total,0.481563,0.515246
+B_recon,43,PortScan,bwd_iat_mean,0.496469,0.49647
+B_recon,43,PortScan,bwd_iat_std,0.888049,0.888049
+B_recon,43,PortScan,bwd_iat_max,0.530623,0.512864
+B_recon,43,PortScan,bwd_iat_min,0.364234,0.360125
+B_recon,43,PortScan,fwd_psh_flags,,
+B_recon,43,PortScan,fwd_urg_flags,,
+B_recon,43,PortScan,fin_flag_count,,
+B_recon,43,PortScan,rst_flag_count,,
+B_recon,43,PortScan,psh_flag_count,0.947909,1.13488
+B_recon,43,PortScan,ack_flag_count,0.754547,0.824298
+B_recon,43,PortScan,urg_flag_count,0.859574,0.602882
+B_recon,43,PortScan,active_mean,0.00599829,0.00599698
+B_recon,43,PortScan,active_std,,
+B_recon,43,PortScan,active_max,0.00786473,3.56575e-07
+B_recon,43,PortScan,active_min,0.00106105,0
+B_recon,43,PortScan,idle_mean,2.57823e-05,2.5045e-05
+B_recon,43,PortScan,idle_std,,
+B_recon,43,PortScan,idle_max,9.36749e-05,8.49174e-08
+B_recon,43,PortScan,idle_min,2.33256e-05,0
+B_recon,43,DoS Slowhttptest,flow_duration,0.405983,0.405983
+B_recon,43,DoS Slowhttptest,flow_bytes_s,0.430397,0.430397
+B_recon,43,DoS Slowhttptest,flow_packets_s,0.136983,0.136983
+B_recon,43,DoS Slowhttptest,down_up_ratio,0.100253,0
+B_recon,43,DoS Slowhttptest,average_packet_size,0.805058,0.805057
+B_recon,43,DoS Slowhttptest,total_fwd_packets,1.45627,1.46349
+B_recon,43,DoS Slowhttptest,total_length_of_fwd_packets,0.970358,0.983331
+B_recon,43,DoS Slowhttptest,fwd_packet_length_max,0.90038,0.899617
+B_recon,43,DoS Slowhttptest,fwd_packet_length_min,0.172588,0.167616
+B_recon,43,DoS Slowhttptest,fwd_packet_length_mean,0.876238,0.881522
+B_recon,43,DoS Slowhttptest,fwd_packet_length_std,0.917962,0.917961
+B_recon,43,DoS Slowhttptest,fwd_header_length,1.30725,1.30733
+B_recon,43,DoS Slowhttptest,fwd_packets_s,0.338095,0.338095
+B_recon,43,DoS Slowhttptest,avg_fwd_segment_size,0.898634,0.898633
+B_recon,43,DoS Slowhttptest,subflow_fwd_bytes,1.00398,1.01724
+B_recon,43,DoS Slowhttptest,init_win_bytes_forward,0.462575,0.462576
+B_recon,43,DoS Slowhttptest,act_data_pkt_fwd,1.04653,1.06076
+B_recon,43,DoS Slowhttptest,min_seg_size_forward,2.68406,2.68477
+B_recon,43,DoS Slowhttptest,total_backward_packets,0.596822,0.779786
+B_recon,43,DoS Slowhttptest,total_length_of_bwd_packets,0.378743,0.381897
+B_recon,43,DoS Slowhttptest,bwd_packet_length_max,0.416013,0.359052
+B_recon,43,DoS Slowhttptest,bwd_packet_length_min,0.869055,0.285129
+B_recon,43,DoS Slowhttptest,bwd_packet_length_mean,0.326913,0.331281
+B_recon,43,DoS Slowhttptest,bwd_packet_length_std,0.374982,0.374967
+B_recon,43,DoS Slowhttptest,bwd_header_length,0.636161,0.635372
+B_recon,43,DoS Slowhttptest,bwd_packets_s,0.0923732,0.0923733
+B_recon,43,DoS Slowhttptest,avg_bwd_segment_size,0.373203,0.373203
+B_recon,43,DoS Slowhttptest,subflow_bwd_bytes,0.491528,0.508669
+B_recon,43,DoS Slowhttptest,init_win_bytes_backward,0.40586,0.404746
+B_recon,43,DoS Slowhttptest,min_packet_length,0.189306,0.155775
+B_recon,43,DoS Slowhttptest,max_packet_length,0.866207,0.854266
+B_recon,43,DoS Slowhttptest,packet_length_mean,0.887058,0.887059
+B_recon,43,DoS Slowhttptest,packet_length_std,0.900908,0.900908
+B_recon,43,DoS Slowhttptest,packet_length_variance,0.926712,0.926712
+B_recon,43,DoS Slowhttptest,flow_iat_mean,0.628793,0.628793
+B_recon,43,DoS Slowhttptest,flow_iat_std,0.425088,0.425088
+B_recon,43,DoS Slowhttptest,flow_iat_max,0.457719,0.427594
+B_recon,43,DoS Slowhttptest,flow_iat_min,0.786865,0.779672
+B_recon,43,DoS Slowhttptest,fwd_iat_total,0.232422,0.189697
+B_recon,43,DoS Slowhttptest,fwd_iat_mean,0.358091,0.358091
+B_recon,43,DoS Slowhttptest,fwd_iat_std,0.34823,0.348231
+B_recon,43,DoS Slowhttptest,fwd_iat_max,0.221479,0.217399
+B_recon,43,DoS Slowhttptest,fwd_iat_min,0.803785,0.798661
+B_recon,43,DoS Slowhttptest,bwd_iat_total,0.878668,0.871826
+B_recon,43,DoS Slowhttptest,bwd_iat_mean,0.902386,0.902386
+B_recon,43,DoS Slowhttptest,bwd_iat_std,0.85695,0.856949
+B_recon,43,DoS Slowhttptest,bwd_iat_max,0.882167,0.865462
+B_recon,43,DoS Slowhttptest,bwd_iat_min,1.27722,1.28092
+B_recon,43,DoS Slowhttptest,fwd_psh_flags,0.252986,0.258203
+B_recon,43,DoS Slowhttptest,fwd_urg_flags,,
+B_recon,43,DoS Slowhttptest,fin_flag_count,,
+B_recon,43,DoS Slowhttptest,rst_flag_count,,
+B_recon,43,DoS Slowhttptest,psh_flag_count,0.334419,0.397902
+B_recon,43,DoS Slowhttptest,ack_flag_count,0.239076,0.274814
+B_recon,43,DoS Slowhttptest,urg_flag_count,0.002049,0
+B_recon,43,DoS Slowhttptest,active_mean,0.583247,0.583247
+B_recon,43,DoS Slowhttptest,active_std,1.44213,1.44212
+B_recon,43,DoS Slowhttptest,active_max,0.603169,0.570298
+B_recon,43,DoS Slowhttptest,active_min,0.582961,0.584464
+B_recon,43,DoS Slowhttptest,idle_mean,0.733609,0.733609
+B_recon,43,DoS Slowhttptest,idle_std,0.557934,0.557934
+B_recon,43,DoS Slowhttptest,idle_max,0.663132,0.653229
+B_recon,43,DoS Slowhttptest,idle_min,0.776877,0.795129
+C_aux_l0p1,43,Bot,flow_duration,1.08596,1.08598
+C_aux_l0p1,43,Bot,flow_bytes_s,1.30034,1.30034
+C_aux_l0p1,43,Bot,flow_packets_s,1.03121,1.03121
+C_aux_l0p1,43,Bot,down_up_ratio,0.572784,1.11219
+C_aux_l0p1,43,Bot,average_packet_size,0.561252,0.561252
+C_aux_l0p1,43,Bot,total_fwd_packets,0.765792,0.775246
+C_aux_l0p1,43,Bot,total_length_of_fwd_packets,0.442829,0.399723
+C_aux_l0p1,43,Bot,fwd_packet_length_max,0.446795,0.40091
+C_aux_l0p1,43,Bot,fwd_packet_length_min,0.775695,0.882131
+C_aux_l0p1,43,Bot,fwd_packet_length_mean,0.366862,0.367152
+C_aux_l0p1,43,Bot,fwd_packet_length_std,0.480337,0.480337
+C_aux_l0p1,43,Bot,fwd_header_length,0.8552,0.855086
+C_aux_l0p1,43,Bot,fwd_packets_s,1.10244,1.10244
+C_aux_l0p1,43,Bot,avg_fwd_segment_size,0.459066,0.459066
+C_aux_l0p1,43,Bot,subflow_fwd_bytes,0.451634,0.451918
+C_aux_l0p1,43,Bot,init_win_bytes_forward,1.03249,1.03253
+C_aux_l0p1,43,Bot,act_data_pkt_fwd,0.790524,0.775098
+C_aux_l0p1,43,Bot,min_seg_size_forward,3.32013,3.32221
+C_aux_l0p1,43,Bot,total_backward_packets,0.832187,0.839824
+C_aux_l0p1,43,Bot,total_length_of_bwd_packets,1.10798,1.00514
+C_aux_l0p1,43,Bot,bwd_packet_length_max,0.962439,0.896973
+C_aux_l0p1,43,Bot,bwd_packet_length_min,1.12936,0.98757
+C_aux_l0p1,43,Bot,bwd_packet_length_mean,0.957266,0.952059
+C_aux_l0p1,43,Bot,bwd_packet_length_std,0.731642,0.731651
+C_aux_l0p1,43,Bot,bwd_header_length,1.054,1.0538
+C_aux_l0p1,43,Bot,bwd_packets_s,1.06568,1.06568
+C_aux_l0p1,43,Bot,avg_bwd_segment_size,1.06063,1.06063
+C_aux_l0p1,43,Bot,subflow_bwd_bytes,1.13199,1.13481
+C_aux_l0p1,43,Bot,init_win_bytes_backward,0.810299,0.812594
+C_aux_l0p1,43,Bot,min_packet_length,0.808141,0.862015
+C_aux_l0p1,43,Bot,max_packet_length,0.541324,0.461398
+C_aux_l0p1,43,Bot,packet_length_mean,0.571346,0.571346
+C_aux_l0p1,43,Bot,packet_length_std,0.483325,0.483325
+C_aux_l0p1,43,Bot,packet_length_variance,0.521411,0.505026
+C_aux_l0p1,43,Bot,flow_iat_mean,1.04089,1.04089
+C_aux_l0p1,43,Bot,flow_iat_std,0.840102,0.840101
+C_aux_l0p1,43,Bot,flow_iat_max,0.946564,0.939606
+C_aux_l0p1,43,Bot,flow_iat_min,0.797836,0.69505
+C_aux_l0p1,43,Bot,fwd_iat_total,0.81451,0.800267
+C_aux_l0p1,43,Bot,fwd_iat_mean,0.788886,0.788885
+C_aux_l0p1,43,Bot,fwd_iat_std,0.894395,0.894395
+C_aux_l0p1,43,Bot,fwd_iat_max,0.823812,0.798521
+C_aux_l0p1,43,Bot,fwd_iat_min,0.449667,0.470123
+C_aux_l0p1,43,Bot,bwd_iat_total,0.946883,0.906548
+C_aux_l0p1,43,Bot,bwd_iat_mean,0.785049,0.785048
+C_aux_l0p1,43,Bot,bwd_iat_std,0.848896,0.848896
+C_aux_l0p1,43,Bot,bwd_iat_max,0.89663,0.843377
+C_aux_l0p1,43,Bot,bwd_iat_min,0.47201,0.477466
+C_aux_l0p1,43,Bot,fwd_psh_flags,,
+C_aux_l0p1,43,Bot,fwd_urg_flags,,
+C_aux_l0p1,43,Bot,fin_flag_count,,
+C_aux_l0p1,43,Bot,rst_flag_count,,
+C_aux_l0p1,43,Bot,psh_flag_count,0.839245,1.01893
+C_aux_l0p1,43,Bot,ack_flag_count,0.649333,0.760427
+C_aux_l0p1,43,Bot,urg_flag_count,0.664755,0.906316
+C_aux_l0p1,43,Bot,active_mean,0.0214805,0.0214794
+C_aux_l0p1,43,Bot,active_std,0.181749,0.181749
+C_aux_l0p1,43,Bot,active_max,0.0298298,1.50328e-06
+C_aux_l0p1,43,Bot,active_min,0.0130776,0
+C_aux_l0p1,43,Bot,idle_mean,0.000487401,0.000430492
+C_aux_l0p1,43,Bot,idle_std,0.0956356,0.0956354
+C_aux_l0p1,43,Bot,idle_max,0.000793828,1.08204e-06
+C_aux_l0p1,43,Bot,idle_min,0.0004258,0
+C_aux_l0p1,43,PortScan,flow_duration,0.380329,0.380328
+C_aux_l0p1,43,PortScan,flow_bytes_s,0.682438,0.682438
+C_aux_l0p1,43,PortScan,flow_packets_s,0.607474,0.607475
+C_aux_l0p1,43,PortScan,down_up_ratio,0.168699,0.0955938
+C_aux_l0p1,43,PortScan,average_packet_size,0.735316,0.735317
+C_aux_l0p1,43,PortScan,total_fwd_packets,0.358294,0.541609
+C_aux_l0p1,43,PortScan,total_length_of_fwd_packets,0.673282,0.655708
+C_aux_l0p1,43,PortScan,fwd_packet_length_max,0.556556,0.564439
+C_aux_l0p1,43,PortScan,fwd_packet_length_min,0.753928,0.864459
+C_aux_l0p1,43,PortScan,fwd_packet_length_mean,0.734812,0.712182
+C_aux_l0p1,43,PortScan,fwd_packet_length_std,0.959266,0.959265
+C_aux_l0p1,43,PortScan,fwd_header_length,1.2272,1.22685
+C_aux_l0p1,43,PortScan,fwd_packets_s,0.567542,0.567542
+C_aux_l0p1,43,PortScan,avg_fwd_segment_size,0.831266,0.831266
+C_aux_l0p1,43,PortScan,subflow_fwd_bytes,0.677053,0.688499
+C_aux_l0p1,43,PortScan,init_win_bytes_forward,0.567065,0.567055
+C_aux_l0p1,43,PortScan,act_data_pkt_fwd,0.689624,0.8414
+C_aux_l0p1,43,PortScan,min_seg_size_forward,1.01652,1.01792
+C_aux_l0p1,43,PortScan,total_backward_packets,1.10905,1.40245
+C_aux_l0p1,43,PortScan,total_length_of_bwd_packets,0.552276,0.648647
+C_aux_l0p1,43,PortScan,bwd_packet_length_max,0.523397,0.63162
+C_aux_l0p1,43,PortScan,bwd_packet_length_min,0.709666,0.694529
+C_aux_l0p1,43,PortScan,bwd_packet_length_mean,0.582596,0.685842
+C_aux_l0p1,43,PortScan,bwd_packet_length_std,0.282179,0.283193
+C_aux_l0p1,43,PortScan,bwd_header_length,1.19956,1.20138
+C_aux_l0p1,43,PortScan,bwd_packets_s,0.687256,0.687255
+C_aux_l0p1,43,PortScan,avg_bwd_segment_size,0.637629,0.637629
+C_aux_l0p1,43,PortScan,subflow_bwd_bytes,0.437036,0.46862
+C_aux_l0p1,43,PortScan,init_win_bytes_backward,0.270259,0.270274
+C_aux_l0p1,43,PortScan,min_packet_length,0.401815,0.605075
+C_aux_l0p1,43,PortScan,max_packet_length,0.653726,0.601536
+C_aux_l0p1,43,PortScan,packet_length_mean,0.556463,0.556462
+C_aux_l0p1,43,PortScan,packet_length_std,0.652746,0.652746
+C_aux_l0p1,43,PortScan,packet_length_variance,0.685856,0.687313
+C_aux_l0p1,43,PortScan,flow_iat_mean,0.465815,0.465815
+C_aux_l0p1,43,PortScan,flow_iat_std,0.419758,0.419758
+C_aux_l0p1,43,PortScan,flow_iat_max,0.512097,0.496744
+C_aux_l0p1,43,PortScan,flow_iat_min,0.9038,0.807326
+C_aux_l0p1,43,PortScan,fwd_iat_total,0.502613,0.521829
+C_aux_l0p1,43,PortScan,fwd_iat_mean,0.483618,0.483618
+C_aux_l0p1,43,PortScan,fwd_iat_std,0.493956,0.493956
+C_aux_l0p1,43,PortScan,fwd_iat_max,0.541753,0.525647
+C_aux_l0p1,43,PortScan,fwd_iat_min,0.308679,0.313958
+C_aux_l0p1,43,PortScan,bwd_iat_total,0.376594,0.420933
+C_aux_l0p1,43,PortScan,bwd_iat_mean,0.410759,0.410759
+C_aux_l0p1,43,PortScan,bwd_iat_std,0.73539,0.73539
+C_aux_l0p1,43,PortScan,bwd_iat_max,0.431238,0.419248
+C_aux_l0p1,43,PortScan,bwd_iat_min,0.423824,0.386434
+C_aux_l0p1,43,PortScan,fwd_psh_flags,,
+C_aux_l0p1,43,PortScan,fwd_urg_flags,,
+C_aux_l0p1,43,PortScan,fin_flag_count,,
+C_aux_l0p1,43,PortScan,rst_flag_count,,
+C_aux_l0p1,43,PortScan,psh_flag_count,0.721394,0.802014
+C_aux_l0p1,43,PortScan,ack_flag_count,0.716204,0.818207
+C_aux_l0p1,43,PortScan,urg_flag_count,0.468616,0
+C_aux_l0p1,43,PortScan,active_mean,0.00108909,0.00108368
+C_aux_l0p1,43,PortScan,active_std,,
+C_aux_l0p1,43,PortScan,active_max,0.00144075,3.56575e-07
+C_aux_l0p1,43,PortScan,active_min,0.000873879,0
+C_aux_l0p1,43,PortScan,idle_mean,8.81113e-06,8.02806e-06
+C_aux_l0p1,43,PortScan,idle_std,,
+C_aux_l0p1,43,PortScan,idle_max,1.20938e-05,8.49174e-08
+C_aux_l0p1,43,PortScan,idle_min,8.98282e-06,0
+C_aux_l0p1,43,DoS Slowhttptest,flow_duration,0.305212,0.305212
+C_aux_l0p1,43,DoS Slowhttptest,flow_bytes_s,0.442145,0.442145
+C_aux_l0p1,43,DoS Slowhttptest,flow_packets_s,0.140365,0.140365
+C_aux_l0p1,43,DoS Slowhttptest,down_up_ratio,0.109758,0.0282349
+C_aux_l0p1,43,DoS Slowhttptest,average_packet_size,0.946297,0.946297
+C_aux_l0p1,43,DoS Slowhttptest,total_fwd_packets,1.1749,1.18025
+C_aux_l0p1,43,DoS Slowhttptest,total_length_of_fwd_packets,0.723327,0.732625
+C_aux_l0p1,43,DoS Slowhttptest,fwd_packet_length_max,0.751747,0.698203
+C_aux_l0p1,43,DoS Slowhttptest,fwd_packet_length_min,0.0730371,0.0288611
+C_aux_l0p1,43,DoS Slowhttptest,fwd_packet_length_mean,0.658355,0.65569
+C_aux_l0p1,43,DoS Slowhttptest,fwd_packet_length_std,0.759851,0.759851
+C_aux_l0p1,43,DoS Slowhttptest,fwd_header_length,1.28119,1.28134
+C_aux_l0p1,43,DoS Slowhttptest,fwd_packets_s,0.21176,0.21176
+C_aux_l0p1,43,DoS Slowhttptest,avg_fwd_segment_size,0.631381,0.631381
+C_aux_l0p1,43,DoS Slowhttptest,subflow_fwd_bytes,0.679984,0.690368
+C_aux_l0p1,43,DoS Slowhttptest,init_win_bytes_forward,0.63818,0.638205
+C_aux_l0p1,43,DoS Slowhttptest,act_data_pkt_fwd,0.87382,0.900217
+C_aux_l0p1,43,DoS Slowhttptest,min_seg_size_forward,3.02733,3.03113
+C_aux_l0p1,43,DoS Slowhttptest,total_backward_packets,0.777614,0.934085
+C_aux_l0p1,43,DoS Slowhttptest,total_length_of_bwd_packets,0.598956,0.624242
+C_aux_l0p1,43,DoS Slowhttptest,bwd_packet_length_max,0.556395,0.544329
+C_aux_l0p1,43,DoS Slowhttptest,bwd_packet_length_min,0.0226331,0
+C_aux_l0p1,43,DoS Slowhttptest,bwd_packet_length_mean,0.549058,0.551292
+C_aux_l0p1,43,DoS Slowhttptest,bwd_packet_length_std,0.575667,0.576056
+C_aux_l0p1,43,DoS Slowhttptest,bwd_header_length,0.489851,0.495132
+C_aux_l0p1,43,DoS Slowhttptest,bwd_packets_s,0.0651341,0.0651341
+C_aux_l0p1,43,DoS Slowhttptest,avg_bwd_segment_size,0.715067,0.715067
+C_aux_l0p1,43,DoS Slowhttptest,subflow_bwd_bytes,0.576835,0.59503
+C_aux_l0p1,43,DoS Slowhttptest,init_win_bytes_backward,0.312098,0.311566
+C_aux_l0p1,43,DoS Slowhttptest,min_packet_length,0.0414252,0.00737823
+C_aux_l0p1,43,DoS Slowhttptest,max_packet_length,0.923707,0.851942
+C_aux_l0p1,43,DoS Slowhttptest,packet_length_mean,0.90551,0.905509
+C_aux_l0p1,43,DoS Slowhttptest,packet_length_std,0.92134,0.92134
+C_aux_l0p1,43,DoS Slowhttptest,packet_length_variance,0.972239,0.939063
+C_aux_l0p1,43,DoS Slowhttptest,flow_iat_mean,0.628995,0.628995
+C_aux_l0p1,43,DoS Slowhttptest,flow_iat_std,0.389064,0.389064
+C_aux_l0p1,43,DoS Slowhttptest,flow_iat_max,0.418469,0.395476
+C_aux_l0p1,43,DoS Slowhttptest,flow_iat_min,0.760725,0.754612
+C_aux_l0p1,43,DoS Slowhttptest,fwd_iat_total,0.295844,0.240938
+C_aux_l0p1,43,DoS Slowhttptest,fwd_iat_mean,0.383221,0.383222
+C_aux_l0p1,43,DoS Slowhttptest,fwd_iat_std,0.396515,0.396515
+C_aux_l0p1,43,DoS Slowhttptest,fwd_iat_max,0.274597,0.263617
+C_aux_l0p1,43,DoS Slowhttptest,fwd_iat_min,0.876342,0.845452
+C_aux_l0p1,43,DoS Slowhttptest,bwd_iat_total,0.797649,0.7953
+C_aux_l0p1,43,DoS Slowhttptest,bwd_iat_mean,0.824642,0.824642
+C_aux_l0p1,43,DoS Slowhttptest,bwd_iat_std,0.748494,0.748493
+C_aux_l0p1,43,DoS Slowhttptest,bwd_iat_max,0.781806,0.782112
+C_aux_l0p1,43,DoS Slowhttptest,bwd_iat_min,1.08441,1.09639
+C_aux_l0p1,43,DoS Slowhttptest,fwd_psh_flags,0.331186,0.337472
+C_aux_l0p1,43,DoS Slowhttptest,fwd_urg_flags,,
+C_aux_l0p1,43,DoS Slowhttptest,fin_flag_count,,
+C_aux_l0p1,43,DoS Slowhttptest,rst_flag_count,,
+C_aux_l0p1,43,DoS Slowhttptest,psh_flag_count,0.513731,0.699416
+C_aux_l0p1,43,DoS Slowhttptest,ack_flag_count,0.497846,0.667651
+C_aux_l0p1,43,DoS Slowhttptest,urg_flag_count,0.0022057,0
+C_aux_l0p1,43,DoS Slowhttptest,active_mean,0.700131,0.700131
+C_aux_l0p1,43,DoS Slowhttptest,active_std,1.24617,1.24618
+C_aux_l0p1,43,DoS Slowhttptest,active_max,0.670549,0.6523
+C_aux_l0p1,43,DoS Slowhttptest,active_min,0.611138,0.653941
+C_aux_l0p1,43,DoS Slowhttptest,idle_mean,0.721809,0.721809
+C_aux_l0p1,43,DoS Slowhttptest,idle_std,0.615235,0.615235
+C_aux_l0p1,43,DoS Slowhttptest,idle_max,0.691886,0.6697
+C_aux_l0p1,43,DoS Slowhttptest,idle_min,0.795045,0.80283
+C_aux_l1p0,43,Bot,flow_duration,0.89174,0.891744
+C_aux_l1p0,43,Bot,flow_bytes_s,1.10488,1.10488
+C_aux_l1p0,43,Bot,flow_packets_s,1.02916,1.02916
+C_aux_l1p0,43,Bot,down_up_ratio,0.360042,0.686372
+C_aux_l1p0,43,Bot,average_packet_size,0.900123,0.900123
+C_aux_l1p0,43,Bot,total_fwd_packets,0.860062,0.866897
+C_aux_l1p0,43,Bot,total_length_of_fwd_packets,0.638598,0.551226
+C_aux_l1p0,43,Bot,fwd_packet_length_max,0.521803,0.509219
+C_aux_l1p0,43,Bot,fwd_packet_length_min,1.39591,0.863705
+C_aux_l1p0,43,Bot,fwd_packet_length_mean,0.557737,0.559201
+C_aux_l1p0,43,Bot,fwd_packet_length_std,0.431694,0.431694
+C_aux_l1p0,43,Bot,fwd_header_length,1.24849,1.24848
+C_aux_l1p0,43,Bot,fwd_packets_s,0.895206,0.895206
+C_aux_l1p0,43,Bot,avg_fwd_segment_size,0.683463,0.683463
+C_aux_l1p0,43,Bot,subflow_fwd_bytes,0.663001,0.663205
+C_aux_l1p0,43,Bot,init_win_bytes_forward,0.709442,0.709442
+C_aux_l1p0,43,Bot,act_data_pkt_fwd,1.4296,0.901459
+C_aux_l1p0,43,Bot,min_seg_size_forward,4.86465,4.86869
+C_aux_l1p0,43,Bot,total_backward_packets,1.24859,1.25784
+C_aux_l1p0,43,Bot,total_length_of_bwd_packets,1.49336,1.5104
+C_aux_l1p0,43,Bot,bwd_packet_length_max,1.36542,1.26671
+C_aux_l1p0,43,Bot,bwd_packet_length_min,0.999249,0.785421
+C_aux_l1p0,43,Bot,bwd_packet_length_mean,1.44767,1.46352
+C_aux_l1p0,43,Bot,bwd_packet_length_std,0.97185,0.97649
+C_aux_l1p0,43,Bot,bwd_header_length,1.87446,1.87538
+C_aux_l1p0,43,Bot,bwd_packets_s,0.927535,0.927535
+C_aux_l1p0,43,Bot,avg_bwd_segment_size,1.37903,1.37903
+C_aux_l1p0,43,Bot,subflow_bwd_bytes,1.51742,1.51797
+C_aux_l1p0,43,Bot,init_win_bytes_backward,0.953459,0.95648
+C_aux_l1p0,43,Bot,min_packet_length,1.01891,0.637258
+C_aux_l1p0,43,Bot,max_packet_length,0.830794,0.768742
+C_aux_l1p0,43,Bot,packet_length_mean,1.08868,1.08868
+C_aux_l1p0,43,Bot,packet_length_std,0.873899,0.873899
+C_aux_l1p0,43,Bot,packet_length_variance,0.900247,0.904644
+C_aux_l1p0,43,Bot,flow_iat_mean,0.772556,0.772556
+C_aux_l1p0,43,Bot,flow_iat_std,0.82715,0.82715
+C_aux_l1p0,43,Bot,flow_iat_max,0.938291,0.861427
+C_aux_l1p0,43,Bot,flow_iat_min,0.770467,0.747762
+C_aux_l1p0,43,Bot,fwd_iat_total,0.689297,0.683033
+C_aux_l1p0,43,Bot,fwd_iat_mean,0.644566,0.644565
+C_aux_l1p0,43,Bot,fwd_iat_std,0.83306,0.833059
+C_aux_l1p0,43,Bot,fwd_iat_max,0.714748,0.693933
+C_aux_l1p0,43,Bot,fwd_iat_min,0.59669,0.518815
+C_aux_l1p0,43,Bot,bwd_iat_total,0.979188,0.972274
+C_aux_l1p0,43,Bot,bwd_iat_mean,0.960671,0.960671
+C_aux_l1p0,43,Bot,bwd_iat_std,0.980217,0.980217
+C_aux_l1p0,43,Bot,bwd_iat_max,1.03005,0.997435
+C_aux_l1p0,43,Bot,bwd_iat_min,0.733624,0.744965
+C_aux_l1p0,43,Bot,fwd_psh_flags,,
+C_aux_l1p0,43,Bot,fwd_urg_flags,,
+C_aux_l1p0,43,Bot,fin_flag_count,,
+C_aux_l1p0,43,Bot,rst_flag_count,,
+C_aux_l1p0,43,Bot,psh_flag_count,0.743185,1.0427
+C_aux_l1p0,43,Bot,ack_flag_count,0.746197,0.966935
+C_aux_l1p0,43,Bot,urg_flag_count,0.655829,0.932416
+C_aux_l1p0,43,Bot,active_mean,0.722185,0.722185
+C_aux_l1p0,43,Bot,active_std,1.61203,1.61203
+C_aux_l1p0,43,Bot,active_max,0.548356,0.409497
+C_aux_l1p0,43,Bot,active_min,0.126913,0.063668
+C_aux_l1p0,43,Bot,idle_mean,0.671354,0.671354
+C_aux_l1p0,43,Bot,idle_std,0.545851,0.545851
+C_aux_l1p0,43,Bot,idle_max,0.527028,0.528414
+C_aux_l1p0,43,Bot,idle_min,0.328814,0.320873
+C_aux_l1p0,43,PortScan,flow_duration,0.424145,0.424112
+C_aux_l1p0,43,PortScan,flow_bytes_s,0.466563,0.466563
+C_aux_l1p0,43,PortScan,flow_packets_s,0.543382,0.543382
+C_aux_l1p0,43,PortScan,down_up_ratio,0.345378,0.879844
+C_aux_l1p0,43,PortScan,average_packet_size,0.541139,0.541139
+C_aux_l1p0,43,PortScan,total_fwd_packets,0.608777,0.627404
+C_aux_l1p0,43,PortScan,total_length_of_fwd_packets,0.475906,0.513369
+C_aux_l1p0,43,PortScan,fwd_packet_length_max,0.167456,0.322585
+C_aux_l1p0,43,PortScan,fwd_packet_length_min,0.647951,0.38275
+C_aux_l1p0,43,PortScan,fwd_packet_length_mean,0.451923,0.446
+C_aux_l1p0,43,PortScan,fwd_packet_length_std,0.447426,0.447426
+C_aux_l1p0,43,PortScan,fwd_header_length,1.59571,1.596
+C_aux_l1p0,43,PortScan,fwd_packets_s,0.609847,0.609847
+C_aux_l1p0,43,PortScan,avg_fwd_segment_size,0.716808,0.716808
+C_aux_l1p0,43,PortScan,subflow_fwd_bytes,0.506202,0.51183
+C_aux_l1p0,43,PortScan,init_win_bytes_forward,0.494383,0.494383
+C_aux_l1p0,43,PortScan,act_data_pkt_fwd,0.876187,1.20525
+C_aux_l1p0,43,PortScan,min_seg_size_forward,1.21361,1.21552
+C_aux_l1p0,43,PortScan,total_backward_packets,1.3585,1.40478
+C_aux_l1p0,43,PortScan,total_length_of_bwd_packets,0.475139,0.489684
+C_aux_l1p0,43,PortScan,bwd_packet_length_max,0.311056,0.316253
+C_aux_l1p0,43,PortScan,bwd_packet_length_min,0.56354,0.467781
+C_aux_l1p0,43,PortScan,bwd_packet_length_mean,0.367792,0.350149
+C_aux_l1p0,43,PortScan,bwd_packet_length_std,0.502799,0.503794
+C_aux_l1p0,43,PortScan,bwd_header_length,1.32741,1.32781
+C_aux_l1p0,43,PortScan,bwd_packets_s,0.717731,0.71773
+C_aux_l1p0,43,PortScan,avg_bwd_segment_size,0.391636,0.391636
+C_aux_l1p0,43,PortScan,subflow_bwd_bytes,0.285422,0.289935
+C_aux_l1p0,43,PortScan,init_win_bytes_backward,0.133488,0.133488
+C_aux_l1p0,43,PortScan,min_packet_length,0.599947,0.191539
+C_aux_l1p0,43,PortScan,max_packet_length,0.40968,0.364701
+C_aux_l1p0,43,PortScan,packet_length_mean,0.40505,0.40505
+C_aux_l1p0,43,PortScan,packet_length_std,0.53538,0.53538
+C_aux_l1p0,43,PortScan,packet_length_variance,0.589626,0.569636
+C_aux_l1p0,43,PortScan,flow_iat_mean,0.323128,0.323129
+C_aux_l1p0,43,PortScan,flow_iat_std,0.423848,0.423848
+C_aux_l1p0,43,PortScan,flow_iat_max,0.483564,0.44192
+C_aux_l1p0,43,PortScan,flow_iat_min,1.05782,0.986973
+C_aux_l1p0,43,PortScan,fwd_iat_total,0.510622,0.527977
+C_aux_l1p0,43,PortScan,fwd_iat_mean,0.43433,0.434329
+C_aux_l1p0,43,PortScan,fwd_iat_std,0.475685,0.475685
+C_aux_l1p0,43,PortScan,fwd_iat_max,0.538724,0.522058
+C_aux_l1p0,43,PortScan,fwd_iat_min,0.0800648,0.0891379
+C_aux_l1p0,43,PortScan,bwd_iat_total,0.236092,0.243338
+C_aux_l1p0,43,PortScan,bwd_iat_mean,0.186573,0.186573
+C_aux_l1p0,43,PortScan,bwd_iat_std,0.316584,0.316584
+C_aux_l1p0,43,PortScan,bwd_iat_max,0.231478,0.221329
+C_aux_l1p0,43,PortScan,bwd_iat_min,0.155167,0.165926
+C_aux_l1p0,43,PortScan,fwd_psh_flags,,
+C_aux_l1p0,43,PortScan,fwd_urg_flags,,
+C_aux_l1p0,43,PortScan,fin_flag_count,,
+C_aux_l1p0,43,PortScan,rst_flag_count,,
+C_aux_l1p0,43,PortScan,psh_flag_count,0.873351,1.0623
+C_aux_l1p0,43,PortScan,ack_flag_count,0.970716,1.18679
+C_aux_l1p0,43,PortScan,urg_flag_count,1.87313,1.9271
+C_aux_l1p0,43,PortScan,active_mean,0.00208829,0.00208707
+C_aux_l1p0,43,PortScan,active_std,,
+C_aux_l1p0,43,PortScan,active_max,0.0021901,3.56575e-07
+C_aux_l1p0,43,PortScan,active_min,0.000631008,0
+C_aux_l1p0,43,PortScan,idle_mean,0.000142955,0.000136322
+C_aux_l1p0,43,PortScan,idle_std,,
+C_aux_l1p0,43,PortScan,idle_max,0.000288379,8.49174e-08
+C_aux_l1p0,43,PortScan,idle_min,0.000185661,0
+C_aux_l1p0,43,DoS Slowhttptest,flow_duration,0.192978,0.192978
+C_aux_l1p0,43,DoS Slowhttptest,flow_bytes_s,0.225025,0.225025
+C_aux_l1p0,43,DoS Slowhttptest,flow_packets_s,0.0935947,0.0935948
+C_aux_l1p0,43,DoS Slowhttptest,down_up_ratio,0.408317,0.585015
+C_aux_l1p0,43,DoS Slowhttptest,average_packet_size,0.726617,0.726617
+C_aux_l1p0,43,DoS Slowhttptest,total_fwd_packets,1.46835,1.48829
+C_aux_l1p0,43,DoS Slowhttptest,total_length_of_fwd_packets,0.512741,0.54383
+C_aux_l1p0,43,DoS Slowhttptest,fwd_packet_length_max,0.45792,0.433025
+C_aux_l1p0,43,DoS Slowhttptest,fwd_packet_length_min,0.137468,0.0753701
+C_aux_l1p0,43,DoS Slowhttptest,fwd_packet_length_mean,0.391547,0.382498
+C_aux_l1p0,43,DoS Slowhttptest,fwd_packet_length_std,0.633598,0.633599
+C_aux_l1p0,43,DoS Slowhttptest,fwd_header_length,1.90455,1.9045
+C_aux_l1p0,43,DoS Slowhttptest,fwd_packets_s,0.301847,0.301847
+C_aux_l1p0,43,DoS Slowhttptest,avg_fwd_segment_size,0.402543,0.402543
+C_aux_l1p0,43,DoS Slowhttptest,subflow_fwd_bytes,0.608861,0.612786
+C_aux_l1p0,43,DoS Slowhttptest,init_win_bytes_forward,0.436089,0.436088
+C_aux_l1p0,43,DoS Slowhttptest,act_data_pkt_fwd,0.489622,0.540781
+C_aux_l1p0,43,DoS Slowhttptest,min_seg_size_forward,3.97783,3.97919
+C_aux_l1p0,43,DoS Slowhttptest,total_backward_packets,1.0896,1.20864
+C_aux_l1p0,43,DoS Slowhttptest,total_length_of_bwd_packets,0.657517,0.855142
+C_aux_l1p0,43,DoS Slowhttptest,bwd_packet_length_max,0.572117,0.691092
+C_aux_l1p0,43,DoS Slowhttptest,bwd_packet_length_min,0.0845218,0
+C_aux_l1p0,43,DoS Slowhttptest,bwd_packet_length_mean,0.620148,0.750879
+C_aux_l1p0,43,DoS Slowhttptest,bwd_packet_length_std,0.878292,1.00565
+C_aux_l1p0,43,DoS Slowhttptest,bwd_header_length,0.587323,0.594028
+C_aux_l1p0,43,DoS Slowhttptest,bwd_packets_s,0.0579685,0.0579685
+C_aux_l1p0,43,DoS Slowhttptest,avg_bwd_segment_size,0.735822,0.735822
+C_aux_l1p0,43,DoS Slowhttptest,subflow_bwd_bytes,0.545776,0.561259
+C_aux_l1p0,43,DoS Slowhttptest,init_win_bytes_backward,0.603379,0.60385
+C_aux_l1p0,43,DoS Slowhttptest,min_packet_length,0.144773,0.0575266
+C_aux_l1p0,43,DoS Slowhttptest,max_packet_length,0.830789,0.768647
+C_aux_l1p0,43,DoS Slowhttptest,packet_length_mean,0.707794,0.707794
+C_aux_l1p0,43,DoS Slowhttptest,packet_length_std,0.79361,0.79361
+C_aux_l1p0,43,DoS Slowhttptest,packet_length_variance,0.834607,0.825131
+C_aux_l1p0,43,DoS Slowhttptest,flow_iat_mean,0.341524,0.341525
+C_aux_l1p0,43,DoS Slowhttptest,flow_iat_std,0.379678,0.379678
+C_aux_l1p0,43,DoS Slowhttptest,flow_iat_max,0.328957,0.259085
+C_aux_l1p0,43,DoS Slowhttptest,flow_iat_min,0.658006,0.655865
+C_aux_l1p0,43,DoS Slowhttptest,fwd_iat_total,0.155224,0.0864259
+C_aux_l1p0,43,DoS Slowhttptest,fwd_iat_mean,0.246364,0.246365
+C_aux_l1p0,43,DoS Slowhttptest,fwd_iat_std,0.407453,0.407452
+C_aux_l1p0,43,DoS Slowhttptest,fwd_iat_max,0.0953175,0.09321
+C_aux_l1p0,43,DoS Slowhttptest,fwd_iat_min,0.871002,0.869695
+C_aux_l1p0,43,DoS Slowhttptest,bwd_iat_total,0.659231,0.636332
+C_aux_l1p0,43,DoS Slowhttptest,bwd_iat_mean,0.584128,0.584128
+C_aux_l1p0,43,DoS Slowhttptest,bwd_iat_std,0.629996,0.629995
+C_aux_l1p0,43,DoS Slowhttptest,bwd_iat_max,0.628832,0.613826
+C_aux_l1p0,43,DoS Slowhttptest,bwd_iat_min,0.517384,0.528746
+C_aux_l1p0,43,DoS Slowhttptest,fwd_psh_flags,0.545746,0.791695
+C_aux_l1p0,43,DoS Slowhttptest,fwd_urg_flags,,
+C_aux_l1p0,43,DoS Slowhttptest,fin_flag_count,,
+C_aux_l1p0,43,DoS Slowhttptest,rst_flag_count,,
+C_aux_l1p0,43,DoS Slowhttptest,psh_flag_count,0.571359,0.940359
+C_aux_l1p0,43,DoS Slowhttptest,ack_flag_count,0.750787,1.05613
+C_aux_l1p0,43,DoS Slowhttptest,urg_flag_count,0.0673973,0.0420434
+C_aux_l1p0,43,DoS Slowhttptest,active_mean,0.770843,0.770843
+C_aux_l1p0,43,DoS Slowhttptest,active_std,0.374301,0.374301
+C_aux_l1p0,43,DoS Slowhttptest,active_max,0.767579,0.74872
+C_aux_l1p0,43,DoS Slowhttptest,active_min,0.685558,0.708761
+C_aux_l1p0,43,DoS Slowhttptest,idle_mean,0.554575,0.554575
+C_aux_l1p0,43,DoS Slowhttptest,idle_std,0.515906,0.515907
+C_aux_l1p0,43,DoS Slowhttptest,idle_max,0.417494,0.413859
+C_aux_l1p0,43,DoS Slowhttptest,idle_min,0.567657,0.603282

@@ -108,9 +108,14 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--livraison", type=Path, required=True)
     ap.add_argument("--p2", type=Path, default=None)
+    ap.add_argument("--copie-resultats", type=Path, default=None,
+                    help="dossier du dépôt où écrire aussi le tableau de contrôle (traçabilité du rapport)")
     a = ap.parse_args(argv)
     res = verifier(a.livraison, a.p2)
     res.to_csv(a.livraison / "verification_exports.csv", index=False)
+    if a.copie_resultats is not None:
+        a.copie_resultats.mkdir(parents=True, exist_ok=True)
+        res.to_csv(a.copie_resultats / "verification_exports.csv", index=False)
     echecs = res[res["statut"] != "OK"]
     print(f"{len(res)} contrôles, {len(echecs)} échec(s)")
     if len(echecs):

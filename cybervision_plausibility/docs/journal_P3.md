@@ -781,3 +781,42 @@ SHA-256 = provenance, effectifs totaux 3 089 / 6 176 / 12 352 = Safia, effectifs
 Points d'attention : générés sous Windows/CPU (bruit `torch.randn` ≠ Linux à ~1 ULP, voir plus haut) ; la réparation modifie au moins une valeur dans 100 % des lignes (arrondi des entiers inclus), 12,0 % des valeurs, dont 7,7 % de plus de 10 % (seed 42, ratio 1) ;
 `export_validation.csv` de P2 ne couvre pas notre livraison, c'est `verification_exports.csv` qui la remplace.
 Tests : `cybervision_gan` + `cybervision_plausibility` **212 passed, 2 skipped** ; `cybervision_data` **17 passed**. Code P2 non touché (aucun fichier de `cybervision_gan` modifié) : pas de test de non-régression bit à bit requis.
+
+
+## 2026-12-12 — Tâche 12 : rapport v2, README, nettoyage des résultats
+
+### Rapport et README
+- `RAPPORT_P3_v2.md` (nouveau) : objectif, protocole C2, validation (empreinte, cause Windows/Linux), A réentraîné, contraintes P1,
+  λ_plaus, classification auxiliaire (règle écrite avant, résultat négatif sur 2 seeds, risques (a)/(b) comme hypothèses),
+  B_recon, C_proj, mesures avant/après réparation, régime réduit, limites, justifications (perte contrastive, AMP), tableau de réponse
+  à la fiche du professeur, perspectives, livraison P4. Sources : `resultats/v2/comparaison_finale_complete/` et fichiers de calibration
+  et de choix. Figures reprises de `resultats/v2/`.
+- `README.md` de P3 réécrit (contenu v2, commandes de reproduction, résultats, limites). README racine et fichiers P1/P2/P4 non touchés.
+
+### Nouveaux fichiers de résultats (pour que chaque chiffre du rapport ait une source dans le dépôt)
+- `outils/distances_runs.py` → `resultats/v2/distances_runs/` : distance de validation finale et pénalité des 20 runs, lues dans
+  `p3_validation.json` (lecture seule). Nécessaire car la distance de **B_recon seed 43 (0,11433)** et celles du régime réduit
+  n'étaient dans aucun fichier de résultats. Constat : sur 2 seeds, B_recon 0,10890 ± 0,00768 contre A 0,10739 ± 0,00457 (en seed 43,
+  B_recon est au-dessus de A : 0,11433 contre 0,11062, mais sous le seuil +10 %). Les 20 runs ont l'empreinte `82563aec…`.
+- `outils/bruit_rf_plateformes.py` → `resultats/v2/bruit_rf/` : écart Colab/Windows de la fidélité RF (mêmes checkpoints) : −0,36 à
+  +1,29 point sur la moyenne des classes rares, 3,58 points max sur une classe. **Correction du journal** (entrée « Comparaison finale
+  avec les candidats C_aux ») : hors RF, les écarts ne sont pas exactement 0 mais ≤ 2e-4 (1 flux sur 5 000 sur les taux IAT, ≤ 1e-5
+  ailleurs).
+- `verifier_exports_p4.py --copie-resultats` : la vérification des exports P4 est relancée (174 contrôles, 0 échec, contenu identique au
+  fichier de la livraison) et copiée dans `resultats/v2/exports_p4/verification_exports.csv` (aucun fichier copié depuis la livraison).
+- `outils/verifier_chiffres_rapport.py` : extrait chaque nombre du rapport et le cherche dans les fichiers de synthèse (hors gros fichiers
+  de détail, où une valeur trouvée par hasard serait probable) ; les valeurs dérivées (écarts relatifs A/P2, rapport de budget, rapports
+  ×A et ×B, écart B_recon − B, bruit RF) sont recalculées avec un motif de contexte ; une seule convention (seuil 1,5 point). Résultat :
+  `python cybervision_plausibility/outils/verifier_chiffres_rapport.py --git` → **680 nombres contrôlés, aucun sans source** (454 fichier,
+  197 entiers < 100 non contrôlés, 14 calculés, 1 convention). Limite : une correspondance à 1-2 chiffres significatifs prouve l'existence
+  de la valeur dans un fichier, pas sa provenance exacte.
+- Budget v1 / C2 : 100 époques × floor(1 560 917 / 512) = 3 048 batches = 304 800 mises à jour du critique, contre 10 000 (≈ 30 fois).
+
+### Nettoyage
+- Retirés du dépôt : `resultats/v2/comparaison_finale_colab/` et `comparaison_finale_seed42/` : toutes leurs valeurs sont identiques
+  (écart 0, 920 et 608 lignes) aux lignes correspondantes de `comparaison_finale_complete/` ; les originaux restent dans la copie Colab hors
+  dépôt. `comparaison_finale/` (Windows) est gardé, uniquement comme source du bruit RF.
+- CSV de `comparaison_finale_complete/`, `distances_runs/`, `bruit_rf/` et `exports_p4/` ajoutés avec `git add -f` (`*.csv` est ignoré à la racine).
+- Chemins personnels retirés : `plan_b_reference_A_C2_notre_protocole.json` (chemin des checkpoints de P2 raccourci, valeurs inchangées),
+  `modeles_manquants.csv` (nom du run seul) ; le code écrit désormais des chemins relatifs (`reevaluer_reference_p2.py`,
+  `comparaison_finale.py`). Le chemin absolu reste dans l'historique Git (commits déjà faits, non réécrits).

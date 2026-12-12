@@ -494,7 +494,7 @@ def comparer(seeds: list[int], ref: Reference, *, run_root: Path = RUNS, sortie:
                 manquants.append({"modele": modele, "seed": seed, "raison": "sans objet (λ retenu = 0)"})
                 continue
             if not (run_dir / "p3_validation.json").is_file():
-                manquants.append({"modele": modele, "seed": seed, "raison": f"run absent ou non terminé : {run_dir}"})
+                manquants.append({"modele": modele, "seed": seed, "raison": f"run absent ou non terminé : {Path(run_dir).name}"})
                 continue
             instruments.append({"modele": modele, "seed": seed,
                                 **lire_instrumentation(run_dir, empreinte=empreinte)})
