@@ -748,3 +748,36 @@ comparable (0,10347 contre 0,10702). À écrire ainsi dans le rapport (pas « B_
 `cybervision_data/scripts/harmoniser_contraintes.py` ligne 54 : le chemin du catalogue v1 de P3 devient
 `REPO / "cybervision_plausibility" / "resultats" / "v1" / "catalogue_contraintes.csv"` (avant : `.../resultats/catalogue_contraintes.csv`). Raison : tâche 12
 (résultats v1 déplacés dans `resultats/v1/`) ; sans cette ligne le test « désaccord P1/P3 » du script aurait été sauté en silence (`if cat.exists()`). Aucune autre ligne de P1 modifiée.
+
+
+## 2026-12-12 — Cellule 14 rapatriée, complément seed 43 (hors règle de sélection), tâche 11 (exports P4)
+
+### Rapatriement
+`resultats_colab_v2/resultats_v2/` → `resultats/v2/` (seuls `comparaison_finale_complete/`, `complement_seed43/` et `durees_etapes.json` étaient nouveaux ; `recapitulatif.json` identique ; aucun `.pt`/`.parquet`).
+3 runs seed 43 → `sorties/runs/v2/` (20 dossiers). SHA-256 identiques entre le dossier Colab et le dépôt : `calibration_lambda/choix.json` `1ba76209…5973`,
+`calibration_cls/choix.json` `becad166…8ebdd8`, `variante_retenue.json` `88267357…67a8` (et égaux à `complement_seed43/fichiers_figes.json`).
+Empreinte de validation (`validation_protocol.json`, `fingerprint_sha256`) : **20 runs sur 20 = `82563aec…ff3be`** (Colab/Linux).
+
+### Complément seed 43 — moyenne ± écart-type (n = 2 seeds ; source : `comparaison_finale_complete/synthese_moyenne_ecart_type.csv`, après réparation)
+| | A | B | C_aux 0,1 | C_aux 1,0 |
+|---|---|---|---|---|
+| fidélité RF, moyenne des 3 classes rares | 32,36 ± 1,64 % | 28,75 ± 2,56 % | 27,53 ± 1,42 % | 32,07 ± 3,64 % |
+| fidélité RF Bot | 0,93 ± 0,61 % | 0,36 ± 0,17 % | 1,29 ± 0,10 % | 0,36 ± 0,37 % |
+| diversité, moyenne des 3 classes rares | 0,684 ± 0,032 | 0,698 ± 0,003 | 0,655 ± 0,009 | 0,667 ± 0,044 |
+Tableau distance/pénalité par seed : `complement_seed43/tableau.md` (distance C_aux 1,0 : 0,178 / 0,175 contre B 0,107 / 0,109 ; pénalité C_aux 1,0 : 0,087 / 0,104 contre B 0,057 / 0,063).
+Lecture : (i) « λ_cls = 0 » tient sur 2 seeds au sens de la règle (C_aux 1,0 rejeté aux deux seeds : distance +58 à +71 % vs B, pénalité +53 à +65 % ; C_aux 0,1 rejeté à la marge en seed 42
+mais admissible en seed 43 sur les 3 seuils indicatifs : à la marge, donc non tranché par une seed de plus) ; (ii) l'échec sur Bot tient : la fidélité RF de Bot reste ≤ 1,3 % pour tous les modèles, C_aux compris
+(écarts entre modèles de l'ordre de l'écart-type, donc non interprétables) ; (iii) le gain de fidélité moyenne de C_aux 1,0 vs B (+3,3 pts) vient de PortScan (80,7 % contre 71,2 %), pas de Bot,
+avec une diversité DoS/PortScan plus faible et un DCR médian DoS ×1,7 (2,57 contre 1,52) ; écart-type de A 1,6 pt, bruit RF ~1,5 pt, 2 seeds : **non définitif**. Aucune nouvelle sélection ; « complément de confirmation, hors règle de sélection ».
+Taux de copies exactes : 0 % pour tous.
+
+### Tâche 11 — exports pour P4 (`exports_p4.py`, `verifier_exports_p4.py`, `test_exports_p4.py`)
+Modèle : B_recon (`variante_retenue.json`), `latest.pt` seeds 42 et 43 (10 000 mises à jour critique, distance de validation 0,10347 pour la seed 42, égale à `choix_variante.md`).
+Fonction de P2 `generate_and_export_ratios` appelée **sans modification** (graines de classe 4242 + indice, effectifs floor(ratio × train + 0,5)). Seule différence, écrite dans `provenance.json` :
+`synthetic_postprocessed` = arrondi P1 + réparation P3 (règles imposées) ; `scaled` et `raw` = contrat P2. Sortie : `projet/Livraison_P4_P3/p3-B-recon-c2/seed_{42,43}/ratio_{0p5,1,2}/` (hors Git) + README + `verification_exports.csv`.
+Commandes : `python exports_p4.py --sortie ../../Livraison_P4_P3` puis `python verifier_exports_p4.py --livraison ../../Livraison_P4_P3 --p2 ../../CyberVision_P2_Final/05_Livraison_P4/exports`
+→ **174 contrôles, 0 échec** (formes (n, 65), 63 variables dans l'ordre + label + label_index, effectifs par classe, label_index, aucun NaN/inf, scaled dans [−1, 1], mêmes étiquettes dans les 3 fichiers,
+SHA-256 = provenance, effectifs totaux 3 089 / 6 176 / 12 352 = Safia, effectifs par classe = provenances P2, 0 violation des règles imposées dans `postprocessed`).
+Points d'attention : générés sous Windows/CPU (bruit `torch.randn` ≠ Linux à ~1 ULP, voir plus haut) ; la réparation modifie au moins une valeur dans 100 % des lignes (arrondi des entiers inclus), 12,0 % des valeurs, dont 7,7 % de plus de 10 % (seed 42, ratio 1) ;
+`export_validation.csv` de P2 ne couvre pas notre livraison, c'est `verification_exports.csv` qui la remplace.
+Tests : `cybervision_gan` + `cybervision_plausibility` **212 passed, 2 skipped** ; `cybervision_data` **17 passed**. Code P2 non touché (aucun fichier de `cybervision_gan` modifié) : pas de test de non-régression bit à bit requis.
