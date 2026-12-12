@@ -6,7 +6,7 @@ Exclut : .venv, .git, caches, *.parquet, *.pt, *.pth, *.ckpt, *.joblib, *.zip, `
 
 Depuis la racine de la repo :
     python cybervision_plausibility/creer_zip_colab.py [--sortie chemin.zip]
-Puis déposer `cybervision-gen.zip` dans « Mon Drive / CyberVision_P3 » (voir GUIDE_COLAB_P3.md).
+Puis déposer `cybervision-gen.zip` dans « Mon Drive / CyberVision_P3_v2 » (voir GUIDE_COLAB_P3.md).
 """
 from __future__ import annotations
 

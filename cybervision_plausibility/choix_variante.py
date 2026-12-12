@@ -87,17 +87,22 @@ def choisir(mesures: dict[str, dict[str, float]]) -> dict[str, Any]:
         raison = (f"meilleure fidélité RF équilibrée moyenne des classes rares ({retenue['fidelite']:.4f}) parmi "
                   f"{len(admissibles)} admissible(s) : {', '.join(r['variante'] for r in admissibles)}")
         variante = retenue["variante"]
-    elif "B" in mesures:
+        admissible, repli = True, None
+    elif "B" in mesures:                          # λ_plaus > 0 : règle d'origine, repli sur B
         variante = "B"
         raison = "aucune variante admissible : B retenu par défaut (règle du journal)"
+        admissible, repli = False, "B"
     else:                                         # λ_plaus = 0 : pas de B
         presentes = [r["variante"] for r in lignes]
         if not presentes:
             raise ValueError("Aucune variante candidate mesurée (runs absents) : erreur technique, pas un résultat.")
         variante = "C_aux" if "C_aux" in presentes else presentes[0]
+        admissible, repli = False, f"{variante} (B absent : λ_plaus = 0)"
         raison = (f"aucune variante admissible et B absent (λ_plaus = 0, B = A) : repli sur {variante} "
                   "(C_aux = contribution centrale si présent, sinon la plus simple) — règle du journal")
-    return {"variante": variante, "raison": raison, "regle": REGLE, "seed": 42, "seuils": seuils,
+    if not admissible:
+        raison = "VARIANTE DE REPLI, NON ADMISSIBLE — " + raison
+    return {"variante": variante, "admissible": admissible, "repli": repli, "raison": raison, "regle": REGLE, "seed": 42, "seuils": seuils,
             "reference_A": a, "reference_penalite": "B" if "B" in mesures else "A (λ_plaus = 0, B absent)", "tableau": lignes,
             "avertissement": "une seule seed pour le choix ; validation de DoS Slowhttptest bruitée (161 flux)"}
 
@@ -111,7 +116,7 @@ def ecrire(resultat: dict[str, Any], sortie: Path = SORTIE) -> None:
     texte = ["# Choix de la variante retenue (généré par `choix_variante.py`)", "", f"Règle : {resultat['regle']}.", "",
              f"Référence A : {resultat['reference_A']}", f"Seuils : {resultat['seuils']}", "",
              tableau.to_markdown(index=False, floatfmt=".5g"), "",
-             f"**Variante retenue : {resultat['variante']}** — {resultat['raison']}.", "", resultat["avertissement"] + "."]
+             f"**Variante retenue : {resultat['variante']}** — {'admissible' if resultat['admissible'] else '**NON ADMISSIBLE (repli)**'} — {resultat['raison']}.", "", resultat["avertissement"] + "."]
     sortie.with_name("choix_variante.md").write_text("\n".join(texte) + "\n", encoding="utf-8")
 
 

@@ -585,3 +585,11 @@ Vraies données P1 dans un faux Drive, code décompressé depuis le zip, étapes
 - `python -m pytest -q cybervision_gan cybervision_plausibility` → **203 passed, 2 skipped, 0 échec** (194 avant : +9). Code P2 non touché
   (`cybervision_gan` inchangé). Aucune donnée privée dans `git status`.
 - **Non vérifié** : Colab réel, GPU, durées réelles ; le smoke ne dit rien sur la science (5 updates).
+
+### 2026-12-12 — Repli du choix de variante : précisions (avant tout run réel)
+- Règle confirmée : **λ_plaus > 0 et aucune variante admissible → B** (règle d'origine, inchangée). Le repli sur **C_aux** (ou, sans C_aux, la plus
+  simple des variantes mesurées) ne s'applique **que si λ_plaus = 0** (B absent, exclu).
+- Dans les deux cas, `variante_retenue.json` porte `"admissible": false`, `"repli": "B"` ou `"<variante> (B absent : λ_plaus = 0)"`, et `raison`
+  commence par « VARIANTE DE REPLI, NON ADMISSIBLE » ; `choix_variante.md` écrit « NON ADMISSIBLE (repli) ». Variante admissible : `"admissible": true`,
+  `"repli": null`. Test : `test_repli_sur_B_seulement_si_B_existe_et_repli_marque_dans_json_et_rapport`.
+- Dossier Drive renommé **`CyberVision_P3_v2`** : `DRIVE_DIR` du notebook 04 et du guide mis à jour.

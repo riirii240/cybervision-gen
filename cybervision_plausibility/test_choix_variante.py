@@ -21,7 +21,7 @@ def _base(**variantes):
 
 def test_meilleure_fidelite_parmi_les_admissibles():
     r = chv.choisir(_base(C_aux=_m(fidelite=0.7), C_proj=_m(fidelite=0.6)))
-    assert r["variante"] == "C_aux" and "admissible" in r["raison"]
+    assert r["variante"] == "C_aux" and "admissible" in r["raison"] and r["admissible"] is True and r["repli"] is None
 
 
 @pytest.mark.parametrize("cas, x", [
@@ -66,6 +66,7 @@ def test_aucune_admissible_donne_B_documente():
     mesures["B"] = _m(diversite=0.1)                                     # B lui-même non admissible (diversité)
     r = chv.choisir(mesures)
     assert r["variante"] == "B" and "aucune variante admissible" in r["raison"]
+    assert r["admissible"] is False and r["repli"] == "B" and "NON ADMISSIBLE" in r["raison"]
 
 
 def test_A_jamais_candidate():
@@ -121,7 +122,7 @@ def test_lambda_plaus_zero_B_absent_ne_s_arrete_pas():
 def test_lambda_plaus_zero_aucune_admissible_repli_C_aux_puis_plus_simple():
     mauvais = _m(distance=9.0)
     r = chv.choisir({"A": _m(), "C_aux": mauvais, "C_proj": mauvais, "B_recon": mauvais})
-    assert r["variante"] == "C_aux" and "repli" in r["raison"]
+    assert r["variante"] == "C_aux" and "repli" in r["raison"] and r["admissible"] is False and "NON ADMISSIBLE" in r["raison"]
     r = chv.choisir({"A": _m(), "C_proj": mauvais, "B_recon": mauvais})        # λ_cls = 0 aussi : pas de C_aux
     assert r["variante"] == "B_recon" and "repli" in r["raison"]
     with pytest.raises(ValueError, match="technique"):                         # aucune mesure du tout = erreur technique
@@ -133,3 +134,21 @@ def test_lambda_plaus_zero_ecriture_et_lecture_par_les_taches_9_10(tmp_path):
     r = chv.choisir({"A": _m(), "B_recon": _m(fidelite=0.5)})
     chv.ecrire(r, tmp_path / "variante_retenue.json")
     assert rr.lire_variante_retenue(tmp_path / "variante_retenue.json") == "B_recon"
+
+
+def test_repli_sur_B_seulement_si_B_existe_et_repli_marque_dans_json_et_rapport(tmp_path):
+    mauvais = _m(distance=9.0)
+    # λ_plaus > 0 (B mesuré, lui-même non admissible) : repli = B, jamais C_aux, même si C_aux est présent
+    avec_b = chv.choisir({"A": _m(), "B": _m(diversite=0.1), "C_aux": mauvais, "C_proj": mauvais})
+    assert avec_b["variante"] == "B" and avec_b["repli"] == "B" and avec_b["admissible"] is False
+    # λ_plaus = 0 (B absent) : repli = C_aux
+    sans_b = chv.choisir({"A": _m(), "C_aux": mauvais, "C_proj": mauvais})
+    assert sans_b["variante"] == "C_aux" and sans_b["admissible"] is False and "B absent" in sans_b["repli"]
+    for nom, r in (("avec", avec_b), ("sans", sans_b)):
+        chv.ecrire(r, tmp_path / nom / "variante_retenue.json")
+        ecrit = json.loads((tmp_path / nom / "variante_retenue.json").read_text(encoding="utf-8"))
+        assert ecrit["admissible"] is False and ecrit["raison"].startswith("VARIANTE DE REPLI, NON ADMISSIBLE")
+        assert "NON ADMISSIBLE (repli)" in (tmp_path / nom / "choix_variante.md").read_text(encoding="utf-8")
+    # cas normal : marqué admissible
+    ok = chv.choisir(_base(C_aux=_m(fidelite=0.9)))
+    assert ok["admissible"] is True
