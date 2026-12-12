@@ -21,7 +21,22 @@ reste réservé à l'évaluation finale menée séparément. Le tirage d'entraî
 équilibré par poids inverses aux effectifs : il ne modifie aucune ligne ni aucune
 partition, mais évite que BENIGN domine tous les mini-batches.
 
-## Exécution dans Google Colab
+## Installation et exécution
+
+Depuis la racine du dépôt :
+
+```bash
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install -r cybervision_gan/requirements.txt
+python -m pytest -q -p no:cacheprovider cybervision_gan/tests
+```
+
+PyTorch n'est volontairement pas épinglé dans `requirements.txt` : Colab et Kaggle
+fournissent une build adaptée à leur runtime CUDA. Les versions exactes des runs GPU
+sont enregistrées dans leurs `run_summary.json`.
+
+### Exécution dans Google Colab
 
 1. Placer le dépôt et les Parquet privés sur Google Drive. Une organisation simple
    est `MyDrive/cybervision-gen/` avec le dépôt complet et
@@ -45,16 +60,28 @@ Pour tester localement depuis la racine du dépôt :
 python3 -m pytest -q cybervision_gan/tests
 ```
 
+Les deux notebooks Kaggle exécutés sont conservés séparément sous
+`notebooks/cybervision-gen-p2-v4.ipynb` et
+`notebooks/cybervision-p2-gpu-checkpoint-resume.ipynb`. Ils préservent les sorties
+scientifiques et techniques originales. Un « Run all » dans un espace Kaggle vierge
+lance réellement les expériences : ces fichiers sont des preuves, pas des notebooks
+sûrs à relancer. Utiliser le notebook principal nettoyé pour une démonstration et lire
+`notebooks/README.md` avant toute exécution.
+
 ## Organisation
 
 ```text
 cybervision_gan/
-├── configs/model_a.yaml
-├── evaluation/generate.py
+├── configs/                  # référence, C0, C1, C2 et reprise 300 C
+├── experiments/              # runner, calibration et ratios
+├── evaluation/               # génération et export traçable
 ├── models/{generator,critic}.py
-├── notebooks/02_CyberVision_WGAN_GP_Modele_A.ipynb
-├── training/{gradient_penalty,train}.py
-└── tests/test_models.py
+├── notebooks/                # notebook principal et preuves Kaggle
+├── training/                 # boucle, validation et instrumentation
+├── tests/                    # tests CPU et scénarios CUDA conditionnels
+├── docs/
+├── requirements.txt
+└── TEST_REPORT.md
 ```
 
 `best.pt` est choisi par la plus faible distance validation entre moyennes et
@@ -75,7 +102,7 @@ Les checkpoints, Parquet et sorties sont ignorés par Git. Les blocs intitulés
 « Exemple de sortie attendue » dans le notebook sont illustratifs et ne sont pas
 des résultats expérimentaux exécutés.
 
-## Limite temporelle — résultats provisoires
+## Limite temporelle et portée des résultats
 
 L'audit actuel de la personne 1 indique `n_unparsed = 0`, mais trois fichiers ont
 une corrélation de Spearman rang/temps sous le seuil de contrôle de 0,9 (environ
@@ -84,3 +111,14 @@ signale aussi la résolution à la minute de certains timestamps. En conséquenc
 les résultats expérimentaux doivent rester **provisoires** jusqu'à résolution ou
 validation explicite de ces anomalies temporelles. Ce module ne corrige pas et ne
 repartitionne pas les données de la personne 1.
+
+La calibration Kaggle V4 est archivée : C2 a été sélectionnée sur la
+distance de validation finale à 10 000 updates C, évaluée avec les seeds 42 et 43,
+puis exportée aux ratios 0,5/1/2. La migration du checkpoint historique Colab vers
+Kaggle est également validée fonctionnellement à 300 C / 60 G ; elle ne garantit pas
+une trajectoire bit à bit identique. La qualité aval des données générées reste à
+établir par P3/P4.
+
+Les livrables volumineux organisés pour Google Drive sont externes au dépôt. Leur
+inventaire, leurs SHA-256 et les consignes P3/P4 figurent dans le dossier de livraison
+`CyberVision_P2_Final`.
