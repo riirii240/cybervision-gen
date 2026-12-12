@@ -20,10 +20,12 @@ d'époques et le même critère de sélection du checkpoint.
 
 | Fichier | Rôle |
 |---|---|
-| `catalogue_contraintes.py` | Vérifie chaque contrainte sur les données réelles et décide lesquelles imposer |
+| `catalogue_contraintes.py` | Vérifie chaque contrainte sur les données réelles et décide lesquelles imposer (v1) |
+| `contraintes.py` | v2 : lit le fichier commun P1/P3 `contraintes_harmonisees.json` (règles imposées = `gardee` ET `imposee_modele_B`) |
 | `penalites.py` | Pénalités de plausibilité différentiables (PyTorch) |
 | `critique_projection.py` | Critique à projection du modèle C |
-| `entrainement.py` | Entraînement des modèles A, B et C avec un seul et même code |
+| `entrainement.py` | v2 : variantes P3 entraînées avec le runner de P2 (budget fixe, validation déterministe), via ses points d'extension |
+| `configs/` | Configurations P3 héritées de la config commune C2 de P2 |
 | `reparation.py` | Post-traitement de cohérence (réparation déterministe) |
 | `comparaison.py` | Génération, mesures, figures et export des données synthétiques |
 | `creer_zip_colab.py` | Prépare le code pour l'exécution sur Google Colab |
@@ -38,13 +40,17 @@ Depuis la racine du dépôt, avec les données privées placées dans `cybervisi
 ```bash
 python -m pytest -q cybervision_plausibility                    # tests
 python cybervision_plausibility/catalogue_contraintes.py         # 1. catalogue des contraintes
-python cybervision_plausibility/entrainement.py --modele A       # 2. entraînements (GPU recommandé)
-python cybervision_plausibility/entrainement.py --modele B --lambda 0.1
-python cybervision_plausibility/entrainement.py --modele C --lambda 0.1
+# 2. entraînements v2 (GPU recommandé ; ~90 s par run) — A-C2 = config C2 de P2
+python cybervision_plausibility/entrainement.py --config cybervision_plausibility/configs/B_c2.yaml --lambda 0.1
+python cybervision_plausibility/entrainement.py --config cybervision_plausibility/configs/C_proj_c2.yaml
+#    (--smoke : 5 updates critique ; --seed 43 ; --resume-run <dossier du run>)
 python cybervision_plausibility/comparaison.py                   # 3. comparaison
 ```
 
-Les checkpoints sont écrits dans `sorties/` (exclu de Git). Les entraînements ont été réalisés
+Les runs v2 sont écrits dans `sorties/runs/` (exclu de Git) ; chacun contient, en plus des sorties de P2,
+`p3_validation.json` (empreinte du protocole de validation, distance de validation et pénalité sur
+`latest.pt`). La boucle v1 (100 époques) reste dans l'historique Git (commit e16d089).
+Les checkpoints v1 sont dans `sorties/` (exclu de Git). Les entraînements ont été réalisés
 sur Google Colab (GPU T4) avec le notebook fourni.
 
 ## Principaux résultats

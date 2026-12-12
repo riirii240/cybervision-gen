@@ -1,0 +1,13 @@
+# Variante C_proj : modèle C de la v1 (B + critique à projection) adapté à C2.
+# Critique à projection avec les couches cachées de C2 ([256, 256, 128]).
+# Budget, validation et données : ceux de C2 (hérités, non modifiables).
+herite_de: cybervision_gan/configs/model_a_calibration_small.yaml
+
+project:
+  name: p3-C_proj-c2
+
+model:
+  critique: projection
+
+plausibilite:
+  lambda: 0.1

@@ -1,30 +1,36 @@
-"""Étape 3 (Personne 3) — Entraînement des modèles A et B avec le MÊME code.
+"""Entraînement des variantes P3 avec la boucle et le runner de P2 (V4).
 
-    perte du générateur = perte WGAN de la Personne 2 + λ × pénalité de plausibilité
+v2 : P3 ne copie plus la boucle d'entraînement. Il appelle le runner de P2
+(`cybervision_gan.experiments.runner.run_experiment`) et ne branche que deux points
+d'extension :
+  - `generator_loss_extra_factory` : perte G += λ_plaus × pénalité de plausibilité ;
+  - `critic_factory`              : critique à projection si `model.critique: projection`.
+Tout le reste vient de P2 sans modification : budget fixe (critic_updates_budget),
+validation déterministe (empreinte SHA-256), instrumentation, checkpoints, reprise.
+Avec λ = 0 et le critique de P2, le run est bit à bit le modèle A de P2.
 
- - λ = 0  -> modèle A (référence, identique à la Personne 2) ;
- - λ > 0  -> modèle B (plausibilité).
-
-Tout le reste est repris de la Personne 2 sans modification : générateur, critique,
-gradient penalty, tirage équilibré des classes, réglages (model_a.yaml), sauvegardes
-et critère de sélection de best.pt (distance de validation). La pénalité de
-plausibilité est seulement ENREGISTRÉE sur la validation, elle ne sert pas à choisir.
-Le test n'est jamais chargé.
+Les configurations P3 (`cybervision_plausibility/configs/*.yaml`) héritent d'une
+configuration P2 (clé `herite_de`, ici la config commune C2) et ne changent que :
+`project.name`, `plausibilite.lambda`, `model.critique`. Le test n'est jamais chargé.
 
 Exemples (depuis la racine de la repo) :
-    python cybervision_plausibility/entrainement.py --modele A --smoke     # test rapide (5 batches)
-    python cybervision_plausibility/entrainement.py --modele B --lambda 1  # entraînement complet
+    python cybervision_plausibility/entrainement.py --config cybervision_plausibility/configs/B_c2.yaml --smoke
+    python cybervision_plausibility/entrainement.py --config cybervision_plausibility/configs/B_c2.yaml --lambda 0.03
+    python cybervision_plausibility/entrainement.py --config cybervision_plausibility/configs/C_proj_c2.yaml --seed 43
 
-Modèle C (étape 5) = modèle B + critique à projection (critique_projection.py) :
-    python cybervision_plausibility/entrainement.py --modele C --lambda 0.1
+La boucle copiée de la v1 (modèles A/B/C du rapport v1, 100 époques) reste dans
+l'historique Git (commit e16d089) ; ses résultats sont dans `resultats/`.
 """
 from __future__ import annotations
 
 import argparse
+import copy
 import json
 import sys
-import time
+import tempfile
+import unicodedata
 from pathlib import Path
+from typing import Any
 
 import numpy as np
 import pandas as pd
@@ -38,221 +44,228 @@ for chemin in (RACINE, RACINE / "cybervision_data", DOSSIER):
         sys.path.insert(0, str(chemin))
 
 # Code de la Personne 2 (réutilisé tel quel)
-from cybervision_gan.models import Critic, Generator  # noqa: E402
-from cybervision_gan.training.gradient_penalty import gradient_penalty  # noqa: E402
-from cybervision_gan.training.train import (  # noqa: E402
-    _ensure_finite_gradients, _save_checkpoint, create_dataloader, load_checkpoint,
-    set_seed, validate_generator,
+from cybervision_gan.experiments.runner import build_models, run_experiment  # noqa: E402
+from cybervision_gan.training.train import load_checkpoint  # noqa: E402
+from cybervision_gan.training.validation import (  # noqa: E402
+    ValidationProtocol, build_validation_protocol, evaluate_validation_protocol,
 )
-from penalites import ARTEFACTS, PenalitesPlausibilite  # noqa: E402  (étape 2)
-from critique_projection import CritiqueProjection  # noqa: E402  (étape 5, modèle C)
+from contraintes import ARTEFACTS, CONTRAINTES  # noqa: E402
+from critique_projection import CritiqueProjection  # noqa: E402  (modèle C)
+from penalites import PenalitesPlausibilite  # noqa: E402
 
-CONFIG_A = RACINE / "cybervision_gan" / "configs" / "model_a.yaml"
-DONNEES = RACINE / "cybervision_data" / "data" / "processed"
+CONFIGS = DOSSIER / "configs"
+RUNS = DOSSIER / "sorties" / "runs"          # jamais dans Git (sorties/ est ignoré)
+CLES_P3 = ("plausibilite",)                   # sections propres à P3 (ignorées par P2)
 
 
 # ----------------------------------------------------------------------------
-# Données et modèles : exactement comme le notebook de la Personne 2
+# Configuration : héritage d'une config P2
 # ----------------------------------------------------------------------------
-def charger_donnees(cfg: dict, dossier_donnees: Path, seed: int):
-    layout = json.loads((ARTEFACTS / "matrix_layout.json").read_text(encoding="utf-8"))
-    label_to_index = json.loads((ARTEFACTS / "label_encoding.json").read_text(encoding="utf-8"))
-    variables = layout["features"]
-    loaders = []
-    for i, nom in enumerate(("train_scaled.parquet", "val_scaled.parquet")):
-        df = pd.read_parquet(dossier_donnees / nom, columns=variables + ["label"])
-        x = df[variables].to_numpy(dtype=np.float32)
-        y = df["label"].map(label_to_index).to_numpy(dtype=np.int64)
-        loaders.append(create_dataloader(
-            x, y, cfg["training"]["batch_size"], balanced=True, seed=seed + i,
-            num_workers=cfg["training"]["num_workers"], drop_last=True))
-    return loaders[0], loaders[1]
+def _fusion(base: dict, ajout: dict) -> dict:
+    """Fusion récursive : les valeurs de `ajout` remplacent celles de `base`."""
+    sortie = copy.deepcopy(base)
+    for cle, valeur in ajout.items():
+        if isinstance(valeur, dict) and isinstance(sortie.get(cle), dict):
+            sortie[cle] = _fusion(sortie[cle], valeur)
+        else:
+            sortie[cle] = copy.deepcopy(valeur)
+    return sortie
 
 
-def construire_modeles(cfg: dict) -> tuple[Generator, Critic]:
-    m = cfg["model"]
-    generator = Generator(m["latent_dim"], m["n_classes"], m["n_features"],
-                          m["embedding_dim"], m["generator_hidden_dims"])
-    if m.get("critique") == "projection":                                         # [P3] modèle C
-        critic = CritiqueProjection(m["n_classes"], m["n_features"], m["critic_hidden_dims"])
-    else:
-        critic = Critic(m["n_classes"], m["n_features"], m["embedding_dim"], m["critic_hidden_dims"])
-    return generator, critic
+def charger_config(chemin: str | Path, *, lambda_plaus: float | None = None) -> dict[str, Any]:
+    """Config P3 effective = config P2 héritée (`herite_de`, relatif à la racine) + surcharges P3."""
+    p3 = yaml.safe_load(Path(chemin).read_text(encoding="utf-8")) or {}
+    parent = p3.pop("herite_de", None)
+    if parent is None:
+        raise ValueError(f"{chemin} : clé 'herite_de' absente (config P2 de référence).")
+    base = yaml.safe_load((RACINE / parent).read_text(encoding="utf-8"))
+    interdites = {"training", "validation", "paths"} & set(p3)
+    if interdites:
+        raise ValueError(f"{chemin} : une config P3 ne doit pas changer {sorted(interdites)} "
+                         "(même budget, même validation, mêmes données que la référence P2).")
+    config = _fusion(base, p3)
+    config.setdefault("plausibilite", {}).setdefault("lambda", 0.0)
+    if lambda_plaus is not None:
+        config["plausibilite"]["lambda"] = float(lambda_plaus)
+    if float(config["plausibilite"]["lambda"]) < 0:
+        raise ValueError("plausibilite.lambda doit être positif ou nul.")
+    critique = config["model"].get("critique", "concat")
+    if critique not in ("concat", "projection"):
+        raise ValueError(f"model.critique inconnu : {critique!r}")
+    chemin = Path(chemin).resolve()
+    config["p3"] = {"herite_de": parent,
+                    "config_p3": chemin.relative_to(RACINE).as_posix() if chemin.is_relative_to(RACINE) else str(chemin)}
+    return config
+
+
+# ----------------------------------------------------------------------------
+# Points d'extension branchés sur le runner de P2
+# ----------------------------------------------------------------------------
+def fabrique_critique(config: dict[str, Any]) -> torch.nn.Module:
+    """Critique à projection (modèle C), mêmes couches cachées que la référence P2."""
+    m = config["model"]
+    return CritiqueProjection(m["n_classes"], m["n_features"], m["critic_hidden_dims"])
+
+
+def _ascii(texte: str) -> str:
+    return "".join(c for c in unicodedata.normalize("NFKD", texte) if not unicodedata.combining(c))
+
+
+def fabrique_perte_plausibilite(config: dict[str, Any], *, contraintes: Path = CONTRAINTES):
+    """Terme G = λ × pénalité ; None si λ = 0 (le run est alors exactement A)."""
+    lam = float(config.get("plausibilite", {}).get("lambda", 0.0))
+    if lam == 0.0:
+        return None
+    penalites = PenalitesPlausibilite.depuis_fichiers(contraintes)
+
+    def terme(generated: torch.Tensor, labels: torch.Tensor):
+        if penalites.vmin.device != generated.device:
+            penalites.to(generated.device)
+        total, familles = penalites(generated)
+        details = {"penalite_plausibilite": float(total.detach())}
+        details.update({f"penalite_{_ascii(f)}": float(v.detach()) for f, v in familles.items()})
+        return lam * total, details
+
+    return terme
+
+
+def options_runner(config: dict[str, Any]) -> dict[str, Any]:
+    """Arguments à passer à run_experiment ; aucun pour A (critique et perte de P2)."""
+    projection = config["model"].get("critique", "concat") == "projection"
+    return {
+        "critic_factory": fabrique_critique if projection else None,
+        "generator_loss_extra_factory": fabrique_perte_plausibilite,
+    }
+
+
+def construire_modeles(config: dict[str, Any]):
+    """Générateur + critique d'une config P3 (v2) ou d'un checkpoint v1."""
+    return build_models(config, critic_factory=options_runner(config)["critic_factory"])
+
+
+# ----------------------------------------------------------------------------
+# Mesure de la pénalité sur le protocole de validation de P2 (information)
+# ----------------------------------------------------------------------------
+def protocole_validation(config: dict[str, Any]) -> ValidationProtocol:
+    """Reconstruit le protocole de validation de P2 (mêmes lignes, labels, bruits)."""
+    artefacts = RACINE / config["paths"]["artifacts_dir"]
+    variables = json.loads((artefacts / "matrix_layout.json").read_text(encoding="utf-8"))["features"]
+    labels = json.loads((artefacts / "label_encoding.json").read_text(encoding="utf-8"))
+    val = pd.read_parquet(RACINE / config["paths"]["processed_dir"] / "val_scaled.parquet",
+                          columns=variables + ["label"])
+    v = config["validation"]
+    return build_validation_protocol(
+        val[variables].to_numpy(np.float32), val["label"].map(labels).to_numpy(np.int64),
+        latent_dim=int(config["model"]["latent_dim"]), seed=int(v["seed"]),
+        samples_per_class=int(v["samples_per_class"]), batch_size=int(v["batch_size"]),
+        interval_critic_updates=v.get("interval_critic_updates"),
+    )
 
 
 @torch.no_grad()
-def penalite_validation(generator, penalites, val_loader, latent_dim, device, max_batches=50) -> float:
-    """Pénalité moyenne d'exemples générés pour les labels de la validation (information seulement)."""
+def penalite_sur_protocole(generator, protocole: ValidationProtocol, penalites: PenalitesPlausibilite,
+                           device: str | torch.device = "cpu") -> dict[str, float]:
+    """Pénalité moyenne des exemples générés avec les bruits et labels figés de la validation."""
     etait_en_train = generator.training
     generator.eval()
-    valeurs = []
-    for i, (_, labels) in enumerate(val_loader):
-        if i >= max_batches:
-            break
-        labels = labels.to(device)
-        faux = generator(torch.randn(len(labels), latent_dim, device=device), labels)
-        valeurs.append(float(penalites(faux)[0]))
+    penalites = penalites.to(device)
+    faux = torch.cat([
+        generator(protocole.latent[i:i + protocole.batch_size].to(device),
+                  protocole.labels[i:i + protocole.batch_size].to(device))
+        for i in range(0, len(protocole.labels), protocole.batch_size)
+    ])
     generator.train(etait_en_train)
-    return float(np.mean(valeurs))
+    total, familles = penalites(faux)
+    return {"penalite_plausibilite": float(total),
+            **{f"penalite_{_ascii(f)}": float(v) for f, v in familles.items()}}
 
 
-# ----------------------------------------------------------------------------
-# Boucle d'entraînement : copie de train_wgan_gp (Personne 2) + λ × pénalité
-# Les lignes ajoutées sont marquées « [P3] ».
-# ----------------------------------------------------------------------------
-def entrainer(generator, critic, train_loader, val_loader, cfg, dossier, penalites,
-              *, reprise=None, smoke=False):
-    train_cfg = cfg["training"]
-    lam = float(cfg["plausibilite"]["lambda"])                                    # [P3]
-    device = torch.device(cfg.get("device", "cuda" if torch.cuda.is_available() else "cpu"))
+def bilan_validation(run_dir: Path, config: dict[str, Any], *, protocole: ValidationProtocol | None = None,
+                     device: str = "cpu") -> dict[str, Any]:
+    """Écrit `p3_validation.json` pour latest.pt (point retenu par P2 au budget final).
+
+    Contient : empreinte du protocole (doit être identique pour tous les runs P3 et A-C2),
+    distance de validation de P2 et pénalité de plausibilité sur la validation.
+    """
+    protocole = protocole or protocole_validation(config)
+    enregistre = json.loads((run_dir / "validation_protocol.json").read_text(encoding="utf-8"))
+    if enregistre["fingerprint_sha256"] != protocole.metadata["fingerprint_sha256"]:
+        raise RuntimeError("Empreinte du protocole de validation différente de celle du run.")
+    generator, _ = construire_modeles(config)
+    etat = load_checkpoint(run_dir / "checkpoints" / "latest.pt", generator, map_location=device)
     generator.to(device)
-    critic.to(device)
-    penalites.to(device)                                                          # [P3]
-    opt_g = torch.optim.Adam(generator.parameters(), lr=train_cfg["lr_g"], betas=tuple(train_cfg["betas"]))
-    opt_c = torch.optim.Adam(critic.parameters(), lr=train_cfg["lr_c"], betas=tuple(train_cfg["betas"]))
-    dossier = Path(dossier)
-    start_epoch, global_step, history, best_val = 0, 0, [], float("inf")
-
-    if reprise is not None:
-        state = load_checkpoint(reprise, generator, critic, opt_g, opt_c,
-                                map_location=device, restore_rng=True)
-        if state["config"].get("model") != cfg.get("model") or \
-                state["config"].get("plausibilite") != cfg.get("plausibilite"):   # [P3]
-            raise ValueError("Le checkpoint ne correspond pas à cette configuration (modèle ou λ).")
-        start_epoch = int(state["epoch"]) + 1
-        global_step = int(state["global_step"])
-        history = list(state.get("history", []))
-        best_val = float(state.get("best_val", float("inf")))
-
-    end_epoch = start_epoch + 1 if smoke else int(train_cfg["epochs"])
-    if start_epoch >= end_epoch:
-        print(f"Entraînement déjà terminé (époque {start_epoch - 1}).")
-        return history
-    n_critic = int(train_cfg["n_critic"])
-    max_batches = int(train_cfg.get("smoke_batches", n_critic)) if smoke else None
-    gp_weight = float(train_cfg["gp_weight"])
-    latent_dim = int(cfg["model"]["latent_dim"])
-
-    for epoch in range(start_epoch, end_epoch):
-        debut = time.time()                                                      # [P3]
-        generator.train()
-        critic.train()
-        sums = {"critic_loss": 0.0, "generator_loss": 0.0, "gradient_penalty": 0.0,
-                "penalite_plausibilite": 0.0}                                     # [P3]
-        n_batches = n_g_updates = 0
-        for batch_index, (real, labels) in enumerate(train_loader):
-            if max_batches is not None and batch_index >= max_batches:
-                break
-            real, labels = real.to(device, non_blocking=True), labels.to(device, non_blocking=True)
-            batch_size = real.shape[0]
-
-            # --- Critique (identique à la Personne 2) ---
-            opt_c.zero_grad(set_to_none=True)
-            with torch.no_grad():
-                fake = generator(torch.randn(batch_size, latent_dim, device=device), labels)
-            real_score = critic(real, labels)
-            fake_score = critic(fake, labels)
-            gp = gradient_penalty(critic, real, fake, labels)
-            critic_loss = fake_score.mean() - real_score.mean() + gp_weight * gp
-            critic_loss.backward()
-            _ensure_finite_gradients(critic, "le critique")
-            opt_c.step()
-
-            # --- Générateur : une mise à jour toutes les n_critic ---
-            if (global_step + 1) % n_critic == 0:
-                for parameter in critic.parameters():
-                    parameter.requires_grad_(False)
-                opt_g.zero_grad(set_to_none=True)
-                generated = generator(torch.randn(batch_size, latent_dim, device=device), labels)
-                generator_loss = -critic(generated, labels).mean()
-                penalite, _ = penalites(generated)                                # [P3]
-                if lam > 0:                                                       # [P3]
-                    generator_loss = generator_loss + lam * penalite              # [P3]
-                generator_loss.backward()
-                _ensure_finite_gradients(generator, "le générateur")
-                opt_g.step()
-                for parameter in critic.parameters():
-                    parameter.requires_grad_(True)
-                sums["generator_loss"] += float(generator_loss.detach().cpu())
-                sums["penalite_plausibilite"] += float(penalite.detach().cpu())   # [P3]
-                n_g_updates += 1
-
-            sums["critic_loss"] += float(critic_loss.detach().cpu())
-            sums["gradient_penalty"] += float(gp.detach().cpu())
-            n_batches += 1
-            global_step += 1
-
-        if n_batches == 0 or n_g_updates == 0:
-            raise RuntimeError("Aucun batch complet traité ; réduisez batch_size ou vérifiez les données.")
-        n_val = int(train_cfg.get("validation_batches", 50))
-        val_distance = validate_generator(generator, val_loader, latent_dim, device, max_batches=n_val)
-        metrics = {
-            "epoch": float(epoch),
-            "critic_loss": sums["critic_loss"] / n_batches,
-            "generator_loss": sums["generator_loss"] / n_g_updates,
-            "gradient_penalty": sums["gradient_penalty"] / n_batches,
-            "val_distribution_distance": val_distance,
-            "penalite_plausibilite": sums["penalite_plausibilite"] / n_g_updates,                 # [P3]
-            "val_penalite_plausibilite": penalite_validation(                                     # [P3]
-                generator, penalites, val_loader, latent_dim, device, max_batches=n_val),
-            "duree_epoque_s": time.time() - debut,                                                 # [P3]
-        }
-        history.append(metrics)
-        print(json.dumps(metrics, ensure_ascii=False))
-
-        # Sélection de best.pt : même critère que la Personne 2 (distance de validation)
-        if val_distance < best_val:
-            best_val = val_distance
-            _save_checkpoint(dossier / "best.pt", generator, critic, opt_g, opt_c,
-                             epoch, global_step, cfg, history, best_val)
-        _save_checkpoint(dossier / "latest.pt", generator, critic, opt_g, opt_c,
-                         epoch, global_step, cfg, history, best_val)
-        interval = int(train_cfg.get("checkpoint_every", 10))
-        if interval > 0 and (epoch + 1) % interval == 0:
-            _save_checkpoint(dossier / f"epoch_{epoch + 1:04d}.pt", generator, critic, opt_g, opt_c,
-                             epoch, global_step, cfg, history, best_val)
-        dossier.mkdir(parents=True, exist_ok=True)
-        (dossier / "metrics.json").write_text(json.dumps(history, indent=2, ensure_ascii=False),
-                                              encoding="utf-8")
-    return history
+    bilan = {
+        "checkpoint": "latest.pt",
+        "critic_updates": int(etat["critic_updates"]),
+        "generator_updates": int(etat["generator_updates"]),
+        "validation_protocol_sha256": protocole.metadata["fingerprint_sha256"],
+        "val_distribution_distance": evaluate_validation_protocol(generator, protocole, torch.device(device)),
+        "plausibilite_lambda": float(config["plausibilite"]["lambda"]),
+        "critique": config["model"].get("critique", "concat"),
+        **penalite_sur_protocole(generator, protocole, PenalitesPlausibilite.depuis_fichiers(), device),
+    }
+    (run_dir / "p3_validation.json").write_text(json.dumps(bilan, indent=2, ensure_ascii=False),
+                                                 encoding="utf-8")
+    return bilan
 
 
 # ----------------------------------------------------------------------------
-def main() -> None:
-    parser = argparse.ArgumentParser(description="Entraîne le modèle A (λ=0), B (λ>0) ou C (B + critique à projection).")
-    parser.add_argument("--modele", choices=["A", "B", "C"], required=True)
-    parser.add_argument("--lambda", dest="lam", type=float, default=1.0,
-                        help="force de la pénalité pour les modèles B et C (ignorée pour A)")
-    parser.add_argument("--donnees", type=Path, default=DONNEES,
-                        help="dossier contenant train_scaled.parquet et val_scaled.parquet")
-    parser.add_argument("--sortie", type=Path, default=None,
-                        help="dossier des checkpoints (défaut : cybervision_plausibility/sorties/modele_X)")
-    parser.add_argument("--epoques", type=int, default=None,
-                        help="nombre d'époques (défaut : celui de model_a.yaml, soit 100)")   # [P3] essais courts
-    parser.add_argument("--smoke", action="store_true", help="test rapide : 5 batches seulement")
-    parser.add_argument("--reprendre", action="store_true",
-                        help="reprendre depuis latest.pt du dossier de sortie s'il existe")
-    args = parser.parse_args()
+def lancer(config_p3: str | Path | None = None, *, lambda_plaus: float | None = None,
+           run_root: str | Path = RUNS, run_name: str | None = None, resume_run: str | Path | None = None,
+           seed: int | None = None, critic_updates: int | None = None, device: str | None = None,
+           dry_run: bool = False) -> Path:
+    """Lance (ou reprend) un run P3 avec le runner de P2, puis écrit p3_validation.json."""
+    run_root = Path(run_root)
+    config_path = None
+    if resume_run is not None:
+        if config_p3 is not None or lambda_plaus is not None:
+            raise ValueError("Une reprise utilise la config_effective.yaml du run : ne pas passer --config/--lambda.")
+        effective = yaml.safe_load((Path(resume_run) / "config_effective.yaml").read_text(encoding="utf-8"))
+    else:
+        effective = charger_config(config_p3, lambda_plaus=lambda_plaus)
+        run_root.mkdir(parents=True, exist_ok=True)
+        with tempfile.NamedTemporaryFile("w", suffix=".yaml", dir=run_root, delete=False,
+                                         encoding="utf-8") as f:
+            yaml.safe_dump(effective, f, sort_keys=False, allow_unicode=True)
+            config_path = Path(f.name)
+    try:
+        run_dir = run_experiment(
+            config_path, run_root=run_root, run_name=run_name, resume_run=resume_run, seed=seed,
+            critic_updates=critic_updates, device=device, dry_run=dry_run, **options_runner(effective),
+        )
+    finally:
+        if config_path is not None:
+            config_path.unlink(missing_ok=True)
+    if not dry_run:
+        config_run = yaml.safe_load((run_dir / "config_effective.yaml").read_text(encoding="utf-8"))
+        bilan_validation(run_dir, config_run)
+    return run_dir
 
-    cfg = yaml.safe_load(CONFIG_A.read_text(encoding="utf-8"))
-    cfg["project"]["name"] = f"cybervision-modele-{args.modele}"
-    cfg["plausibilite"] = {"lambda": 0.0 if args.modele == "A" else args.lam}
-    if args.modele == "C":                                                        # [P3] modèle C
-        cfg["model"]["critique"] = "projection"
-    if args.epoques is not None:                                                  # [P3] essais courts
-        cfg["training"]["epochs"] = args.epoques
-    sortie = args.sortie or DOSSIER / "sorties" / f"modele_{args.modele}{'_smoke' if args.smoke else ''}"
-    reprise = sortie / "latest.pt" if args.reprendre and (sortie / "latest.pt").exists() else None
 
-    print(f"Modèle {args.modele} | λ = {cfg['plausibilite']['lambda']} | sortie : {sortie}")
-    set_seed(cfg["project"]["seed"])
-    train_loader, val_loader = charger_donnees(cfg, args.donnees, cfg["project"]["seed"])
-    generator, critic = construire_modeles(cfg)
-    penalites = PenalitesPlausibilite.depuis_fichiers()
-    entrainer(generator, critic, train_loader, val_loader, cfg, sortie, penalites,
-              reprise=reprise, smoke=args.smoke)
-    print(f"Terminé. Checkpoints et metrics.json dans {sortie}")
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description="Entraîne une variante P3 avec le runner de P2.")
+    parser.add_argument("--config", type=Path, help="config P3 (cybervision_plausibility/configs/*.yaml)")
+    parser.add_argument("--lambda", dest="lam", type=float, help="surcharge de plausibilite.lambda")
+    parser.add_argument("--seed", type=int)
+    parser.add_argument("--critic-updates", type=int, help="surcharge du budget (essais seulement)")
+    parser.add_argument("--smoke", action="store_true", help="test rapide : 5 updates critique")
+    parser.add_argument("--run-root", type=Path, default=RUNS)
+    parser.add_argument("--run-name")
+    parser.add_argument("--resume-run", type=Path)
+    parser.add_argument("--device", choices=("cpu", "cuda"))
+    parser.add_argument("--dry-run", action="store_true")
+    args = parser.parse_args(argv)
+    if args.resume_run is None and args.config is None:
+        parser.error("--config est obligatoire (sauf avec --resume-run).")
+    budget = 5 if args.smoke else args.critic_updates
+    run_dir = lancer(args.config, lambda_plaus=args.lam, run_root=args.run_root, run_name=args.run_name,
+                     resume_run=args.resume_run, seed=args.seed, critic_updates=budget,
+                     device=args.device, dry_run=args.dry_run)
+    print(f"Run : {run_dir}")
+    if (run_dir / "p3_validation.json").is_file():
+        print((run_dir / "p3_validation.json").read_text(encoding="utf-8"))
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())
