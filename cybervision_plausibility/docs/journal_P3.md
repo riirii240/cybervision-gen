@@ -83,7 +83,7 @@ Conclusion : le code et la config sont identiques ; l'écart vient du **contenu 
 | Labels triés par `row_uid` | `032d82c9f442cd6bc27eb242a735756efa52c42ec57922f54935fa2e0f8aafb6` |
 | SHA-256 de `train_scaled.parquet` | `e2973dafd3f2fc993bb1e67a708fdfe4d1ba29c746cd51fa78e5ee6c17f77f2f` |
 
-**Conséquence : aucune comparaison avec A-C2 n'est valide tant que l'empreinte n'est pas 82563aec….**
+**[CORRIGÉ le 12/12 après le run Colab — CONCLUSION FAUSSE, voir « Cause exacte de l'écart d'empreinte »]** **Conséquence : aucune comparaison avec A-C2 n'est valide tant que l'empreinte n'est pas 82563aec….**
 
 ### Livraison P2 (`CyberVision_P2_Final/`, lecture seule) — checkpoints et empreinte
 Checkpoints de référence A-C2 (`Resultats_Complets_V4/experiments/`), vérifiés :
@@ -158,7 +158,7 @@ réévalués avec `outils/reevaluer_reference_p2.py` (option `--sans-condition`,
 (0,10477 pour la seed 42, 0,11376 pour la seed 43).
 
 **Justification** :
-1. L'empreinte du protocole de validation de P2 (`82563aec…`) diffère de la nôtre (`91d9107b…`) alors
+**[CORRIGÉ le 12/12 après le run Colab — CONCLUSION FAUSSE, voir « Cause exacte de l'écart d'empreinte »]** 1. L'empreinte du protocole de validation de P2 (`82563aec…`) diffère de la nôtre (`91d9107b…`) alors
    que code, configuration, artefacts, versions des bibliothèques et effectifs sont identiques
    (entrée précédente) : l'écart vient du contenu de `val_scaled.parquet`.
 2. Le dataset Kaggle de P2 (`safiatirar/cybervision-gen-p2-v4-final`) est privé : ses fichiers ne
@@ -166,7 +166,7 @@ réévalués avec `outils/reevaluer_reference_p2.py` (option `--sans-condition`,
 3. Nos données sont vérifiées contre P1 (6 listes d'identifiants conformes au `MANIFEST.json`).
    Comparer A, B et C sur les MÊMES données et le MÊME protocole impose de réentraîner A dessus.
 
-**Conséquence** : l'empreinte de référence est désormais
+**[CORRIGÉ le 12/12 après le run Colab — CONCLUSION FAUSSE, voir « Cause exacte de l'écart d'empreinte »]** **Conséquence** : l'empreinte de référence est désormais
 `91d9107be13190985efeafb06376cfeb49bb2b1ad07a37f984a58bd403db1028` (données P1) pour tous les runs P3
 et pour le A réentraîné (règle n°3 de `CLAUDE.md` mise à jour). Données de référence :
 `val_scaled.parquet` `f854703b…`, `train_scaled.parquet` `e2973daf…` (`outils/empreinte_donnees.py`).
@@ -226,7 +226,7 @@ vérifiée, notre protocole `91d9107b…`). SHA-256 des checkpoints conformes (`
 Contre-vérification sur les `best.pt` de P2 (autres poids) : seed 42 (10 000 C) écart −7,45e-9 ; seed 43
 (9 000 C, distance P2 0,11062712781131268) écart −1,68e-8.
 
-**Constat (à confirmer, pas une conclusion)** : des écarts de l'ordre de 1e-8 (arrondi float32 GPU/CPU)
+**[CORRIGÉ le 12/12 après le run Colab — CONCLUSION FAUSSE, voir « Cause exacte de l'écart d'empreinte »]** **Constat (à confirmer, pas une conclusion)** : des écarts de l'ordre de 1e-8 (arrondi float32 GPU/CPU)
 sur 4 jeux de poids indiquent que les 1 771 lignes sélectionnées (valeurs, labels) et les bruits de
 notre protocole sont les mêmes que ceux de P2. L'écart d'empreinte viendrait alors seulement des
 `selected_indices` (positions des lignes dans le fichier), donc d'un ordre global des lignes différent
@@ -593,3 +593,63 @@ Vraies données P1 dans un faux Drive, code décompressé depuis le zip, étapes
   commence par « VARIANTE DE REPLI, NON ADMISSIBLE » ; `choix_variante.md` écrit « NON ADMISSIBLE (repli) ». Variante admissible : `"admissible": true`,
   `"repli": null`. Test : `test_repli_sur_B_seulement_si_B_existe_et_repli_marque_dans_json_et_rapport`.
 - Dossier Drive renommé **`CyberVision_P3_v2`** : `DRIVE_DIR` du notebook 04 et du guide mis à jour.
+
+## 2026-12-12 — Run réel Colab : cause exacte de l'écart d'empreinte (Windows ≠ Linux) ; la conclusion « écart de données » était FAUSSE
+
+### Constat
+Run Colab (SMOKE=False, Tesla T4, torch 2.14.1, numpy 2.4.6, Linux) : 13 SHA-256 de données conformes, 206 tests passés, A-C2 terminés
+(seed 42 : distance **0,10416** ; seed 43 : **0,11062**), puis arrêt à la tâche 3 : `A_c2_seed42 : empreinte 82563aec… ≠ 91d9107b…`.
+Avec nos données P1 vérifiées octet par octet, **Linux donne l'empreinte de P2 (`82563aec…`)**. L'écart venait donc de la **plateforme
+(Windows)**, pas des données : les entrées « l'écart vient du contenu de `val_scaled.parquet` », « ordre des lignes », « aucune comparaison
+n'est valide tant que l'empreinte n'est pas 82563aec » et la décision du 12/12 fondée sur « données différentes » reposaient sur une
+hypothèse non testée sur Linux. Elles sont marquées « CORRIGÉ » ci-dessus (texte d'origine conservé).
+
+### Cause exacte (prouvée avec `outils/diagnostic_empreinte.py`, `validation.py` de P2 NON modifié)
+L'empreinte est un SHA-256 de 4 tableaux (lignes réelles sélectionnées float32, labels int64, **bruit latent** float32, indices int64) et des
+réglages JSON. Même fichier `val_scaled.parquet` (`f854703b…`), mêmes versions de bibliothèques que Colab (WSL2 Ubuntu 24.04 :
+**numpy 2.4.6, torch 2.14.1**, identiques à Colab ; Windows : numpy 2.5.5, torch 2.15.0), SHA-256 par composant :
+
+| composant | Windows | Linux (WSL, mêmes versions que Colab) |
+|---|---|---|
+| valeurs de validation float32 | `c36bb112…` | `c36bb112…` identique |
+| labels int64 | `293ec98e…` | identique |
+| indices sélectionnés (int64, `dtype` intp = int64, 8 octets) | `4fe1a027…` | identique |
+| lignes réelles sélectionnées / labels sélectionnés | `b6b99781…` / `743b5e8f…` | identiques |
+| réglages JSON | identiques | identiques |
+| **bruit latent `torch.randn(1771, 128)` float32** | `8fdcb1f2…` | `baf3b6a6…` **DIFFÉRENT** |
+| **empreinte** | **`91d9107b…`** | **`82563aec…`** |
+
+- **Ni le dtype, ni `intp`, ni l'encodage, ni l'ordre des lignes** ne sont en cause (tous identiques, y compris la permutation).
+- Seul le bruit latent diffère : **2 226 valeurs sur 226 688 (0,98 %)** diffèrent, de **1 ULP (1 910)** ou **2 ULP (316)**, écart absolu max
+  **2,4e-7** ; les 4 premières valeurs sont identiques, la première différence est à l'indice 156. Un seul bit de différence change le SHA-256.
+- Cause : `torch.randn` CPU (Box–Muller : log / sqrt / cos / sin) n'est **pas reproductible au bit près entre builds** : Windows (MSVC) ≠ Linux
+  (GCC), à l'arrondi de la dernière unité près. Ce n'est ni la version de torch (Linux 2.14.1 et 2.15.0 : même bruit `baf3b6a6…` ; le journal du
+  12/12 notait déjà Windows 2.11 et 2.15 = `91d9107b…`), ni le jeu d'instructions (`ATEN_CPU_CAPABILITY` = default / avx2 / avx512 : sous
+  Windows avx2 = avx512 ≠ default ; sous Linux avx2 = avx512 ≠ default ; mais **aucun niveau Windows n'égale un niveau Linux**).
+- **Preuve causale (symétrique)** : en remplaçant SEUL le bruit latent par celui de l'autre plateforme, l'empreinte recalculée avec la fonction
+  de P2 (`_protocol_fingerprint`) devient : Windows + bruit Linux = **`82563aec…`** ; Linux + bruit Windows = **`91d9107b…`**.
+- Conséquence sur les résultats : le bruit de validation diffère de ≤ 2,4e-7 : négligeable pour les distances, mais l'empreinte (hachage exact)
+  n'est comparable qu'entre exécutions de la même plateforme.
+
+### Corrections
+- `entrainement.py` : `EMPREINTE_P2 = 82563aec…` (référence, plateforme d'entraînement Linux), `EMPREINTE_WINDOWS = 91d9107b…` (contrôle local),
+  `empreinte_attendue()` (Linux → P2 ; Windows → contrôle local ; autre plateforme → erreur technique) ; `EMPREINTE_REFERENCE` = valeur de la plateforme
+  courante ; `p3_validation.json` enregistre aussi la `plateforme`. Les sélections (`calibration_lambda`, `calibration_cls`) et le récapitulatif lisent
+  `empreinte_attendue()` ; le récapitulatif exige en plus **une seule empreinte** pour tous les runs du pipeline (sinon ÉCART).
+- **Runs A déjà faits sur le Drive réutilisés, pas relancés** : leur `p3_validation.json` porte `82563aec…` ; `_etat_run` les voit « termine » (budget atteint
+  + fichier présent) donc `lancer_reference_a` les saute ; la sélection les accepte sur Linux et les refuserait sous Windows (pas de mélange). Test :
+  `test_runs_A_deja_faits_sur_linux_sont_acceptes_par_la_reprise_et_la_selection`. (Leur champ `empreinte_reference` enregistré vaut `false` : il a été
+  calculé avec l'ancienne constante ; il n'est lu par aucun code.)
+- Tests : `test_empreinte_attendue_par_plateforme`, `test_empreinte_reelle_de_la_validation_vaut_la_valeur_attendue_sur_cette_plateforme` (données
+  réelles : `91d9107b…` sous Windows, `82563aec…` sous Linux — vérifié aux deux endroits), reprise des runs Colab.
+- `CLAUDE.md` règle n°3 et `GUIDE_COLAB_P3.md` mis à jour.
+
+### Comparabilité avec P2 rétablie ; A réentraîné conservé
+Sur Linux, notre protocole de validation EST celui de P2 (même empreinte `82563aec…`) : les distances A de P2 et les nôtres sont mesurées sur les
+mêmes lignes et les mêmes bruits. On garde notre A réentraîné (même budget, mêmes données, même seed que B et C) ; il **reproduit P2 à 0,6 % (seed 42 :
+0,10416 vs 0,10477) et 2,8 % (seed 43 : 0,11062 vs 0,11376)** (écarts relatifs −0,58 % et −2,76 %), sans être identique au bit (GPU différent, non-déterminisme).
+L'écart à A-C2 de P2 reste rapporté à titre d'information ; la référence du choix reste notre A. Les données d'entraînement de P2 (dataset Kaggle privé)
+restent invérifiables : seule la validation est prouvée identique (même empreinte).
+
+### Vérifications avant commit
+`python -m pytest -q cybervision_gan cybervision_plausibility` → **207 passed, 2 skipped, 0 échec** (Windows) ; `test_calibration_lambda.py` rejoué sous Linux (WSL, numpy 2.4.6 / torch 2.14.1) : 12 passed, dont le test d'empreinte réelle (`82563aec…`). Code P2 (`cybervision_gan`) non modifié.

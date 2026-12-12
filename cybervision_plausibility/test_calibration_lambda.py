@@ -8,6 +8,7 @@ import json
 
 import pandas as pd
 import pytest
+import torch
 import yaml
 
 import calibration_lambda as cl
@@ -141,3 +142,42 @@ def test_cycle_complet_lancer_reprendre_selectionner(mini_c2, tmp_path):
     with pytest.raises(ValueError, match="empreinte"):                  # empreinte de référence P1 exigée
         cl.selection_depuis_runs(racine, lambdas=(0.03, 0.3), sortie=sortie)
     assert pd.read_csv(sortie / "tableau.csv").shape[0] == 3
+
+
+# ----------------------------------------------------------------------------
+# Empreinte selon la plateforme (écart Windows / Linux : bruit latent torch.randn, voir journal)
+# ----------------------------------------------------------------------------
+def test_empreinte_attendue_par_plateforme():
+    import entrainement as en
+    assert en.empreinte_attendue("Linux") == en.EMPREINTE_P2 == "82563aecd418b50a3a3cc3d971132e3fb4a7ef324d05282bfb079d08931ff3be"
+    assert en.empreinte_attendue("Windows") == en.EMPREINTE_WINDOWS == "91d9107be13190985efeafb06376cfeb49bb2b1ad07a37f984a58bd403db1028"
+    with pytest.raises(RuntimeError, match="non qualifiée"):
+        en.empreinte_attendue("Darwin")
+    import platform
+    assert en.EMPREINTE_REFERENCE == en.empreinte_attendue(platform.system())
+
+
+def test_runs_A_deja_faits_sur_linux_sont_acceptes_par_la_reprise_et_la_selection(tmp_path, monkeypatch):
+    """Runs A terminés sur Colab (empreinte de P2) : `_etat_run` = terminé (ils ne sont pas relancés) et la sélection les accepte sur Linux."""
+    import entrainement as en
+    monkeypatch.setattr("platform.system", lambda: "Linux")
+    racine = tmp_path / "runs"
+    racine.mkdir()
+    for seed in (42, 43):
+        run = _faux_run(racine, cl.nom_run_a(seed), empreinte=en.EMPREINTE_P2, seed=seed)
+        (run / "checkpoints").mkdir()
+        torch.save({"critic_updates": 10000, "generator_updates": 2000}, run / "checkpoints" / "latest.pt")
+        assert cl._etat_run(run) == "termine"                          # sauté par lancer_reference_a, jamais relancé
+        assert cl.collecter(run, empreinte=en.empreinte_attendue(), seed=seed)["validation_protocol_sha256"] == en.EMPREINTE_P2
+    # sous Windows, ces mêmes runs sont REFUSÉS (empreinte d'une autre plateforme : pas de mélange)
+    with pytest.raises(ValueError, match="empreinte"):
+        cl.collecter(racine / cl.nom_run_a(42), empreinte=en.empreinte_attendue("Windows"), seed=42)
+
+
+def test_empreinte_reelle_de_la_validation_vaut_la_valeur_attendue_sur_cette_plateforme():
+    import entrainement as en
+    val = en.RACINE / "cybervision_data" / "data" / "processed" / "val_scaled.parquet"
+    if not val.is_file():
+        pytest.skip("val_scaled.parquet absent")
+    config = yaml.safe_load(cl.C2.read_text(encoding="utf-8"))          # config P2 : A-C2
+    assert en.protocole_validation(config).metadata["fingerprint_sha256"] == en.empreinte_attendue()

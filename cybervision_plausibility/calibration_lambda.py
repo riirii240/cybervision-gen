@@ -33,7 +33,7 @@ if str(DOSSIER) not in sys.path:
 
 import chemins  # noqa: E402
 from entrainement import (  # noqa: E402
-    CONFIGS, EMPREINTE_REFERENCE, RACINE, bilan_validation, charger_config, lancer,
+    CONFIGS, RACINE, bilan_validation, charger_config, empreinte_attendue, lancer,
 )
 from cybervision_gan.experiments.runner import run_experiment  # noqa: E402
 
@@ -200,9 +200,10 @@ def ecrire_resultats(tableau: pd.DataFrame, choix: dict[str, Any], sortie: Path 
     (sortie / "tableau.md").write_text("\n".join(texte) + "\n", encoding="utf-8")
 
 
-def selection_depuis_runs(run_root: Path = RUNS, *, lambdas=LAMBDAS, empreinte: str = EMPREINTE_REFERENCE,
+def selection_depuis_runs(run_root: Path = RUNS, *, lambdas=LAMBDAS, empreinte: str | None = None,
                           seed: int = SEED, sortie: Path = SORTIE):
     run_root = Path(run_root)
+    empreinte = empreinte or empreinte_attendue()           # Linux : empreinte de P2 ; Windows : contrôle local
     ligne_a = collecter(run_root / nom_run_a(seed), empreinte=empreinte, seed=seed)
     lignes_b = [collecter(run_root / nom_run_b(lam, seed), empreinte=empreinte, seed=seed) for lam in lambdas]
     tableau, choix = selectionner(ligne_a, lignes_b)

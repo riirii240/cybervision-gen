@@ -11,7 +11,7 @@ python cybervision_plausibility/outils/empreinte_donnees.py \
 ```
 Attendu : `val_scaled.parquet` = `f854703b4e391da6…`, `train_scaled.parquet` = `e2973dafd3f2fc99…`.
 Chaque run doit avoir l'empreinte de validation
-`91d9107be13190985efeafb06376cfeb49bb2b1ad07a37f984a58bd403db1028` (décision du 12/12, journal).
+`82563aecd418b50a3a3cc3d971132e3fb4a7ef324d05282bfb079d08931ff3be` sur Linux/Colab (celle de P2 ; `91d9107b…` sous Windows : voir journal, « Cause exacte de l'écart d'empreinte »).
 
 ## 1. Référence A-C2 réentraînée sur les données P1 (runner de P2, config C2 exacte)
 

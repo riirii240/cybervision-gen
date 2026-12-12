@@ -40,7 +40,7 @@ if str(DOSSIER) not in sys.path:
 
 import calibration_lambda as cl  # noqa: E402
 import chemins  # noqa: E402
-from entrainement import CONFIGS, EMPREINTE_REFERENCE, RACINE, charger_config, lancer  # noqa: E402
+from entrainement import CONFIGS, RACINE, charger_config, empreinte_attendue, lancer  # noqa: E402
 
 BASE = CONFIGS / "calibration_cls" / "B_cls_c2.yaml"
 LAMBDAS_CLS = (0.1, 0.5, 1.0)
@@ -148,9 +148,9 @@ def mesurer_run(run_dir: Path, *, juge=None, reference=None) -> dict[str, Any]:
 # ----------------------------------------------------------------------------
 # Sélection (CPU) : règle fixée avant les runs
 # ----------------------------------------------------------------------------
-def collecter_cls(run_dir: Path, *, empreinte: str = EMPREINTE_REFERENCE, seed: int = SEED) -> dict[str, Any]:
+def collecter_cls(run_dir: Path, *, empreinte: str | None = None, seed: int = SEED) -> dict[str, Any]:
     """p3_validation.json (empreinte, seed, budget vérifiés) + p3_fidelite.json."""
-    ligne = cl.collecter(Path(run_dir), empreinte=empreinte, seed=seed)
+    ligne = cl.collecter(Path(run_dir), empreinte=empreinte or empreinte_attendue(), seed=seed)
     fichier = Path(run_dir) / FICHIER_FIDELITE
     if not fichier.is_file():
         raise FileNotFoundError(f"{fichier} absent : lancer `calibration_cls.py mesurer` d'abord.")
@@ -221,9 +221,10 @@ def ecrire_resultats(tableau: pd.DataFrame, choix: dict[str, Any], sortie: Path 
     (sortie / "tableau.md").write_text("\n".join(texte) + "\n", encoding="utf-8")
 
 
-def selection_depuis_runs(run_root: Path = RUNS, *, lambdas=LAMBDAS_CLS, empreinte: str = EMPREINTE_REFERENCE,
+def selection_depuis_runs(run_root: Path = RUNS, *, lambdas=LAMBDAS_CLS, empreinte: str | None = None,
                           seed: int = SEED, sortie: Path = SORTIE, choix_plaus: Path = CHOIX_PLAUS):
     run_root = Path(run_root)
+    empreinte = empreinte or empreinte_attendue()
     choix_b = lire_choix_plausibilite(choix_plaus)
     ligne_a = collecter_cls(run_root / cl.nom_run_a(seed), empreinte=empreinte, seed=seed)
     ligne_b = collecter_cls(run_root / choix_b["run"], empreinte=empreinte, seed=seed)

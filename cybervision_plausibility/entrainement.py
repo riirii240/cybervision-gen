@@ -27,6 +27,7 @@ import argparse
 import contextlib
 import copy
 import json
+import platform
 import sys
 import tempfile
 import unicodedata
@@ -60,8 +61,26 @@ from reconstruction import avec_reconstruction  # noqa: E402
 CONFIGS = DOSSIER / "configs"
 RUNS = DOSSIER / "sorties" / "runs"          # jamais dans Git (sorties/ est ignoré)
 CLES_P3 = ("plausibilite", "classification_auxiliaire", "reconstruction")                   # sections propres à P3 (ignorées par P2)
-# Empreinte de référence du protocole de validation (données P1, décision du 12/12 : docs/journal_P3.md)
-EMPREINTE_REFERENCE = "91d9107be13190985efeafb06376cfeb49bb2b1ad07a37f984a58bd403db1028"
+# Empreinte du protocole de validation de P2, obtenue avec NOS données P1 sur Linux (Colab, torch 2.14.1 / numpy 2.4.6 ; WSL : même valeur).
+EMPREINTE_P2 = "82563aecd418b50a3a3cc3d971132e3fb4a7ef324d05282bfb079d08931ff3be"
+# Même protocole, mêmes données, sous Windows : seule la valeur du bruit latent diffère (torch.randn, 1 à 2 ULP sur ~1 % des valeurs,
+# MSVC ≠ GCC) ; voir docs/journal_P3.md (« Cause exacte de l'écart d'empreinte ») et outils/diagnostic_empreinte.py.
+EMPREINTE_WINDOWS = "91d9107be13190985efeafb06376cfeb49bb2b1ad07a37f984a58bd403db1028"
+
+
+def empreinte_attendue(systeme: str | None = None) -> str:
+    """Empreinte attendue sur la plateforme d'exécution : Linux (entraînement) = celle de P2 ; Windows = contrôle local.
+    Toutes les empreintes d'un même pipeline doivent être égales entre elles ET à cette valeur ; une plateforme non qualifiée
+    est une erreur technique (le bruit latent n'y est pas garanti identique)."""
+    systeme = systeme or platform.system()
+    if systeme == "Linux":
+        return EMPREINTE_P2
+    if systeme == "Windows":
+        return EMPREINTE_WINDOWS
+    raise RuntimeError(f"Plateforme {systeme!r} non qualifiée pour l'empreinte de validation (Linux ou Windows attendus).")
+
+
+EMPREINTE_REFERENCE = empreinte_attendue()           # valeur attendue sur CETTE plateforme
 
 
 # ----------------------------------------------------------------------------
@@ -273,6 +292,7 @@ def bilan_validation(run_dir: Path, config: dict[str, Any], *, protocole: Valida
         "seed": int(config["project"]["seed"]),
         "validation_protocol_sha256": protocole.metadata["fingerprint_sha256"],
         "empreinte_reference": protocole.metadata["fingerprint_sha256"] == EMPREINTE_REFERENCE,
+        "plateforme": platform.platform(),
         "val_distribution_distance": evaluate_validation_protocol(generator, protocole, torch.device(device)),
         "plausibilite_lambda": float(config.get("plausibilite", {}).get("lambda", 0.0)),
         "critique": config["model"].get("critique", "concat"),

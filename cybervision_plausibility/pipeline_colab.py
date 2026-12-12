@@ -19,7 +19,6 @@ from typing import Any
 
 DOSSIER = Path(__file__).resolve().parent
 RACINE = DOSSIER.parent
-EMPREINTE_REFERENCE = "91d9107be13190985efeafb06376cfeb49bb2b1ad07a37f984a58bd403db1028"
 
 # Estimations en minutes (GPU de type T4 ; run ≈ 90 s d'après P2, plus la pénalité / le classifieur ; NON mesurées sur Colab).
 ESTIMATIONS_MIN = {
@@ -362,6 +361,8 @@ def etape_recapitulatif(ctx: Contexte) -> dict[str, Any]:
     import calibration_cls as cc
     import calibration_lambda as cl
     import choix_variante as chv
+    from entrainement import empreinte_attendue
+    EMPREINTE_REFERENCE = empreinte_attendue()               # Linux : empreinte de P2 ; Windows (smoke local) : contrôle local
     choix = {"lambda_plaus": _lire(cl.SORTIE / "choix.json").get("lambda_retenu") if (cl.SORTIE / "choix.json").is_file() else None,
              "lambda_cls": _lire(cc.SORTIE / "choix.json").get("lambda_cls_retenu") if (cc.SORTIE / "choix.json").is_file() else None,
              "variante": _lire(chv.SORTIE).get("variante") if chv.SORTIE.is_file() else None}
@@ -374,6 +375,10 @@ def etape_recapitulatif(ctx: Contexte) -> dict[str, Any]:
                            "empreinte_conforme": b["validation_protocol_sha256"] == EMPREINTE_REFERENCE,
                            "distance": b["val_distribution_distance"], "penalite": b["penalite_plausibilite"]})
     ecarts = [l["run"] for l in lignes if not l["empreinte_conforme"]]
+    distinctes = sorted({l["empreinte"] for l in lignes})
+    if len(distinctes) > 1:                                  # tous les runs d'un même pipeline : UNE seule empreinte
+        ecarts = sorted(set(ecarts) | {l["run"] for l in lignes})
+        print(f"ÉCART : {len(distinctes)} empreintes différentes dans le même pipeline : {[e[:8] for e in distinctes]}")
     print("RÉCAPITULATIF DES CHOIX :", json.dumps(choix, ensure_ascii=False))
     print(f"Empreinte de référence : {EMPREINTE_REFERENCE}")
     for l in lignes:
