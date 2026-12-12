@@ -50,12 +50,13 @@ from cybervision_gan.training.validation import (  # noqa: E402
     ValidationProtocol, build_validation_protocol, evaluate_validation_protocol,
 )
 from contraintes import ARTEFACTS, CONTRAINTES  # noqa: E402
+from classifieur_auxiliaire import fabrique_perte_classification  # noqa: E402
 from critique_projection import CritiqueProjection  # noqa: E402  (modèle C)
 from penalites import PenalitesPlausibilite  # noqa: E402
 
 CONFIGS = DOSSIER / "configs"
 RUNS = DOSSIER / "sorties" / "runs"          # jamais dans Git (sorties/ est ignoré)
-CLES_P3 = ("plausibilite",)                   # sections propres à P3 (ignorées par P2)
+CLES_P3 = ("plausibilite", "classification_auxiliaire")                   # sections propres à P3 (ignorées par P2)
 # Empreinte de référence du protocole de validation (données P1, décision du 12/12 : docs/journal_P3.md)
 EMPREINTE_REFERENCE = "91d9107be13190985efeafb06376cfeb49bb2b1ad07a37f984a58bd403db1028"
 
@@ -91,6 +92,8 @@ def charger_config(chemin: str | Path, *, lambda_plaus: float | None = None) -> 
         config["plausibilite"]["lambda"] = float(lambda_plaus)
     if float(config["plausibilite"]["lambda"]) < 0:
         raise ValueError("plausibilite.lambda doit être positif ou nul.")
+    if float((config.get("classification_auxiliaire") or {}).get("lambda", 0.0)) < 0:
+        raise ValueError("classification_auxiliaire.lambda doit être positif ou nul.")
     critique = config["model"].get("critique", "concat")
     if critique not in ("concat", "projection"):
         raise ValueError(f"model.critique inconnu : {critique!r}")
@@ -131,12 +134,32 @@ def fabrique_perte_plausibilite(config: dict[str, Any], *, contraintes: Path = C
     return terme
 
 
+def fabrique_pertes_g(config: dict[str, Any]):
+    """Termes G de P3 : λ_plaus × pénalité + λ_cls × CE du classifieur gelé (somme ; None si les deux sont nuls)."""
+    termes = [t for t in (fabrique_perte_plausibilite(config), fabrique_perte_classification(config))
+              if t is not None]
+    if not termes:
+        return None
+    if len(termes) == 1:
+        return termes[0]
+
+    def somme(generated: torch.Tensor, labels: torch.Tensor):
+        total, details = 0.0, {}
+        for terme in termes:
+            valeur, d = terme(generated, labels)
+            total = total + valeur
+            details.update(d)
+        return total, details
+
+    return somme
+
+
 def options_runner(config: dict[str, Any]) -> dict[str, Any]:
     """Arguments à passer à run_experiment ; aucun pour A (critique et perte de P2)."""
     projection = config["model"].get("critique", "concat") == "projection"
     return {
         "critic_factory": fabrique_critique if projection else None,
-        "generator_loss_extra_factory": fabrique_perte_plausibilite,
+        "generator_loss_extra_factory": fabrique_pertes_g,
     }
 
 

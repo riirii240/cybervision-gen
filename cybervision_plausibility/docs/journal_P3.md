@@ -242,3 +242,47 @@ Le contrôle ci-dessus montre que la validation de P2 a le même contenu que la 
 même A sur nos fichiers, pour que A, B et C voient la même suite de batches à seed égale (l'ordre des
 lignes du train détermine les batches tirés par le `DataLoader`) : un seul facteur change entre A et
 chaque variante. Les checkpoints de P2 servent de **contrôle de reproduction**.
+
+## 2026-12-12 — Tâche 4 : classifieur auxiliaire gelé (CPU, aucun GPU)
+
+### Code
+- `classifieur_auxiliaire.py` : MLP 63→256→256→128→11 (SiLU, dropout 0,1, 110 k paramètres environ),
+  entraîné sur `train_scaled.parquet` (P1) avec tirage uniforme par classe (batch 512, Adam 1e-3, 6 000 pas),
+  **sélectionné sur `val_scaled.parquet`** (rappel moyen par classe, évalué tous les 250 pas), puis gelé
+  (`requires_grad=False`, `.grad=None`, `eval()`), poids hors Git (`sorties/classifieur_auxiliaire/`, `*.pt`),
+  métadonnées + SHA-256 versionnés (`resultats/v2/classifieur_auxiliaire/`). Le split test est refusé par `charger_xy`.
+- Différent de la RF de fidélité de P4 (`cybervision_eval`, sklearn `RandomForestClassifier`) : autre famille,
+  autre code, graine propre (20261212).
+- Perte G : `fabrique_perte_classification` (λ_cls × CE(clf(G(z,y)), y), `classification_auxiliaire.lambda` /
+  `dossier` / `sha256` dans la config) ; `entrainement.fabrique_pertes_g` additionne plausibilité et
+  classification ; λ_cls = 0 ⇒ `None` ⇒ run inchangé (non-régression bit à bit : `test_entrainement.py` passe).
+  Le critique n'est pas modifié. **Branchée mais pas encore lancée en entraînement** (tâche 5, GPU).
+- Régime réduit (tâche 10) : `entrainer --train <train_fracX.parquet> --sortie <dossier>` réentraîne sur la même fraction.
+
+### Commandes et résultats
+- `python cybervision_plausibility/classifieur_auxiliaire.py entrainer` : 83 s CPU, pas retenu 3 000,
+  SHA-256 des poids `0d1727236be299f1cb15403116cb2673bdcebbd6f5a21554de85045c18e41081`.
+- `python cybervision_plausibility/classifieur_auxiliaire.py verifier` : gelé = True, même SHA-256.
+- Validation (336 496 lignes) : rappel moyen par classe 0,9849 ; F1 macro 0,6040 ; détail dans
+  `resultats/v2/classifieur_auxiliaire/validation_par_classe.csv`.
+
+  | Classe | Rappel | Précision | Effectif val |
+  |---|---|---|---|
+  | BENIGN | 0,938 | 0,999 | 284 483 |
+  | Bot | 0,995 | 0,037 | 212 |
+  | PortScan | 0,969 | 0,062 | 388 |
+  | DoS Slowhttptest | 0,988 | 0,107 | 161 |
+  | DoS slowloris | 0,999 | 0,618 | 667 |
+  | SSH-Patator | 0,998 | 0,117 | 445 |
+  | Web Attack | 0,960 | 0,322 | 326 |
+  | autres (DDoS, GoldenEye, Hulk, FTP) | 0,99–1,00 | 0,83–1,00 | — |
+
+### Points à retenir
+- Rappels élevés pour toutes les classes, mais précisions faibles pour les classes rares : effet attendu
+  du tirage équilibré (a priori 1/11 par classe) appliqué à une validation très déséquilibrée (BENIGN 85 %).
+  Pour la perte auxiliaire, seul compte que le classifieur reconnaisse la classe demandée (rappel) ;
+  sa précision n'intervient pas. À ne pas présenter comme une performance de détection.
+- DoS Slowhttptest : 161 flux en validation, rappel bruité (±1 flux = 0,6 point).
+- Sélection : un seul entraînement, une seule graine ; rappel moyen quasi plat (0,97–0,985) après 2 000 pas.
+- Le classifieur a vu le train réel : les exemples générés qu'il reconnaît ne prouvent pas la fidélité
+  (la mesure de fidélité reste la RF de P4/tâche 8).
