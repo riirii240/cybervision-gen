@@ -1,3 +1,5 @@
 data/
 results/runs.jsonl
 !results/*.csv
+results_v2/runs.jsonl
+results_v2_essai/

@@ -1,0 +1,49 @@
+# =====================================================================
+# CyberVision Gen — Évaluation v2 (Personne 4) : ratios 0,5 / 1 / 2 et graines de GAN
+# Décisions fixées ICI, avant de voir les résultats. Chemins relatifs à ce fichier.
+# =====================================================================
+seed: 42                            # sous-échantillonnage du train (mêmes lignes pour tous les scénarios)
+classifier_seeds: [0, 1, 2]         # graines du CLASSIFIEUR (et de SMOTE)
+
+paths:
+  p1_dir: ../cybervision_data
+  real_dir: ../cybervision_data/data/processed
+  artifacts_dir: ../cybervision_data/artifacts
+  synthetic_dir: data/synthetic_v4  # un sous-dossier par modèle (contrat d'export de P2)
+  results_dir: results_v2
+
+# Modèles génératifs : nom court -> dossier livré (seed_XX/ratio_Y/ dedans).
+# Un modèle absent du disque est simplement ignoré (ex. B_recon tant que P3 n'a pas livré).
+gan_models:
+  A: model-a-calibration-c2-small   # P2, configuration C2
+  B_recon: p3-B-recon-c2            # P3, variante retenue (Drive de P3)
+gan_seeds: [42, 43]                 # graines du GÉNÉRATEUR (jamais mélangées dans une même expérience)
+ratios: [0.5, 1, 2]                 # synthétique / réel, par classe rare
+variant: synthetic_postprocessed.parquet   # évaluation principale
+ablation_variant: synthetic_raw.parquet    # sortie brute (avant arrondi / réparation), RF seulement
+run_ablation: true
+
+classes:
+  targets: [Bot, PortScan, DoS Slowhttptest]
+
+smote_k: 5
+
+train_subsample:
+  max_per_class: 200000             # grosses classes plafonnées ; classes rares gardées en entier
+
+models:
+  rf:
+    n_estimators: 100
+    n_jobs: -1
+  mlp:
+    hidden_layer_sizes: [256, 128]
+    batch_size: 1024
+    learning_rate_init: 0.001
+    max_iter: 40
+    early_stopping: true
+    n_iter_no_change: 5
+
+# Règle de verdict (écrite avant les résultats) : gain « net » si la différence appariée avec
+# le réel seul est positive pour TOUTES les paires (graine GAN, graine classifieur)
+# ET si sa moyenne dépasse 2 écarts-types.
+verdict_k_std: 2
