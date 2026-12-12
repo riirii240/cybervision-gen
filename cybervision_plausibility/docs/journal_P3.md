@@ -246,7 +246,7 @@ chaque variante. Les checkpoints de P2 servent de **contrôle de reproduction**.
 ## 2026-12-12 — Tâche 4 : classifieur auxiliaire gelé (CPU, aucun GPU)
 
 ### Code
-- `classifieur_auxiliaire.py` : MLP 63→256→256→128→11 (SiLU, dropout 0,1, 110 k paramètres environ),
+- `classifieur_auxiliaire.py` : MLP 63→256→256→128→11 (SiLU, dropout 0,1, 116 491 paramètres (mesuré, `parametres` du JSON)),
   entraîné sur `train_scaled.parquet` (P1) avec tirage uniforme par classe (batch 512, Adam 1e-3, 6 000 pas),
   **sélectionné sur `val_scaled.parquet`** (rappel moyen par classe, évalué tous les 250 pas), puis gelé
   (`requires_grad=False`, `.grad=None`, `eval()`), poids hors Git (`sorties/classifieur_auxiliaire/`, `*.pt`),
