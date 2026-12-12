@@ -5,9 +5,14 @@ Une variante est ADMISSIBLE si :
   1. distance de validation ≤ 1,10 × distance(A) ;
   2. pénalité de plausibilité de validation ≤ 1,10 × pénalité(B retenu) ;
   3. diversité moyenne des classes rares ≥ 0,90 × diversité(A) ;
-  4. taux de quasi-copies (moyenne des classes rares ; inclut les copies exactes) ≤ celui de A (comparaison exacte).
+  4. taux de quasi-copies (moyenne des classes rares ; inclut les copies exactes) ≤ taux de A + 0,1 % des exemples générés
+     (+ 0,001 en valeur absolue du taux).
+Copie = flux généré dont la distance euclidienne au plus proche flux du train réel de SA classe (espace normalisé [-1, 1]) est
+≤ τ_classe (`nn_thresholds.json`, percentile 1 des distances validation → train) ; copie exacte : distance ≤ 1e-6.
 Parmi les admissibles : meilleure fidélité RF ÉQUILIBRÉE moyenne des classes rares ; égalité (1e-12) → la plus simple dans
-l'ordre B, B_recon, C_aux, C_proj, C_proj_aux ; aucune admissible → B (documenté). B absent (λ_plaus = 0 : B = A) → arrêt.
+l'ordre B, B_recon, C_aux, C_proj, C_proj_aux ; aucune admissible → B (documenté).
+λ_plaus = 0 (B = A) : B n'existe pas, il est exclu du choix ; la référence de pénalité (condition 2) est A ; repli si aucune
+admissible : C_aux (contribution centrale) s'il existe, sinon la plus simple des variantes mesurées. Jamais d'arrêt scientifique.
 
 Entrées : les CSV de `comparaison_finale.py --seeds 42` (`metriques_par_seed.csv`, `instrumentation_runs.csv`) ; rien n'est saisi
 à la main. Sortie : `variante_retenue.json` (+ tableau CSV / Markdown).
@@ -33,10 +38,11 @@ import chemins  # noqa: E402
 ORDRE = ("B", "B_recon", "C_aux", "C_proj", "C_proj_aux")           # du plus simple au plus complexe
 SORTIE = chemins.RESULTATS_V2 / "variante_retenue.json"
 TOL_DISTANCE, TOL_PENALITE, TOL_DIVERSITE = 0.10, 0.10, 0.10
+TOL_COPIES = 0.001                                   # 0,1 % des exemples générés (taux en fraction)
 MOYENNE_RARES = "moyenne_rares"
 REGLE = ("admissible si distance ≤ 1,10 × A, pénalité ≤ 1,10 × pénalité(B retenu), diversité des classes rares ≥ 0,90 × A "
-         "et quasi-copies ≤ A ; parmi les admissibles, meilleure fidélité RF équilibrée moyenne des classes rares (après "
-         "réparation) ; égalité : ordre B, B_recon, C_aux, C_proj, C_proj_aux ; aucune admissible : B")
+         "et taux de quasi-copies ≤ taux de A + 0,1 % des exemples générés ; parmi les admissibles, meilleure fidélité RF équilibrée moyenne des classes rares (après "
+         "réparation) ; égalité : ordre B, B_recon, C_aux, C_proj, C_proj_aux ; aucune admissible : B (C_aux, sinon la plus simple, si λ_plaus = 0)")
 
 
 def mesures_depuis_csv(metriques: pd.DataFrame, instrumentation: pd.DataFrame, seed: int = 42) -> dict[str, dict[str, float]]:
@@ -60,12 +66,10 @@ def choisir(mesures: dict[str, dict[str, float]]) -> dict[str, Any]:
     """Applique la règle ; renvoie le contenu de `variante_retenue.json`."""
     if "A" not in mesures:
         raise ValueError("A-C2 (seed 42) absent des mesures : aucune comparaison possible.")
-    if "B" not in mesures:
-        raise ValueError("B absent (λ_plaus retenu = 0 : B = A, ou run manquant) : la règle ne s'applique pas telle quelle ; "
-                         "à traiter à la main et à documenter dans le journal.")
-    a, b = mesures["A"], mesures["B"]
+    a = mesures["A"]
+    b = mesures.get("B", a)                       # λ_plaus = 0 : B = A, référence de pénalité = A, B exclu des candidates
     seuils = {"distance_max": a["distance"] * (1 + TOL_DISTANCE), "penalite_max": b["penalite"] * (1 + TOL_PENALITE),
-              "diversite_min": a["diversite"] * (1 - TOL_DIVERSITE), "copies_max": a["copies"]}
+              "diversite_min": a["diversite"] * (1 - TOL_DIVERSITE), "copies_max": a["copies"] + TOL_COPIES}
     lignes = []
     for v in ORDRE:
         if v not in mesures:
@@ -83,11 +87,18 @@ def choisir(mesures: dict[str, dict[str, float]]) -> dict[str, Any]:
         raison = (f"meilleure fidélité RF équilibrée moyenne des classes rares ({retenue['fidelite']:.4f}) parmi "
                   f"{len(admissibles)} admissible(s) : {', '.join(r['variante'] for r in admissibles)}")
         variante = retenue["variante"]
-    else:
+    elif "B" in mesures:
         variante = "B"
         raison = "aucune variante admissible : B retenu par défaut (règle du journal)"
+    else:                                         # λ_plaus = 0 : pas de B
+        presentes = [r["variante"] for r in lignes]
+        if not presentes:
+            raise ValueError("Aucune variante candidate mesurée (runs absents) : erreur technique, pas un résultat.")
+        variante = "C_aux" if "C_aux" in presentes else presentes[0]
+        raison = (f"aucune variante admissible et B absent (λ_plaus = 0, B = A) : repli sur {variante} "
+                  "(C_aux = contribution centrale si présent, sinon la plus simple) — règle du journal")
     return {"variante": variante, "raison": raison, "regle": REGLE, "seed": 42, "seuils": seuils,
-            "reference_A": a, "tableau": lignes,
+            "reference_A": a, "reference_penalite": "B" if "B" in mesures else "A (λ_plaus = 0, B absent)", "tableau": lignes,
             "avertissement": "une seule seed pour le choix ; validation de DoS Slowhttptest bruitée (161 flux)"}
 
 

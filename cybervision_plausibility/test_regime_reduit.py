@@ -153,3 +153,34 @@ def test_surcharge_ne_peut_changer_que_processed_dir():
         charger_config(CONFIGS / "B_c2.yaml", surcharges={"paths": {"artifacts_dir": "x"}})
     with pytest.raises(ValueError):
         charger_config(CONFIGS / "B_c2.yaml", surcharges={"training": {"critic_updates_budget": 1}})
+
+
+# ---------------------------------------------------------------- λ = 0 : le pipeline ne s'arrête jamais sur un résultat scientifique
+def test_lambda_plaus_zero_les_variantes_restantes_ont_une_config(tmp_path):
+    """λ_plaus = 0 (B = A) : C_aux = A + aux, C_proj, C_proj + aux, B_recon = A + reconstruction ; seul B est sans objet."""
+    kw = _kw(tmp_path, lam_plaus=0.0, lam_cls=0.5)
+    for modele in ("C_aux", "C_proj", "C_proj_aux", "B_recon"):
+        for fraction in (None, 0.01):
+            if fraction and modele in ("C_aux", "C_proj_aux"):
+                continue                                           # classifieur de la fraction : testé dans test_config_reduite
+            c = rr.config_effective(modele, seed=42, fraction=fraction, **kw)
+            assert c["plausibilite"]["lambda"] == 0.0
+    assert rr.config_effective("C_aux", seed=42, **kw)["classification_auxiliaire"]["lambda"] == 0.5
+    assert rr.config_effective("B_recon", seed=42, **kw)["reconstruction"] == {"actif": True}
+    t = rr.taches("C_aux", choix_cls=kw["choix_cls"])
+    assert [r["modele"] for r in t["9"]] == ["A", "C_aux"] and [r["modele"] for r in t["10"]] == ["A", "C_aux"] * 3
+
+
+def test_lambda_cls_zero_les_variantes_restantes_ont_une_config(tmp_path):
+    kw = _kw(tmp_path, lam_plaus=0.1, lam_cls=0.0)
+    for modele in ("B", "C_proj", "B_recon"):
+        assert rr.config_effective(modele, seed=42, **kw)["plausibilite"]["lambda"] == 0.1
+    assert [r["modele"] for r in rr.taches("B_recon", choix_cls=kw["choix_cls"])["9"]] == ["A", "B_recon"]   # pas de C_aux
+
+
+def test_deux_lambda_a_zero_reste_B_recon_et_C_proj(tmp_path):
+    kw = _kw(tmp_path, lam_plaus=0.0, lam_cls=0.0)
+    for modele in ("C_proj", "B_recon"):
+        c = rr.config_effective(modele, seed=42, **kw)
+        assert c["plausibilite"]["lambda"] == 0.0 and not (c.get("classification_auxiliaire") or {}).get("lambda")
+    assert [r["modele"] for r in rr.taches("B_recon", choix_cls=kw["choix_cls"])["10"]] == ["A", "B_recon"] * 3

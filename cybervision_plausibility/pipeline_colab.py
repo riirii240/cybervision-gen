@@ -40,8 +40,15 @@ ESTIMATIONS_MIN = {
 class Contexte:
     """État du pipeline : dossiers, mode (smoke ou complet), appareil, référence réelle chargée à la demande."""
 
-    def __init__(self, drive: Path, repo: Path, smoke: bool, device: str, forcer: bool = False):
+    def __init__(self, drive: Path, repo: Path, smoke: bool, device: str, forcer: bool = False,
+                 forcer_zero: tuple[str, ...] = ()):
         self.drive, self.repo, self.smoke, self.device, self.forcer = Path(drive), Path(repo), smoke, device, forcer
+        if forcer_zero and not smoke:
+            raise ValueError("forcer_zero (test des cas λ = 0) est réservé au mode SMOKE : un choix scientifique ne se force pas.")
+        inconnus = set(forcer_zero) - {"lambda_plaus", "lambda_cls"}
+        if inconnus:
+            raise ValueError(f"forcer_zero : valeurs inconnues {sorted(inconnus)} (attendu : lambda_plaus, lambda_cls).")
+        self.forcer_zero = tuple(forcer_zero)
         self.sorties = self.drive / ("sorties_P3_smoke" if smoke else "sorties_P3")
         self.runs = self.sorties / "runs_v2"
         self.resultats = self.sorties / "resultats_v2"
@@ -70,7 +77,7 @@ class Contexte:
 
 
 def initialiser(drive: str | Path, repo: str | Path, *, smoke: bool = False, device: str | None = None,
-                forcer: bool = False) -> Contexte:
+                forcer: bool = False, forcer_zero: tuple[str, ...] = ()) -> Contexte:
     """À appeler UNE fois, avant tout import des modules P3 : pose les variables d'environnement de sortie et le sys.path."""
     drive, repo = Path(drive), Path(repo)
     try:
@@ -78,7 +85,7 @@ def initialiser(drive: str | Path, repo: str | Path, *, smoke: bool = False, dev
         device = device or ("cuda" if torch.cuda.is_available() else "cpu")
     except ImportError:
         device = device or "cpu"
-    ctx = Contexte(drive, repo, smoke, device, forcer)
+    ctx = Contexte(drive, repo, smoke, device, forcer, forcer_zero)
     ctx.runs.mkdir(parents=True, exist_ok=True)
     ctx.resultats.mkdir(parents=True, exist_ok=True)
     os.environ["P3_RUNS_V2"], os.environ["P3_RESULTATS_V2"] = str(ctx.runs), str(ctx.resultats)
@@ -165,6 +172,15 @@ def ecarter_runs_sans_checkpoint(run_root: Path) -> list[Path]:
     return ecartes
 
 
+def _forcer_choix_zero(chemin: Path, choix: dict[str, Any], cle: str, run: str) -> dict[str, Any]:
+    """SMOKE uniquement : remplace le choix par λ = 0 (cas λ = 0 du pipeline) ; marqué `force_smoke` dans choix.json."""
+    choix = {**choix, cle: 0.0, "run": run, "force_smoke": True,
+             "raison": "FORCÉ À 0 par le test smoke (aucune valeur scientifique) : exerce le cas λ = 0 du pipeline"}
+    Path(chemin).write_text(json.dumps(choix, indent=2, ensure_ascii=False), encoding="utf-8")
+    print(f"⚠ SMOKE : {cle} forcé à 0 pour tester le cas λ = 0.")
+    return choix
+
+
 def _lire(chemin: Path) -> dict[str, Any]:
     return json.loads(Path(chemin).read_text(encoding="utf-8"))
 
@@ -220,8 +236,13 @@ def etape_tache3(ctx: Contexte) -> dict[str, Any]:
         print("choix.json déjà écrit : relu, pas recalculé.")
         return _lire(choix_fichier)
     tableau, choix = cl.selection_depuis_runs(ctx.runs)
+    if "lambda_plaus" in ctx.forcer_zero:
+        choix = _forcer_choix_zero(choix_fichier, choix, "lambda_retenu", cl.nom_run_a(cl.SEED))
     print(tableau[["run", "lambda_plaus", "distance_finale", "penalite_validation", "admissible", "retenu"]].to_string(index=False))
     print(f"λ_plaus retenu : {choix['lambda_retenu']}" + (f" ({choix['raison']})" if "raison" in choix else ""))
+    if float(choix["lambda_retenu"]) <= 0:
+        print("ℹ λ_plaus = 0 : B = A. B est exclu du choix de variante ; le pipeline continue avec C_aux, C_proj, "
+              "C_proj + aux et B_recon (= A + reconstruction). Résultat scientifique, pas une erreur.")
     return choix
 
 
@@ -252,9 +273,14 @@ def etape_tache5(ctx: Contexte) -> dict[str, Any]:
     choix_b = cc.lire_choix_plausibilite()
     _mesurer_fidelite(ctx, [cl.nom_run_a(cc.SEED), choix_b["run"]] + [cc.nom_run_cls(l) for l in cc.LAMBDAS_CLS])
     tableau, choix = cc.selection_depuis_runs(ctx.runs)
+    if "lambda_cls" in ctx.forcer_zero:
+        choix = _forcer_choix_zero(choix_fichier, choix, "lambda_cls_retenu", choix_b["run"])
     print(tableau[["run", "lambda_cls", "distance_finale", "penalite_validation", "rappel_rare_moyen",
                    "diversite_rare_moyenne", "candidat", "retenu"]].to_string(index=False))
     print(f"λ_cls retenu : {choix['lambda_cls_retenu']}" + (f" ({choix['raison']})" if "raison" in choix else ""))
+    if float(choix["lambda_cls_retenu"]) <= 0:
+        print("ℹ λ_cls = 0 : C_aux = B (ou A si λ_plaus = 0). C_aux et C_proj + aux sont omis ; le pipeline continue. "
+              "Résultat scientifique, pas une erreur.")
     if choix.get("controle_equilibre_requis"):
         print("⚠ La pénalité de plausibilité a remonté au λ_cls retenu : essai de contrôle à λ_plaus voisin à prévoir "
               "(brief, tâche 5), à documenter dans le journal.")

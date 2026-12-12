@@ -538,3 +538,50 @@ Notebook unique `notebooks/04_P3_v2_complet.ipynb` + module `pipeline_colab.py` 
 - **Non vérifié** : durées réelles sur GPU (estimations seulement), exécution sur Colab réel (Drive monté, `google.colab`), reprise d'un run
   interrompu en cours de route par le pipeline (logique `_etat_run` de P2/P3 déjà testée, pas ce chemin de bout en bout), tout résultat scientifique.
 - Vérification avant commit : `python -m pytest -q cybervision_gan cybervision_plausibility` → **194 passed, 2 skipped, 0 échec**.
+
+## 2026-12-12 — Deux corrections avant Colab (« corrigé avant tout run réel »)
+
+Aucun run scientifique n'existe à cet instant : ces corrections précèdent donc tout résultat.
+
+### 1. Aucune étape ne s'arrête sur un résultat scientifique
+- **Principe** : le notebook ne s'arrête que sur une **erreur technique** (fichier ou run manquant, pytest en échec) ou un **hash / une
+  empreinte non conforme**. Un λ retenu = 0 est un résultat, pas une erreur.
+- **λ_plaus = 0 (B = A)** — avant : `choix_variante.choisir` levait « B absent » et arrêtait le pipeline. Maintenant : B est exclu des
+  candidates ; la référence de la condition 2 (pénalité ≤ 1,10 × …) devient **A** ; le pipeline continue avec **C_aux (A + aux), C_proj,
+  C_proj + aux et B_recon (= A + reconstruction)**. Repli si aucune variante n'est admissible (B n'existant pas) : **C_aux**
+  (contribution centrale) s'il existe, sinon la plus simple des variantes mesurées (ordre B_recon, C_aux, C_proj, C_proj_aux) ; `raison`
+  l'écrit dans `variante_retenue.json`. Seule « aucune variante mesurée » (runs absents) reste une erreur technique.
+- **λ_cls = 0** — C_aux et C_proj + aux sont omis (étape variantes, tâche 9, comparaison finale : déjà gérés) ; vérifié par les tests
+  ci-dessous et par le smoke.
+- **Tests ajoutés** : `test_choix_variante.py` (B absent, repli C_aux, repli sans C_aux, A seul = erreur technique, tolérance de copies,
+  lecture du fichier par les tâches 9/10), `test_regime_reduit.py` (configs de C_aux / C_proj / C_proj + aux / B_recon à λ_plaus = 0 ;
+  λ_cls = 0 ; les deux à 0 ; `taches`), `test_pipeline_colab.py` (forçage λ = 0 réservé au smoke).
+- **Outil de smoke** : `pc.initialiser(..., forcer_zero=("lambda_plaus", "lambda_cls"))` (paramètre `FORCER_ZERO` du notebook) remplace
+  le choix par λ = 0 après la sélection, uniquement avec `smoke=True` (sinon `ValueError`) ; le `choix.json` porte `force_smoke: true`.
+
+### 2. Copies : définition exacte et critère d'admissibilité
+- **Définition d'une copie** (mesure de P1/P2, `cvgen_data.audit.near_duplicate_rate`, inchangée) : un flux généré d'une classe est une
+  **quasi-copie** si sa **distance euclidienne** au plus proche flux du **train réel de la même classe**, dans l'espace normalisé [-1, 1]
+  (63 variables, `FlowScaler` de P1), est **≤ τ_classe** ; une **copie exacte** si cette distance est ≤ 1e-6. Les copies exactes sont
+  comprises dans les quasi-copies. τ_classe = percentile 1 des distances validation → train de la classe
+  (`cybervision_data/artifacts/nn_thresholds.json`, règle « percentile 1.0 »). Valeurs : BENIGN 6,99e-4 ; Bot 2,79e-3 ; DDoS 1,40e-4 ;
+  DoS GoldenEye 1,66e-3 ; DoS Hulk 4,86e-3 ; DoS Slowhttptest 1,19e-7 ; DoS slowloris 0 (⇒ seules les copies exactes comptent) ;
+  FTP-Patator 1,80e-3 ; PortScan 1,17e-4 ; SSH-Patator 3,15e-3 ; Web Attack 2,89e-4. Un exemple non mémorisé a donc ~1 % de chance
+  d'être une « copie » par construction.
+- **Taux** = copies / exemples générés de la classe (fraction dans [0, 1]) ; critère de choix : **moyenne des 3 classes rares**, après réparation.
+- **Critère d'admissibilité (condition 4, modifiée)** : taux de copies de la variante **≤ taux de A + 0,1 % des exemples générés**, c'est-à-dire
+  ≤ taux(A) + 0,001 (`choix_variante.TOL_COPIES`). Avant : ≤ taux(A) sans tolérance (A à 0 copie excluait tout bruit). Les autres conditions
+  sont inchangées (distance ≤ 1,10 × A ; pénalité ≤ 1,10 × référence ; diversité ≥ 0,90 × A).
+
+### Smoke refait avec les cas λ = 0 forcés (CPU local, 5 updates, `SKIP_TESTS` ; aucune valeur scientifique)
+Vraies données P1 dans un faux Drive, code décompressé depuis le zip, étapes `pipeline_colab` enchaînées (pytest lancé à part, ci-dessous).
+- **λ_plaus = 0 ET λ_cls = 0 forcés** : toutes les étapes terminées (`SMOKE TERMINE`), 13 fichiers de données conformes, **17 runs, toutes les
+  empreintes = `91d9107b…`**. Étape variantes : C_proj + aux omis (message) ; choix de variante : B et C_aux absents, candidates
+  B_recon et C_proj → **B_recon** ; tâche 9 / régime réduit / comparaison finale / récapitulatif sans arrêt.
+- **λ_plaus = 0 seul forcé** (λ_cls = 0,1 naturel) : **19 runs, empreintes toutes conformes** ; candidates C_aux, C_proj, C_proj + aux, B_recon
+  (4 admissibles, égalité de fidélité à 0 → B_recon, la plus simple) ; aucun arrêt.
+- Un premier essai a échoué pour une raison technique propre au script de smoke (pas de garde `__main__` sous Windows + UnicodeEncodeError
+  de la console cp1252) : corrigé dans le script, pas dans le pipeline.
+- `python -m pytest -q cybervision_gan cybervision_plausibility` → **203 passed, 2 skipped, 0 échec** (194 avant : +9). Code P2 non touché
+  (`cybervision_gan` inchangé). Aucune donnée privée dans `git status`.
+- **Non vérifié** : Colab réel, GPU, durées réelles ; le smoke ne dit rien sur la science (5 updates).

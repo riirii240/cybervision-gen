@@ -28,7 +28,7 @@ def test_meilleure_fidelite_parmi_les_admissibles():
     ("distance", _m(distance=0.1101, fidelite=0.99)),          # > 1,10 × 0,10
     ("penalite", _m(penalite=1.101, fidelite=0.99)),           # > 1,10 × pénalité(B) = 1,1
     ("diversite", _m(diversite=0.80999, fidelite=0.99)),       # < 0,90 × 0,9
-    ("copies", _m(copies=1e-6, fidelite=0.99)),                # A à 0 copie : toute augmentation exclut
+    ("copies", _m(copies=0.0011, fidelite=0.99)),              # A à 0 copie : > A + 0,1 % exclut
 ])
 def test_chaque_condition_exclut(cas, x):
     r = chv.choisir(_base(C_aux=x))
@@ -38,7 +38,7 @@ def test_chaque_condition_exclut(cas, x):
 
 
 def test_bornes_incluses():
-    x = _m(distance=0.11, penalite=1.1, diversite=0.81, copies=0.0, fidelite=0.99)
+    x = _m(distance=0.11, penalite=1.1, diversite=0.81, copies=0.001, fidelite=0.99)   # copies = A + 0,1 % : inclus
     mesures = _base(C_aux=x)
     mesures["A"]["distance"] = 0.1
     r = chv.choisir(mesures)
@@ -68,11 +68,9 @@ def test_aucune_admissible_donne_B_documente():
     assert r["variante"] == "B" and "aucune variante admissible" in r["raison"]
 
 
-def test_A_jamais_candidate_et_B_absent_arrete():
+def test_A_jamais_candidate():
     r = chv.choisir(_base(C_aux=_m(fidelite=0.9)))
     assert "A" not in {l["variante"] for l in r["tableau"]}
-    with pytest.raises(ValueError, match="B absent"):
-        chv.choisir({"A": _m(), "C_aux": _m()})
     with pytest.raises(ValueError, match="A-C2"):
         chv.choisir({"B": _m()})
 
@@ -102,3 +100,36 @@ def test_mesure_manquante_leve_une_erreur(tmp_path):
     i = pd.DataFrame([{"modele": "A", "seed": 42, "distance_validation": 0.1, "penalite_validation": 1.0}])
     with pytest.raises(ValueError, match="mesures absentes"):
         chv.mesures_depuis_csv(m, i)
+
+
+def test_tolerance_copies_est_relative_a_A():
+    mesures = {"A": _m(penalite=2.0, copies=0.01), "B": _m(fidelite=0.4), "C_aux": _m(copies=0.0109, fidelite=0.9)}
+    assert chv.choisir(mesures)["variante"] == "C_aux"                        # 0,0109 ≤ 0,01 + 0,001
+    mesures["C_aux"]["copies"] = 0.0111
+    assert chv.choisir(mesures)["variante"] == "B"
+
+
+def test_lambda_plaus_zero_B_absent_ne_s_arrete_pas():
+    """λ_plaus = 0 : B = A, exclu des candidates ; référence de pénalité = A ; jamais d'arrêt."""
+    mesures = {"A": _m(penalite=1.0, fidelite=0.3), "C_aux": _m(penalite=1.05, fidelite=0.7), "C_proj": _m(fidelite=0.5),
+               "B_recon": _m(penalite=1.2, fidelite=0.9)}                     # B_recon : pénalité > 1,10 × A, inadmissible
+    r = chv.choisir(mesures)
+    assert r["variante"] == "C_aux" and "B" not in {l["variante"] for l in r["tableau"]}
+    assert r["seuils"]["penalite_max"] == pytest.approx(1.1) and "A" in r["reference_penalite"]
+
+
+def test_lambda_plaus_zero_aucune_admissible_repli_C_aux_puis_plus_simple():
+    mauvais = _m(distance=9.0)
+    r = chv.choisir({"A": _m(), "C_aux": mauvais, "C_proj": mauvais, "B_recon": mauvais})
+    assert r["variante"] == "C_aux" and "repli" in r["raison"]
+    r = chv.choisir({"A": _m(), "C_proj": mauvais, "B_recon": mauvais})        # λ_cls = 0 aussi : pas de C_aux
+    assert r["variante"] == "B_recon" and "repli" in r["raison"]
+    with pytest.raises(ValueError, match="technique"):                         # aucune mesure du tout = erreur technique
+        chv.choisir({"A": _m()})
+
+
+def test_lambda_plaus_zero_ecriture_et_lecture_par_les_taches_9_10(tmp_path):
+    import regime_reduit as rr
+    r = chv.choisir({"A": _m(), "B_recon": _m(fidelite=0.5)})
+    chv.ecrire(r, tmp_path / "variante_retenue.json")
+    assert rr.lire_variante_retenue(tmp_path / "variante_retenue.json") == "B_recon"
