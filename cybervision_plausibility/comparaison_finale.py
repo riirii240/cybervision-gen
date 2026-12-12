@@ -49,6 +49,7 @@ if str(DOSSIER) not in sys.path:
 
 import calibration_cls as cc  # noqa: E402
 import calibration_lambda as cl  # noqa: E402
+import chemins  # noqa: E402
 import comparaison as cp  # noqa: E402  (seulement charger_reference / par_classe_cible ; jamais `generer`)
 import mesures_generation as mg  # noqa: E402
 import variantes as va  # noqa: E402
@@ -60,7 +61,7 @@ from entrainement import ARTEFACTS, EMPREINTE_REFERENCE, construire_modeles  # n
 from cybervision_gan.training.train import load_checkpoint  # noqa: E402
 from reparation import reparer  # noqa: E402
 
-SORTIE = DOSSIER / "resultats" / "v2" / "comparaison_finale"
+SORTIE = chemins.RESULTATS_V2 / "comparaison_finale"
 RUNS = cl.RUNS
 MODELES = ("A", "B", "C_aux", "C_proj", "C_proj_aux", "B_recon")
 NOMS_AFFICHES = {"A": "A", "B": "B (plausibilité)", "C_aux": "C_aux (B + classif. aux.)",

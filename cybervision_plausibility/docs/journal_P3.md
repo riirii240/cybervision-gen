@@ -490,3 +490,51 @@ y → inverse du scaler → x réel ; dépendantes recalculées ; re-scale (log1
 ### Vérifications avant commit
 `python -m pytest -q cybervision_gan cybervision_plausibility` → **171 passed, 2 skipped, 0 échec**. Code P2 non touché
 (seul `entrainement.py` de P3 modifié) ; le test λ = 0 bit à bit vs P2 est dans la suite et passe. Aucune donnée privée dans `git status`.
+
+## 2026-12-12 — Règle de choix de la variante retenue (écrite AVANT tout run GPU) + plan complémentaire
+
+**Aucun run de 10 000 updates n'existe à cet instant** : la règle ci-dessous est donc fixée avant d'avoir vu un seul résultat.
+
+### Règle (seed 42, mesures APRÈS réparation, `latest.pt`, sur le train et la validation uniquement)
+Candidates : B, B_recon, C_aux, C_proj, C_proj + aux. A est la référence (jamais candidate). « B retenu » = le B au λ_plaus de la
+tâche 3 (si λ_plaus = 0, B = A et la variante B n'existe pas : voir plus bas). Une variante est **admissible** si les quatre
+conditions sont vraies :
+1. distance de validation finale ≤ 1,10 × distance(A) ;
+2. pénalité de plausibilité de validation ≤ 1,10 × pénalité(B retenu) ;
+3. diversité moyenne des 3 classes rares (après réparation, σ_gén/σ_réel) ≥ 0,90 × diversité(A) ;
+4. taux de quasi-copies (moyenne des 3 classes rares, après réparation ; inclut les copies exactes) ≤ celui de A (pas d'augmentation,
+   comparaison exacte sans tolérance).
+Parmi les admissibles : meilleure **fidélité RF équilibrée moyenne des classes rares** (après réparation). Égalité (arrondie à
+1e-12) → la plus simple dans l'ordre **B, B_recon, C_aux, C_proj, C_proj + aux**. Aucune admissible → **B**, documenté (`raison`).
+Le script (`choix_variante.py`) écrit `resultats/v2/variante_retenue.json` ; il lit uniquement les CSV de `comparaison_finale.py`
+(seed 42), aucun chiffre n'est saisi à la main. Si λ_plaus = 0 (B absent), la référence « B retenu » de la condition 2 est A et le
+repli « B » est impossible : le script s'arrête avec un message, à traiter à la main (cas à documenter, pas à contourner).
+Limites connues : une seule seed pour le choix (seed 43 ensuite) ; validation de DoS Slowhttptest bruitée (161 flux) ; la condition 4
+est stricte (A à 0 copie exclut toute variante qui en produit une).
+
+### Ajouts au plan
+- **C_aux en seed 43 dans tous les cas** (contribution centrale), en plus de A et de la variante retenue (tâche 9). Si la variante
+  retenue est C_aux, il n'y a pas de doublon.
+- **Régime réduit** : le DCR (distance au plus proche voisin du train de la fraction, copies exactes et quasi-copies) est mis en
+  avant à **1 %** (20 flux Bot, 20 PortScan dans le train réduit), avec comme repère la DCR des flux réels de validation vers
+  ce même train réduit (distance « naturelle » d'un exemple non mémorisé).
+
+### Pipeline Colab
+Notebook unique `notebooks/04_P3_v2_complet.ipynb` + module `pipeline_colab.py` (toute la logique, testée en local) + script
+`creer_zip_colab.py` (code sans données). Sorties redirigées vers le Drive par les variables d'environnement `P3_RUNS_V2` et
+`P3_RESULTATS_V2` (`chemins.py`) ; chaque étape reprenable (run terminé sauté, run interrompu repris depuis `latest.pt`).
+
+### 2026-12-12 — Notebook Colab unique et test smoke de bout en bout (CPU local ; aucun run scientifique)
+- Ajouts : `choix_variante.py` (règle ci-dessus, 9 tests), `mesures_regime_reduit.py` (DCR / copies contre le train de la fraction,
+  repère « flux réels de validation », 1 % mis en avant ; 2 tests), `donnees_colab.py` (SHA-256 de val, train, train_raw, 3 fractions,
+  4 classifieurs ; arrêt au premier écart ; 8 tests), `pipeline_colab.py`, `chemins.py` (sorties redirigeables via `P3_RUNS_V2` /
+  `P3_RESULTATS_V2`, défaut inchangé), `notebooks/04_P3_v2_complet.ipynb`, `creer_zip_colab.py` (contrôle du contenu du zip).
+  `regime_reduit.taches` : C_aux seed 43 ajouté dans tous les cas (omis seulement si λ_cls = 0). Code P2 (`cybervision_gan`) non modifié.
+- Smoke : faux Drive local (vraies données P1, copies), zip décompressé, notebook exécuté avec nbclient, `SMOKE=True` (5 updates).
+  Résultat : **OK en 372 s**, 13 fichiers vérifiés conformes, pytest dans le dépôt décompressé **194 passed, 2 skipped**, 19 runs, empreinte
+  `91d9107b…` conforme pour les 19. Choix du smoke (SANS valeur scientifique, 5 updates) : λ_plaus 0,3 ; λ_cls 0,1 ; variante B (égalité
+  de fidélité à 0 entre 5 admissibles → la plus simple : cas d'égalité de la règle exercé). Deuxième exécution (`SKIP_TESTS`) : **9 s**,
+  tout est sauté ou relu (reprise vérifiée au niveau des étapes).
+- **Non vérifié** : durées réelles sur GPU (estimations seulement), exécution sur Colab réel (Drive monté, `google.colab`), reprise d'un run
+  interrompu en cours de route par le pipeline (logique `_etat_run` de P2/P3 déjà testée, pas ce chemin de bout en bout), tout résultat scientifique.
+- Vérification avant commit : `python -m pytest -q cybervision_gan cybervision_plausibility` → **194 passed, 2 skipped, 0 échec**.

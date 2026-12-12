@@ -39,6 +39,7 @@ if str(DOSSIER) not in sys.path:
     sys.path.insert(0, str(DOSSIER))
 
 import calibration_lambda as cl  # noqa: E402
+import chemins  # noqa: E402
 from entrainement import CONFIGS, EMPREINTE_REFERENCE, RACINE, charger_config, lancer  # noqa: E402
 
 BASE = CONFIGS / "calibration_cls" / "B_cls_c2.yaml"
@@ -51,7 +52,7 @@ CLASSES_RARES = ("Bot", "PortScan", "DoS Slowhttptest")
 CHOIX_PLAUS = cl.SORTIE / "choix.json"
 META_CLASSIFIEUR = DOSSIER / "resultats" / "v2" / "classifieur_auxiliaire" / "classifieur_auxiliaire.json"
 RUNS = cl.RUNS
-SORTIE = DOSSIER / "resultats" / "v2" / "calibration_cls"
+SORTIE = chemins.RESULTATS_V2 / "calibration_cls"
 FICHIER_FIDELITE = "p3_fidelite.json"
 
 

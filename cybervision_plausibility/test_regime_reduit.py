@@ -100,6 +100,16 @@ def test_taches_9_et_10(tmp_path):
     assert len(t["10"]) == 6 and {r["fraction"] for r in t["10"]} == {0.01, 0.05, 0.1} and {r["seed"] for r in t["10"]} == {42}
 
 
+def test_tache_9_ajoute_toujours_C_aux_sauf_si_lambda_cls_nul(tmp_path):
+    choix = _choix_cls(tmp_path)                                              # λ_cls retenu > 0
+    t = rr.taches("C_proj", choix_cls=choix)["9"]
+    assert [r["modele"] for r in t] == ["A", "C_proj", "C_aux"] and {r["seed"] for r in t} == {43}
+    assert [r["modele"] for r in rr.taches("C_aux", choix_cls=choix)["9"]] == ["A", "C_aux"]       # pas de doublon
+    nul = tmp_path / "nul.json"; nul.write_text(json.dumps({"lambda_cls_retenu": 0.0}))
+    assert [r["modele"] for r in rr.taches("B", choix_cls=nul)["9"]] == ["A", "B"]                 # C_aux = B : sans objet
+    assert [r["modele"] for r in rr.taches("B", choix_cls=choix)["10"]] == ["A", "B"] * 3          # régime réduit : 2 modèles
+
+
 @pytest.mark.parametrize("modele", ["A", "B", "C_aux", "C_proj", "C_proj_aux", "B_recon"])
 def test_config_pleine_donnee_seed_43_identique_a_la_seed_42_sauf_la_seed(tmp_path, modele):
     kw = _kw(tmp_path)

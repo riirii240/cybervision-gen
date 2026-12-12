@@ -31,6 +31,7 @@ DOSSIER = Path(__file__).resolve().parent
 if str(DOSSIER) not in sys.path:
     sys.path.insert(0, str(DOSSIER))
 
+import chemins  # noqa: E402
 from entrainement import (  # noqa: E402
     CONFIGS, EMPREINTE_REFERENCE, RACINE, bilan_validation, charger_config, lancer,
 )
@@ -44,8 +45,8 @@ SEED = 42
 SEEDS_A = (42, 43)                     # plan GPU §1 (A-C2 réentraîné, référence et seed 43)
 TOLERANCE = 0.10                       # distance(B) ≤ distance(A) × (1 + TOLERANCE)
 DISTANCE_A_P2 = 0.10477                # A-C2 de P2, seed 42 (données Kaggle privées) : information
-RUNS = DOSSIER / "sorties" / "runs" / "v2"
-SORTIE = DOSSIER / "resultats" / "v2" / "calibration_lambda"
+RUNS = chemins.RUNS_V2
+SORTIE = chemins.RESULTATS_V2 / "calibration_lambda"
 
 
 def nom_run_a(seed: int) -> str:

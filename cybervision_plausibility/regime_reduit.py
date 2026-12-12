@@ -37,6 +37,7 @@ if str(DOSSIER) not in sys.path:
 
 import calibration_cls as cc  # noqa: E402
 import calibration_lambda as cl  # noqa: E402
+import chemins  # noqa: E402
 import variantes as va  # noqa: E402
 from entrainement import CONFIGS, EMPREINTE_REFERENCE, RACINE, charger_config, lancer, protocole_validation  # noqa: E402
 
@@ -44,7 +45,8 @@ DONNEES = RACINE / "cybervision_data" / "data" / "processed"
 REDUIT = DONNEES / "reduced"
 FRACTIONS = (0.01, 0.05, 0.1)
 RESULTATS = DOSSIER / "resultats" / "v2" / "regime_reduit"
-VARIANTE_RETENUE = DOSSIER / "resultats" / "v2" / "variante_retenue.json"
+VARIANTE_RETENUE = chemins.RESULTATS_V2 / "variante_retenue.json"
+SORTIE_REDUIT = chemins.RESULTATS_V2 / "regime_reduit_mesures"
 SORTIES_CLF = DOSSIER / "sorties"
 VARIANTES_CENTRALES = ("B", "C_aux", "C_proj", "C_proj_aux", "B_recon")
 SEED_REDUIT, SEED_SUPPL = 42, 43
@@ -193,11 +195,15 @@ def empreinte_validation(config: dict[str, Any]) -> str:
     return protocole_validation(config).metadata["fingerprint_sha256"]
 
 
-def taches(variante: str | None = None) -> dict[str, list[dict[str, Any]]]:
-    """Tâche 9 : A et variante retenue, graine 43, données complètes. Tâche 10 : mêmes deux modèles, graine 42,
-    fractions 1 / 5 / 10 %."""
+def taches(variante: str | None = None, *, choix_cls: Path = va.CHOIX_CLS) -> dict[str, list[dict[str, Any]]]:
+    """Tâche 9 : A, variante retenue ET C_aux (contribution centrale, dans tous les cas), graine 43, données complètes.
+    Tâche 10 : A et variante retenue, graine 42, fractions 1 / 5 / 10 %. C_aux est omis seulement s'il n'existe pas
+    (λ_cls retenu = 0 : C_aux = B)."""
     variante = variante or lire_variante_retenue()
-    t9 = [{"modele": m, "seed": SEED_SUPPL, "fraction": None} for m in ("A", variante)]
+    modeles = ["A", variante]
+    if variante != "C_aux" and va.lire_lambda_cls(choix_cls) > 0:
+        modeles.append("C_aux")
+    t9 = [{"modele": m, "seed": SEED_SUPPL, "fraction": None} for m in modeles]
     t10 = [{"modele": m, "seed": SEED_REDUIT, "fraction": f} for f in FRACTIONS for m in ("A", variante)]
     return {"9": t9, "10": t10}
 
