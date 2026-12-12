@@ -101,17 +101,44 @@ def charger_xy(chemin: Path, variables: list[str], labels: dict[str, int]) -> tu
     return df[variables].to_numpy(np.float32), df["label"].map(labels).to_numpy(np.int64)
 
 
-def metriques_par_classe(modele: nn.Module, x: np.ndarray, y: np.ndarray, noms: list[str],
-                         batch: int = 65536) -> dict[str, Any]:
-    """Précision / rappel / F1 / effectif par classe + rappel moyen (balanced accuracy) et F1 macro."""
+def matrice_confusion(modele: nn.Module, x: np.ndarray, y: np.ndarray, n_classes: int,
+                      batch: int = 65536) -> np.ndarray:
+    """Effectifs (lignes = vraie classe, colonnes = classe prédite)."""
     modele.eval()
     predictions = []
     with torch.no_grad():
         for i in range(0, len(x), batch):
             predictions.append(modele(torch.from_numpy(x[i:i + batch])).argmax(1).numpy())
     p = np.concatenate(predictions)
+    return np.bincount(y * n_classes + p, minlength=n_classes * n_classes).reshape(n_classes, n_classes)
+
+
+def normaliser_lignes(matrice: np.ndarray) -> np.ndarray:
+    """Chaque ligne divisée par son effectif (0 si la classe est absente)."""
+    total = matrice.sum(1, keepdims=True)
+    return np.divide(matrice, total, out=np.zeros(matrice.shape, dtype=float), where=total > 0)
+
+
+CLASSES_RARES = ("Bot", "PortScan", "DoS Slowhttptest")
+
+
+def taux_benign_vers(matrice: np.ndarray, noms: list[str], cibles=CLASSES_RARES) -> dict[str, Any]:
+    """Part des flux BENIGN réels classés Bot / PortScan / DoS Slowhttptest (+ effectifs).
+
+    Risque (a) de la perte auxiliaire : un classifieur permissif sur une classe rare « reconnaît » du trafic
+    qui ressemble à du trafic normal ; ces taux mesurent cette permissivité sur la validation réelle."""
+    i = noms.index("BENIGN")
+    ligne = normaliser_lignes(matrice)[i]
+    return {"effectif_benign": int(matrice[i].sum()),
+            **{f"BENIGN_vers_{c}": {"taux": float(ligne[noms.index(c)]), "effectif": int(matrice[i, noms.index(c)])}
+               for c in cibles}}
+
+
+def metriques_par_classe(modele: nn.Module, x: np.ndarray, y: np.ndarray, noms: list[str],
+                         batch: int = 65536) -> dict[str, Any]:
+    """Précision / rappel / F1 / effectif par classe + rappel moyen (balanced accuracy) et F1 macro."""
     n = len(noms)
-    matrice = np.bincount(y * n + p, minlength=n * n).reshape(n, n)       # lignes = vrai, colonnes = prédit
+    matrice = matrice_confusion(modele, x, y, n, batch)                  # lignes = vrai, colonnes = prédit
     vrais = matrice.sum(1)
     predits = matrice.sum(0)
     diag = np.diag(matrice)
@@ -124,6 +151,7 @@ def metriques_par_classe(modele: nn.Module, x: np.ndarray, y: np.ndarray, noms: 
         "rappel_moyen": float(rappel[vrais > 0].mean()),
         "f1_macro": float(f1[vrais > 0].mean()),
         "exactitude": float(diag.sum() / max(vrais.sum(), 1)),
+        "matrice_confusion": matrice.tolist(),
     }
 
 
@@ -271,6 +299,27 @@ def _commande_entrainer(args: argparse.Namespace) -> int:
     return 0
 
 
+def _commande_confusion(args: argparse.Namespace) -> int:
+    """Matrice de confusion normalisée par ligne du classifieur GELÉ sur la validation (aucun réentraînement)."""
+    variables = json.loads((ARTEFACTS / "matrix_layout.json").read_text(encoding="utf-8"))["features"]
+    labels = json.loads((ARTEFACTS / "label_encoding.json").read_text(encoding="utf-8"))
+    noms = [n for n, _ in sorted(labels.items(), key=lambda kv: kv[1])]
+    modele = charger(args.sortie)
+    x_va, y_va = charger_xy(args.val, variables, labels)
+    brute = matrice_confusion(modele, x_va, y_va, len(noms))
+    args.resultats.mkdir(parents=True, exist_ok=True)
+    pd.DataFrame(normaliser_lignes(brute), index=noms, columns=noms).rename_axis("vrai").to_csv(
+        args.resultats / "matrice_confusion_validation_normalisee.csv", float_format="%.6f")
+    pd.DataFrame(brute, index=noms, columns=noms).rename_axis("vrai").to_csv(
+        args.resultats / "matrice_confusion_validation_effectifs.csv")
+    taux = {"sha256_classifieur": sha256_fichier(args.sortie / NOM_POIDS), "val": Path(args.val).name,
+            "val_lignes": int(len(y_va)), **taux_benign_vers(brute, noms)}
+    (args.resultats / "benign_vers_classes_rares.json").write_text(
+        json.dumps(taux, indent=2, ensure_ascii=False), encoding="utf-8")
+    print(json.dumps(taux, indent=2, ensure_ascii=False))
+    return 0
+
+
 def _commande_verifier(args: argparse.Namespace) -> int:
     modele = charger(args.sortie)
     print("gelé :", est_gele(modele), "| SHA-256 :", sha256_fichier(args.sortie / NOM_POIDS))
@@ -289,6 +338,11 @@ def main(argv: list[str] | None = None) -> int:
     e.add_argument("--pas", type=int, default=6000)
     e.add_argument("--tous-les", type=int, default=250)
     e.set_defaults(fonction=_commande_entrainer)
+    c = sous.add_parser("confusion")
+    c.add_argument("--val", type=Path, default=DONNEES / "val_scaled.parquet")
+    c.add_argument("--sortie", type=Path, default=SORTIE_PAR_DEFAUT)
+    c.add_argument("--resultats", type=Path, default=RESULTATS)
+    c.set_defaults(fonction=_commande_confusion)
     v = sous.add_parser("verifier")
     v.add_argument("--sortie", type=Path, default=SORTIE_PAR_DEFAUT)
     v.set_defaults(fonction=_commande_verifier)

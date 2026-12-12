@@ -75,7 +75,8 @@ def _fusion(base: dict, ajout: dict) -> dict:
     return sortie
 
 
-def charger_config(chemin: str | Path, *, lambda_plaus: float | None = None) -> dict[str, Any]:
+def charger_config(chemin: str | Path, *, lambda_plaus: float | None = None,
+                   surcharges: dict[str, Any] | None = None) -> dict[str, Any]:
     """Config P3 effective = config P2 héritée (`herite_de`, relatif à la racine) + surcharges P3."""
     p3 = yaml.safe_load(Path(chemin).read_text(encoding="utf-8")) or {}
     parent = p3.pop("herite_de", None)
@@ -87,6 +88,10 @@ def charger_config(chemin: str | Path, *, lambda_plaus: float | None = None) -> 
         raise ValueError(f"{chemin} : une config P3 ne doit pas changer {sorted(interdites)} "
                          "(même budget, même validation, mêmes données que la référence P2).")
     config = _fusion(base, p3)
+    if surcharges:                       # valeurs calculées par le code (ex. λ_plaus retenu à la tâche 3)
+        if {"training", "validation", "paths"} & set(surcharges):
+            raise ValueError("Les surcharges ne doivent pas changer training/validation/paths.")
+        config = _fusion(config, surcharges)
     config.setdefault("plausibilite", {}).setdefault("lambda", 0.0)
     if lambda_plaus is not None:
         config["plausibilite"]["lambda"] = float(lambda_plaus)
@@ -268,6 +273,7 @@ def courbes_p3(run_dir: Path) -> Path | None:
 
 # ----------------------------------------------------------------------------
 def lancer(config_p3: str | Path | None = None, *, lambda_plaus: float | None = None,
+           surcharges: dict[str, Any] | None = None,
            run_root: str | Path = RUNS, run_name: str | None = None, resume_run: str | Path | None = None,
            seed: int | None = None, critic_updates: int | None = None, device: str | None = None,
            dry_run: bool = False) -> Path:
@@ -279,7 +285,7 @@ def lancer(config_p3: str | Path | None = None, *, lambda_plaus: float | None = 
             raise ValueError("Une reprise utilise la config_effective.yaml du run : ne pas passer --config/--lambda.")
         effective = yaml.safe_load((Path(resume_run) / "config_effective.yaml").read_text(encoding="utf-8"))
     else:
-        effective = charger_config(config_p3, lambda_plaus=lambda_plaus)
+        effective = charger_config(config_p3, lambda_plaus=lambda_plaus, surcharges=surcharges)
         run_root.mkdir(parents=True, exist_ok=True)
         with tempfile.NamedTemporaryFile("w", suffix=".yaml", dir=run_root, delete=False,
                                          encoding="utf-8") as f:

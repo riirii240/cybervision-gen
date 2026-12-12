@@ -286,3 +286,70 @@ chaque variante. Les checkpoints de P2 servent de **contrôle de reproduction**.
 - Sélection : un seul entraînement, une seule graine ; rappel moyen quasi plat (0,97–0,985) après 2 000 pas.
 - Le classifieur a vu le train réel : les exemples générés qu'il reconnaît ne prouvent pas la fidélité
   (la mesure de fidélité reste la RF de P4/tâche 8).
+
+## 2026-12-12 — Complément tâche 4 : matrice de confusion et risques de la perte auxiliaire (CPU)
+
+Commande : `python cybervision_plausibility/classifieur_auxiliaire.py confusion` (classifieur gelé, **sans
+réentraînement** ; SHA-256 inchangé `0d172723…1081`, vérifié par `verifier`). Fichiers :
+`resultats/v2/classifieur_auxiliaire/{matrice_confusion_validation_normalisee.csv, matrice_confusion_validation_effectifs.csv,
+benign_vers_classes_rares.json}` (validation : 336 496 lignes, dont 284 483 BENIGN).
+
+Matrice normalisée par ligne (extrait ; lignes = vraie classe) : rappel BENIGN 0,938 ; Bot 0,995 ; PortScan 0,969 ;
+DoS Slowhttptest 0,988.
+
+| Flux BENIGN réels classés… | Taux | Effectif |
+|---|---|---|
+| Bot | 1,92 % | 5 472 |
+| PortScan | 1,99 % | 5 650 |
+| DoS Slowhttptest | 0,46 % | 1 322 |
+
+Lecture : environ 4,4 % des flux BENIGN réels sont rangés dans l'une de ces 3 classes rares par le classifieur.
+C'est la cause de leurs précisions faibles (0,04 à 0,11) ; du côté rappel, PortScan est confondu avec Bot (2,3 %).
+
+### Deux risques de la perte auxiliaire λ_cls × CE(clf(G(z,y)), y)
+- **(a) Classifieur trop permissif sur les classes rares.** Si le classifieur « reconnaît » une classe rare
+  dans des flux qui ressemblent à du trafic normal (cf. BENIGN → Bot/PortScan/DoS Slowhttptest ci-dessus), la perte
+  est satisfaite sans que le flux soit réellement de cette classe : le générateur peut laisser passer des flux
+  proches du BENIGN étiquetés « rare ».
+- **(b) Tromper un classifieur gelé.** Le générateur minimise la CE d'un réseau fixe : il peut trouver des flux
+  irréalistes (hors du support réel) que ce réseau classe avec confiance (exemples adverses). La baisse de la perte
+  auxiliaire ne prouve alors ni la fidélité ni le réalisme.
+- **Garde-fous** : (1) la fidélité mesurée par la **RF indépendante** (autre famille, entraînée à part, jamais dans
+  la perte) ; (2) la **plausibilité** (pénalité de contraintes, violations avant réparation, ampleur) ; ils seront
+  **vérifiés à la tâche 8** (par classe, avant et après réparation, copies DCR). Le classifieur a aussi vu le train
+  réel : ses rappels ne remplacent pas ces mesures.
+
+## 2026-12-12 — Tâche 5 : calibration de λ_cls préparée (CPU ; aucun run lancé, aucun GPU)
+
+### Règle de choix (fixée AVANT tout run λ_cls ; elle n'a pas été modifiée depuis)
+- Runs : B+classification auxiliaire sur C2, seed 42, λ_cls ∈ {0,1 ; 0,5 ; 1}, classifieur gelé SHA-256
+  `0d172723…`. **λ_plaus = valeur retenue à la tâche 3, lue automatiquement** dans
+  `resultats/v2/calibration_lambda/choix.json` (jamais codée en dur ; fichier absent ⇒ arrêt avec message). « B retenu » =
+  le run désigné par ce fichier (A-C2 si λ_plaus = 0).
+- Un λ_cls est **admissible** si distance de validation ≤ 1,10 × distance(A-C2 réentraîné, seed 42).
+- Parmi les admissibles dont la **pénalité de plausibilité de validation ≤ 1,10 × pénalité(B retenu)** et dont la
+  **diversité ≥ 0,90 × diversité(A)** : on retient le **meilleur rappel moyen des classes rares (Bot, PortScan,
+  DoS Slowhttptest) mesuré par la RF de fidélité**. Égalité (à 1e-12) → plus petit λ_cls. Aucun candidat →
+  **λ_cls = 0** (B retenu), documenté.
+- Définition des mesures (interprétation retenue, à signaler si elle ne convient pas) : sur `latest.pt`, 5 000 flux
+  générés par classe rare (graine 42, protocole de `comparaison.py`), reconnus par la forêt `comparaison.entrainer_juge`
+  (train réel ; la validation réelle sert de référence, rappel RF sur la validation réelle écrit dans
+  `p3_fidelite.json`). Diversité = ratio écart-type généré / réel (espace normalisé), moyenne des 3 classes rares.
+- Si la pénalité du λ_cls retenu dépasse celle de B retenu (même < 10 %), `controle_equilibre_requis = true` ⇒
+  essai de contrôle à λ_plaus voisin (un facteur à la fois, brief tâche 5).
+- Une seule seed : choix non définitif (seed 43 à la tâche 9) ; validation de DoS Slowhttptest bruitée (161 flux).
+- **Point non tranché par la règle** : un candidat retenu peut avoir un rappel RF inférieur à celui de B retenu
+  (λ_cls = 0) ; la règle ne l'exclut pas. À comparer dans le tableau (`rappel_rare_moyen_B_retenu` est écrit dans
+  `choix.json`) avant de conclure.
+
+### Code
+- `calibration_cls.py` : `plan`, `lancer` (3 runs ; reprise/saut comme la tâche 3), `mesurer` (écrit `p3_fidelite.json` par
+  run, A et B retenu compris), `selectionner` (contrôles empreinte/seed/budget + règle ; écrit
+  `resultats/v2/calibration_cls/{tableau.csv, tableau.md, choix.json}`).
+- `configs/calibration_cls/B_cls_c2.yaml` : base héritée de C2 **sans** λ_plaus ni λ_cls ; `entrainement.charger_config`
+  / `lancer` acceptent `surcharges` (refus de toucher à training/validation/paths) ; λ_plaus, λ_cls et SHA-256 du
+  classifieur (lu dans son JSON) sont injectés et écrits dans `config_effective.yaml`.
+- Smoke CPU (5 updates, données réelles, `choix.json` factice dans le dossier temporaire, run supprimé) : config effective
+  λ_plaus 0,1 (lu), λ_cls 0,5, SHA-256 `0d172723…` ; `empreinte_reference = true` ; `mesurer` fonctionne (rappel RF
+  généré 0 : générateur non entraîné, aucune valeur scientifique).
+- Non vérifié : `selectionner` sur de vrais runs (aucun run 10 000 C n'existe) ; seulement testé sur données synthétiques.

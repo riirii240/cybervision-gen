@@ -94,3 +94,30 @@ def test_perte_generateur(entraine):
     valeur.backward()
     assert gen.grad.abs().sum() > 0
     assert fabrique_pertes_g({"plausibilite": {"lambda": 0.0}}) is None
+
+
+# ----------------------------------------------------------------------------
+# Matrice de confusion normalisée par ligne et taux BENIGN → classes rares
+# ----------------------------------------------------------------------------
+def test_matrice_confusion_normalisee_par_ligne_et_taux_benign():
+    import numpy as np
+    noms = ["BENIGN", "Bot", "PortScan", "DoS Slowhttptest"]
+    m = np.array([[90, 4, 5, 1], [1, 9, 0, 0], [0, 0, 0, 0], [2, 0, 0, 8]])    # ligne PortScan vide
+    n = ca.normaliser_lignes(m)
+    assert n[0].tolist() == pytest.approx([0.90, 0.04, 0.05, 0.01]) and n[2].sum() == 0
+    assert n[[0, 1, 3]].sum(1).tolist() == pytest.approx([1.0, 1.0, 1.0])
+    taux = ca.taux_benign_vers(m, noms)
+    assert taux["effectif_benign"] == 100
+    assert taux["BENIGN_vers_Bot"] == {"taux": 0.04, "effectif": 4}
+    assert taux["BENIGN_vers_PortScan"]["taux"] == 0.05 and taux["BENIGN_vers_DoS Slowhttptest"]["effectif"] == 1
+
+
+def test_metriques_par_classe_fournit_la_matrice():
+    import numpy as np, torch
+    modele = ca.geler(ca.ClassifieurAuxiliaire(5, 3, (4,), 0.0))
+    x = np.random.default_rng(0).normal(size=(30, 5)).astype(np.float32)
+    y = np.arange(30) % 3
+    m = ca.metriques_par_classe(modele, x, y, ["a", "b", "c"])
+    mat = np.array(m["matrice_confusion"])
+    assert mat.shape == (3, 3) and mat.sum() == 30 and (mat.sum(1) == 10).all()
+    assert np.trace(mat) / 30 == pytest.approx(m["exactitude"])

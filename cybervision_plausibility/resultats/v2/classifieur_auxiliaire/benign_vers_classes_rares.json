@@ -1,0 +1,18 @@
+{
+  "sha256_classifieur": "0d1727236be299f1cb15403116cb2673bdcebbd6f5a21554de85045c18e41081",
+  "val": "val_scaled.parquet",
+  "val_lignes": 336496,
+  "effectif_benign": 284483,
+  "BENIGN_vers_Bot": {
+    "taux": 0.019234892770394012,
+    "effectif": 5472
+  },
+  "BENIGN_vers_PortScan": {
+    "taux": 0.019860589209197036,
+    "effectif": 5650
+  },
+  "BENIGN_vers_DoS Slowhttptest": {
+    "taux": 0.004647026360098846,
+    "effectif": 1322
+  }
+}

@@ -1,0 +1,13 @@
+# Tâche 5 — calibration de λ_cls : base commune des 3 runs (λ_cls ∈ {0,1 ; 0,5 ; 1}), seed 42.
+# Hérité de C2 (budget, validation et données inchangés). Ne contient VOLONTAIREMENT ni λ_plaus ni λ_cls :
+#   - λ_plaus est lu par calibration_cls.py dans resultats/v2/calibration_lambda/choix.json (tâche 3) ;
+#   - λ_cls et le SHA-256 du classifieur gelé sont injectés par calibration_cls.py (SHA lu dans
+#     resultats/v2/classifieur_auxiliaire/classifieur_auxiliaire.json).
+# Les valeurs effectives sont écrites dans config_effective.yaml de chaque run.
+herite_de: cybervision_gan/configs/model_a_calibration_small.yaml
+
+project:
+  name: p3-B-cls-c2
+
+classification_auxiliaire:
+  dossier: cybervision_plausibility/sorties/classifieur_auxiliaire
