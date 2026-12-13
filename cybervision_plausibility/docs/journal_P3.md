@@ -875,6 +875,6 @@ Tests : `cybervision_gan` + `cybervision_plausibility` **212 passed, 2 skipped**
   → **174 contrôles, 0 échec** (sans `--p2`, 168 : les 6 contrôles « effectifs identiques à P2 » sautent) ;
   `--livraison ../../Livraison_P4_P3/reduit --regime-reduit` → **630 contrôles, 0 échec**. Les deux CSV de `resultats/v2/exports_p4/`
   sont inchangés.
-- Recherche de `D:\`, `D:/`, `5IADATA`, `C:\Users`, `C:/Users` et du nom d'utilisateur dans les 99 fichiers de `Livraison_P4_P3`
+- Recherche de chemins absolus locaux et du nom d'utilisateur dans les 99 fichiers de `Livraison_P4_P3`
   (octets, parquet compris, insensible à la casse) : **0 occurrence**.
 - pytest complet : 238 passés, 2 ignorés.
