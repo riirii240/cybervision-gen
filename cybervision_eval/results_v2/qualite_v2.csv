@@ -1,0 +1,31 @@
+source,graine,représentation,classe,violations_%,n,copies_exactes_%,quasi_copies_%,wasserstein_moy,fidélité_%,ecart_corr
+réel (validation vs train),-,-,Bot,0.0,,,,,41.5094,0.3745
+réel (validation vs train),-,-,PortScan,3.3912,,,,,95.6186,0.1515
+réel (validation vs train),-,-,DoS Slowhttptest,9.1801,,,,,69.5652,0.3616
+A,s42,post,Bot,100.0,991.0,0.0,0.0,0.1132,0.0,0.2442
+A,s42,post,PortScan,100.0,1209.0,0.0,0.0,0.1235,0.9098,0.3151
+A,s42,post,DoS Slowhttptest,100.0,3976.0,0.0,0.0,0.1549,2.7414,0.4007
+A,s42,brut,Bot,100.0,991.0,0.0,0.0,0.1192,0.0,0.2363
+A,s42,brut,PortScan,100.0,1209.0,0.0,0.0,0.1283,1.158,0.3329
+A,s42,brut,DoS Slowhttptest,100.0,3976.0,0.0,0.0,0.1559,2.7163,0.389
+A,s43,post,Bot,100.0,991.0,0.0,0.0,0.1108,0.0,0.2245
+A,s43,post,PortScan,100.0,1209.0,0.0,0.0,0.1217,0.9926,0.3065
+A,s43,post,DoS Slowhttptest,100.0,3976.0,0.0,0.0,0.1551,2.339,0.3701
+A,s43,brut,Bot,100.0,991.0,0.0,0.0,0.1187,0.0,0.2289
+A,s43,brut,PortScan,100.0,1209.0,0.0,0.0,0.1288,1.2407,0.3358
+A,s43,brut,DoS Slowhttptest,100.0,3976.0,0.0,0.0,0.1575,2.3642,0.3679
+B_recon,s42,post,Bot,66.2967,991.0,0.0,0.0,0.1175,0.0,0.2211
+B_recon,s42,post,PortScan,49.1315,1209.0,0.0,0.0,0.1232,1.2407,0.3205
+B_recon,s42,post,DoS Slowhttptest,37.827,3976.0,0.0,0.0,0.1571,2.4145,0.3945
+B_recon,s42,brut,Bot,100.0,991.0,0.0,0.0,0.1206,0.0,0.2186
+B_recon,s42,brut,PortScan,100.0,1209.0,0.0,0.0,0.1254,1.3234,0.3309
+B_recon,s42,brut,DoS Slowhttptest,100.0,3976.0,0.0,0.0,0.1569,2.0875,0.3914
+B_recon,s43,post,Bot,71.5439,991.0,0.0,0.0,0.1052,0.0,0.2125
+B_recon,s43,post,PortScan,52.5227,1209.0,0.0,0.0,0.125,0.4136,0.3163
+B_recon,s43,post,DoS Slowhttptest,56.4135,3976.0,0.0,0.0,0.1528,2.9175,0.3543
+B_recon,s43,brut,Bot,100.0,991.0,0.0,0.0,0.111,0.0,0.2153
+B_recon,s43,brut,PortScan,100.0,1209.0,0.0,0.0,0.1296,0.6617,0.3397
+B_recon,s43,brut,DoS Slowhttptest,100.0,3976.0,0.0,0.0,0.1522,2.7666,0.3571
+SMOTE,-,-,Bot,99.2936,991.0,0.1009,40.7669,0.0091,93.6428,0.0206
+SMOTE,-,-,PortScan,99.0902,1209.0,0.1654,3.3912,0.0055,99.6691,0.0153
+SMOTE,-,-,DoS Slowhttptest,38.9085,3976.0,20.6992,3.0181,0.0077,99.3964,0.0069
