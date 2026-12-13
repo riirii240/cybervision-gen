@@ -40,7 +40,7 @@ def verifier(livraison: Path, p2: Path | None = None, seeds=SEEDS, ratios=RATIOS
     variables = layout["features"]
     assert len(variables) == 63 and len(set(variables)) == 63
     train = pd.read_parquet(DONNEES / "train_scaled.parquet", columns=["label"])["label"].value_counts()
-    modeles = [d for d in livraison.iterdir() if d.is_dir() and d.name != "regime_reduit"]   # régime réduit : vérifié à part
+    modeles = [d for d in livraison.iterdir() if d.is_dir() and d.name != "reduit"]   # régime réduit : vérifié à part
     lignes = []
 
     def noter(seed, ratio, export, controle, ok, detail=""):
@@ -102,7 +102,7 @@ def verifier(livraison: Path, p2: Path | None = None, seeds=SEEDS, ratios=RATIOS
 
 def verifier_regime_reduit(racine: Path, runs: Path | None = None, fractions=("0p01", "0p05", "0p1"),
                            modeles=("A", "B_recon"), ratios=RATIOS) -> pd.DataFrame:
-    """Exports du régime réduit : <racine>/<modele>/frac_<x>/seed_42/ratio_*.
+    """Exports du régime réduit : <racine>/<modele>_frac<x>/seed_42/ratio_* (ex. A_frac0.01).
 
     Effectifs attendus = floor(ratio × effectif du train RÉDUIT de la fraction + 0,5). `raw` = inverse du scaler sans
     post-traitement ; `postprocessed` = post-traitement de P2 exact pour A, réparation P3 (0 violation imposée) pour B_recon.
@@ -137,7 +137,7 @@ def verifier_regime_reduit(racine: Path, runs: Path | None = None, fractions=("0
         for modele in modeles:
             run = (runs / f"{prefixes[modele]}_frac{fraction}_seed42") if runs else None
             for ratio in ratios:
-                d = racine / modele / f"frac_{fraction}" / "seed_42" / f"ratio_{ratio:g}".replace(".", "p")
+                d = racine / f"{modele}_frac{fraction.replace('p', '.')}" / "seed_42" / f"ratio_{ratio:g}".replace(".", "p")
                 attendu = {c: int(math.floor(ratio * int(train[c]) + 0.5)) for c in CLASSES}
                 total = sum(attendu.values())
                 noter(modele, fraction, ratio, "-", "train réduit : SHA-256 = verification_fractions.json",
@@ -218,7 +218,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--copie-resultats", type=Path, default=None,
                     help="dossier du dépôt où écrire aussi le tableau de contrôle (traçabilité du rapport)")
     ap.add_argument("--regime-reduit", action="store_true",
-                    help="--livraison = dossier regime_reduit/ (A et B_recon, fractions 1/5/10 %%, seed 42)")
+                    help="--livraison = dossier reduit/ (A et B_recon, fractions 1/5/10 %%, seed 42)")
     ap.add_argument("--runs", type=Path, default=DOSSIER / "sorties" / "runs" / "v2",
                     help="runs du régime réduit (contrôle du SHA-256 des checkpoints)")
     a = ap.parse_args(argv)

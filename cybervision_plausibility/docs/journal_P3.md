@@ -861,3 +861,20 @@ Tests : `cybervision_gan` + `cybervision_plausibility` **212 passed, 2 skipped**
   altération du `postprocessed` de A détectée. `Livraison_P4_P3/README_P4_P3.md` complété (section « Régime réduit »).
 - À signaler (non modifié) : les `provenance.json` de la livraison principale `p3-B-recon-c2/` contiennent le chemin absolu local du checkpoint
   (écrit par la fonction de P2) ; hors Git.
+
+### Exports P4 — structure demandée par P4 et chemins relatifs (aucune donnée régénérée)
+
+- Régime réduit renommé (déplacement, pas de régénération) : `Livraison_P4_P3/reduit/{A,B_recon}_frac{0.01,0.05,0.1}/seed_42/ratio_{0p5,1,2}/`
+  (même organisation que la livraison principale) ; ancien dossier `regime_reduit/` supprimé. SHA-256 des 72 fichiers (54 parquet +
+  18 provenance) identiques avant / après. Les `provenance.json` ne contenaient aucun chemin vers l'arborescence de livraison
+  (seulement des chemins relatifs au dépôt : config, données P1, run) : rien à y changer. `exports_p4.py` (`dossier_reduit`),
+  `verifier_exports_p4.py`, `test_exports_p4.py` et `README_P4_P3.md` mis à jour.
+- Livraison principale `p3-B-recon-c2/` : dans les 6 `provenance.json`, seule la clé `checkpoint` est passée du chemin absolu local à
+  `sorties/runs/v2/B_recon_c2_seed{42,43}/checkpoints/latest.pt` (autres clés vérifiées identiques par script ; parquet non touchés).
+- Vérifications : `verifier_exports_p4.py --livraison ../../Livraison_P4_P3 --p2 ../../CyberVision_P2_Final/05_Livraison_P4/exports`
+  → **174 contrôles, 0 échec** (sans `--p2`, 168 : les 6 contrôles « effectifs identiques à P2 » sautent) ;
+  `--livraison ../../Livraison_P4_P3/reduit --regime-reduit` → **630 contrôles, 0 échec**. Les deux CSV de `resultats/v2/exports_p4/`
+  sont inchangés.
+- Recherche de `D:\`, `D:/`, `5IADATA`, `C:\Users`, `C:/Users` et du nom d'utilisateur dans les 99 fichiers de `Livraison_P4_P3`
+  (octets, parquet compris, insensible à la casse) : **0 occurrence**.
+- pytest complet : 238 passés, 2 ignorés.

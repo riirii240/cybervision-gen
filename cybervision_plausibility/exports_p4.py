@@ -15,10 +15,11 @@ Lecture seule sur le train (effectifs) ; le split test n'est jamais lu.
 Régime réduit (`--regime-reduit`) : A et B_recon entraînés sur les fractions 1 / 5 / 10 % (seed 42), même contrat, mais
 effectifs calculés sur le train RÉDUIT de la même fraction (SHA-256 vérifié contre `regime_reduit/verification_fractions.json`).
 `synthetic_postprocessed` : réparation P3 pour B_recon ; post-traitement de P2 inchangé (arrondi P1) pour A.
-Sortie : `<sortie>/<modele>/frac_<x>/seed_42/ratio_*`.
+Sortie : `<sortie>/<modele>_frac<x>/seed_42/ratio_*` (ex. `A_frac0.01`, `B_recon_frac0.1`), même organisation
+que la livraison principale.
 
     python exports_p4.py --sortie ../../Livraison_P4_P3
-    python exports_p4.py --regime-reduit --sortie ../../Livraison_P4_P3/regime_reduit
+    python exports_p4.py --regime-reduit --sortie ../../Livraison_P4_P3/reduit
 """
 from __future__ import annotations
 
@@ -120,6 +121,11 @@ MODELES_REDUITS = {"A": "A_c2", "B_recon": "B_recon_c2"}
 SEED_REDUIT = 42
 
 
+def dossier_reduit(modele: str, fraction: str) -> str:
+    """Nom de dossier demandé par P4 : A_frac0.01, B_recon_frac0.1, ... (fraction "0p01" -> "0.01")."""
+    return f"{modele}_frac{fraction.replace('p', '.')}"
+
+
 def _sha256(chemin: Path) -> str:
     h = hashlib.sha256()
     with open(chemin, "rb") as f:
@@ -143,7 +149,7 @@ def chemin_resultats() -> Path:
 
 
 def exporter_regime_reduit(sortie: Path, run_root: Path, fractions=FRACTIONS, ratios=DEFAULT_RATIOS) -> list[Path]:
-    """Exports des runs du régime réduit : <sortie>/<modele>/frac_<x>/seed_42/ratio_*."""
+    """Exports des runs du régime réduit : <sortie>/<modele>_frac<x>/seed_42/ratio_*."""
     schema = json.loads((ARTEFACTS / "feature_schema.json").read_text(encoding="utf-8"))
     layout = json.loads((ARTEFACTS / "matrix_layout.json").read_text(encoding="utf-8"))
     labels = json.loads((ARTEFACTS / "label_encoding.json").read_text(encoding="utf-8"))
@@ -152,7 +158,7 @@ def exporter_regime_reduit(sortie: Path, run_root: Path, fractions=FRACTIONS, ra
     produits: list[Path] = []
     for modele, prefixe in MODELES_REDUITS.items():
         for fraction in fractions:
-            cible = sortie / modele / f"frac_{fraction}" / f"seed_{SEED_REDUIT}"
+            cible = sortie / dossier_reduit(modele, fraction) / f"seed_{SEED_REDUIT}"
             if cible.exists():
                 raise FileExistsError(f"Refus d'écraser des exports existants : {cible}")
             chemin_train = train_reduit(fraction)
