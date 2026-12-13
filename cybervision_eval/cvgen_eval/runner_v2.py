@@ -123,10 +123,13 @@ def run_one(cfg, D, clf_name, scenario, gseed, ratio, seed, variant, path):
     X = models.features_for(clf_name, train, D.feats, D.scaler)
     clf = (models.make_rf(cfg, seed, "balanced" if scenario == "real_cw" else None)
            if clf_name == "rf" else models.make_mlp(cfg, seed))
+    # Étiquettes encodées en entiers (ordre alphabétique de D.labels) : certaines versions de
+    # scikit-learn plantent avec des étiquettes texte + early_stopping (MLP). Résultats identiques.
+    idx = {c: i for i, c in enumerate(D.labels)}
     t0 = time.time()
-    clf.fit(X, train["label"].to_numpy())
+    clf.fit(X, train["label"].map(idx).to_numpy())
     fit_s = time.time() - t0
-    classes = list(clf.classes_)
+    classes = [D.labels[int(i)] for i in clf.classes_]
     lines = []
     for split, df in (("val", D.val), ("test", D.test)):
         Xe = models.features_for(clf_name, df, D.feats, D.scaler)
