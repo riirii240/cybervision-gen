@@ -841,3 +841,40 @@ Tests : `cybervision_gan` + `cybervision_plausibility` **212 passed, 2 skipped**
 - Mentions des fichiers de travail hors dépôt remplacées par « règles de travail P3 » / « guide d'exécution Colab » (journal, `plan_gpu.md`,
   notebook 04, `creer_zip_colab.py`, `donnees_colab.py`) ; historique Git non réécrit. En-tête « document de planification (historique) »
   ajouté à `plan_gpu.md`. `tests_pytest.txt` et `durees_etapes.json` gardés (preuves).
+
+
+## 2026-12-13 — Exports P4 du régime réduit (demande de P4)
+
+- `exports_p4.py --regime-reduit` (nouveau) : A et B_recon, fractions 1 / 5 / 10 %, seed 42, `latest.pt` des runs Colab
+  (`sorties/runs/v2/{A_c2,B_recon_c2}_frac{0p01,0p05,0p1}_seed42`). Fonction de P2 `generate_and_export_ratios` appelée sans
+  modification (seed 4242, ratios 0,5 / 1 / 2), mais avec les étiquettes du **train réduit de la même fraction** (SHA-256 vérifié
+  contre `regime_reduit/verification_fractions.json`, sinon arrêt) ; dossiers déplacés vers `<modele>/frac_<x>/seed_42/` pour ne pas
+  modifier la config enregistrée dans la provenance. `postprocessed` : réparation P3 pour B_recon (même code que la tâche 11, extrait
+  dans `_reparer_et_completer`, comportement inchangé), post-traitement de P2 inchangé pour A. Chemin du checkpoint écrit en relatif.
+  Sortie : `Livraison_P4_P3/regime_reduit/` (hors Git), 18 dossiers, 8,8 s (CPU Windows).
+- `verifier_exports_p4.py --regime-reduit` (nouveau) → **630 contrôles, 0 échec** (`resultats/v2/exports_p4/verification_exports_regime_reduit.csv`).
+  La vérification principale ignore désormais `regime_reduit/` (sinon « un seul dossier attendu ») : relancée, 174 contrôles, 0 échec.
+- Effectifs (Bot / PortScan / DoS Slowhttptest, total) : 1 % (train 20 / 20 / 40) → 10/10/20 (40), 20/20/40 (80), 40/40/80 (160) ;
+  5 % (50 / 60 / 199) → 25/30/100 (155), 50/60/199 (309), 100/120/398 (618) ; 10 % (99 / 121 / 398) → 50/61/199 (310),
+  99/121/398 (618), 198/242/796 (1 236), pour les ratios 0,5 / 1 / 2.
+- Test ajouté (`test_exports_p4.py::test_export_regime_reduit_et_verification`) : export + vérification à 1 %, refus d'écraser,
+  altération du `postprocessed` de A détectée. `Livraison_P4_P3/README_P4_P3.md` complété (section « Régime réduit »).
+- À signaler (non modifié) : les `provenance.json` de la livraison principale `p3-B-recon-c2/` contiennent le chemin absolu local du checkpoint
+  (écrit par la fonction de P2) ; hors Git.
+
+### Exports P4 — structure demandée par P4 et chemins relatifs (aucune donnée régénérée)
+
+- Régime réduit renommé (déplacement, pas de régénération) : `Livraison_P4_P3/reduit/{A,B_recon}_frac{0.01,0.05,0.1}/seed_42/ratio_{0p5,1,2}/`
+  (même organisation que la livraison principale) ; ancien dossier `regime_reduit/` supprimé. SHA-256 des 72 fichiers (54 parquet +
+  18 provenance) identiques avant / après. Les `provenance.json` ne contenaient aucun chemin vers l'arborescence de livraison
+  (seulement des chemins relatifs au dépôt : config, données P1, run) : rien à y changer. `exports_p4.py` (`dossier_reduit`),
+  `verifier_exports_p4.py`, `test_exports_p4.py` et `README_P4_P3.md` mis à jour.
+- Livraison principale `p3-B-recon-c2/` : dans les 6 `provenance.json`, seule la clé `checkpoint` est passée du chemin absolu local à
+  `sorties/runs/v2/B_recon_c2_seed{42,43}/checkpoints/latest.pt` (autres clés vérifiées identiques par script ; parquet non touchés).
+- Vérifications : `verifier_exports_p4.py --livraison ../../Livraison_P4_P3 --p2 ../../CyberVision_P2_Final/05_Livraison_P4/exports`
+  → **174 contrôles, 0 échec** (sans `--p2`, 168 : les 6 contrôles « effectifs identiques à P2 » sautent) ;
+  `--livraison ../../Livraison_P4_P3/reduit --regime-reduit` → **630 contrôles, 0 échec**. Les deux CSV de `resultats/v2/exports_p4/`
+  sont inchangés.
+- Recherche de chemins absolus locaux et du nom d'utilisateur dans les 99 fichiers de `Livraison_P4_P3`
+  (octets, parquet compris, insensible à la casse) : **0 occurrence**.
+- pytest complet : 238 passés, 2 ignorés.
