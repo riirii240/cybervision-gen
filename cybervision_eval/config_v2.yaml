@@ -17,6 +17,11 @@ paths:
 gan_models:
   A: model-a-calibration-c2-small   # P2, configuration C2
   B_recon: p3-B-recon-c2            # P3, variante retenue (Drive de P3)
+# Régime réduit (--fraction) : dossiers des générations entraînées sur la fraction ({frac} = 0.01 / 0.05 / 0.1).
+# À remplir quand P2 / P3 livrent ces exports ; un dossier absent = GAN ignoré (seuls réel, poids et SMOTE tournent).
+gan_models_reduit:
+  A: reduit/A_frac{frac}
+  B_recon: reduit/B_recon_frac{frac}
 gan_seeds: [42, 43]                 # graines du GÉNÉRATEUR (jamais mélangées dans une même expérience)
 ratios: [0.5, 1, 2]                 # synthétique / réel, par classe rare
 variant: synthetic_postprocessed.parquet   # évaluation principale

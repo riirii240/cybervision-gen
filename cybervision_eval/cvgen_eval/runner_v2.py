@@ -37,12 +37,18 @@ def ratio_dir(r: float) -> str:
 
 # ------------------------------------------------------------------ données
 class Donnees:
-    def __init__(self, cfg, max_per_class=None):
-        self.cfg = cfg
+    def __init__(self, cfg, max_per_class=None, fraction=None):
+        self.cfg, self.fraction = cfg, fraction
         self.scaler = data.load_scaler(cfg)
         self.feats = list(self.scaler.features_)
         cap = max_per_class or cfg["train_subsample"]["max_per_class"]
         full = data.load_real(cfg, "train", self.feats)
+        if fraction:  # régime réduit : mêmes lignes que celles du GAN (listes figées par P1)
+            ids_path = os.path.join(cfg["paths"]["real_dir"], "splits", "reduced", f"train_frac{fraction}_ids.csv.gz")
+            ids = set(pd.read_csv(ids_path)["row_uid"])
+            uid = pd.read_parquet(os.path.join(cfg["paths"]["real_dir"], "train_raw.parquet"), columns=["row_uid"])["row_uid"]
+            full = full[uid.isin(ids).to_numpy()].reset_index(drop=True)
+            log.info("Régime réduit %s : %d lignes de train", fraction, len(full))
         self.real_counts = full["label"].value_counts().to_dict()
         self.train = data.subsample_train(full, cap, cfg["seed"])
         self.val = data.load_real(cfg, "val", self.feats)
@@ -54,7 +60,13 @@ class Donnees:
         del full
 
     def gan_file(self, model, seed, ratio, variant):
-        folder = self.cfg["gan_models"][model]
+        if self.fraction:  # dossiers des générations en régime réduit (absents = GAN ignoré)
+            pattern = self.cfg.get("gan_models_reduit", {}).get(model)
+            if not pattern:
+                return "__absent__"
+            folder = pattern.format(frac=self.fraction)
+        else:
+            folder = self.cfg["gan_models"][model]
         return os.path.join(self.cfg["paths"]["synthetic_dir"], folder, f"seed_{seed}", ratio_dir(ratio), variant)
 
     def load_gan(self, model, seed, ratio, variant):
@@ -234,15 +246,18 @@ def main():
     ap.add_argument("--quick", action="store_true", help="essai : 1 graine, ratio 1, petit train")
     ap.add_argument("--only", choices=["rf", "mlp"])
     ap.add_argument("--analyse", action="store_true", help="analyse seule (sans entraîner)")
+    ap.add_argument("--fraction", choices=["0.01", "0.05", "0.1"], help="régime réduit (listes de P1)")
     a = ap.parse_args()
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(message)s")
     cfg = data.load_config(a.config)
     if a.quick:
         cfg["paths"]["results_dir"] = cfg["paths"]["results_dir"] + "_essai"
+    if a.fraction:
+        cfg["paths"]["results_dir"] = cfg["paths"]["results_dir"] + "_frac" + a.fraction
     os.makedirs(cfg["paths"]["results_dir"], exist_ok=True)
     path = os.path.join(cfg["paths"]["results_dir"], "runs.jsonl")
     if not a.analyse:
-        D = Donnees(cfg, 20000 if a.quick else None)
+        D = Donnees(cfg, 20000 if a.quick else None, a.fraction)
         todo = jobs(cfg, D, a.quick, a.only)
         done = set()
         if os.path.exists(path):

@@ -1,0 +1,10 @@
+clf,famille,ratio,macro_f1_targets
+mlp,A,2.0,0.158
+mlp,B_recon,2.0,0.1194
+mlp,réel,,0.1005
+mlp,smote,1.0,0.2203
+rf,A,0.5,0.1854
+rf,B_recon,0.5,0.2292
+rf,réel,,0.2547
+rf,réel+poids,,0.2173
+rf,smote,2.0,0.2907
