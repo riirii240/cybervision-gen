@@ -841,3 +841,23 @@ Tests : `cybervision_gan` + `cybervision_plausibility` **212 passed, 2 skipped**
 - Mentions des fichiers de travail hors dépôt remplacées par « règles de travail P3 » / « guide d'exécution Colab » (journal, `plan_gpu.md`,
   notebook 04, `creer_zip_colab.py`, `donnees_colab.py`) ; historique Git non réécrit. En-tête « document de planification (historique) »
   ajouté à `plan_gpu.md`. `tests_pytest.txt` et `durees_etapes.json` gardés (preuves).
+
+
+## 2026-12-13 — Exports P4 du régime réduit (demande de P4)
+
+- `exports_p4.py --regime-reduit` (nouveau) : A et B_recon, fractions 1 / 5 / 10 %, seed 42, `latest.pt` des runs Colab
+  (`sorties/runs/v2/{A_c2,B_recon_c2}_frac{0p01,0p05,0p1}_seed42`). Fonction de P2 `generate_and_export_ratios` appelée sans
+  modification (seed 4242, ratios 0,5 / 1 / 2), mais avec les étiquettes du **train réduit de la même fraction** (SHA-256 vérifié
+  contre `regime_reduit/verification_fractions.json`, sinon arrêt) ; dossiers déplacés vers `<modele>/frac_<x>/seed_42/` pour ne pas
+  modifier la config enregistrée dans la provenance. `postprocessed` : réparation P3 pour B_recon (même code que la tâche 11, extrait
+  dans `_reparer_et_completer`, comportement inchangé), post-traitement de P2 inchangé pour A. Chemin du checkpoint écrit en relatif.
+  Sortie : `Livraison_P4_P3/regime_reduit/` (hors Git), 18 dossiers, 8,8 s (CPU Windows).
+- `verifier_exports_p4.py --regime-reduit` (nouveau) → **630 contrôles, 0 échec** (`resultats/v2/exports_p4/verification_exports_regime_reduit.csv`).
+  La vérification principale ignore désormais `regime_reduit/` (sinon « un seul dossier attendu ») : relancée, 174 contrôles, 0 échec.
+- Effectifs (Bot / PortScan / DoS Slowhttptest, total) : 1 % (train 20 / 20 / 40) → 10/10/20 (40), 20/20/40 (80), 40/40/80 (160) ;
+  5 % (50 / 60 / 199) → 25/30/100 (155), 50/60/199 (309), 100/120/398 (618) ; 10 % (99 / 121 / 398) → 50/61/199 (310),
+  99/121/398 (618), 198/242/796 (1 236), pour les ratios 0,5 / 1 / 2.
+- Test ajouté (`test_exports_p4.py::test_export_regime_reduit_et_verification`) : export + vérification à 1 %, refus d'écraser,
+  altération du `postprocessed` de A détectée. `Livraison_P4_P3/README_P4_P3.md` complété (section « Régime réduit »).
+- À signaler (non modifié) : les `provenance.json` de la livraison principale `p3-B-recon-c2/` contiennent le chemin absolu local du checkpoint
+  (écrit par la fonction de P2) ; hors Git.

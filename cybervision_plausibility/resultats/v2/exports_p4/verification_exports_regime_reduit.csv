@@ -1,0 +1,631 @@
+modele,fraction,seed,ratio,export,controle,statut,detail
+A,0p01,42,0.5,-,train réduit : SHA-256 = verification_fractions.json,OK,
+A,0p01,42,0.5,-,provenance : seed de génération 4242,OK,
+A,0p01,42,0.5,-,provenance : seed d'entraînement 42,OK,
+A,0p01,42,0.5,-,"provenance : effectifs = floor(ratio × train réduit + 0,5)",OK,"{'Bot': 10, 'PortScan': 10, 'DoS Slowhttptest': 20}"
+A,0p01,42,0.5,-,provenance : effectifs réels = train réduit,OK,"{'Bot': 20, 'PortScan': 20, 'DoS Slowhttptest': 40}"
+A,0p01,42,0.5,-,"provenance : train réduit (SHA-256, fraction)",OK,
+A,0p01,42,0.5,-,provenance : 63 variables ordonnées,OK,
+A,0p01,42,0.5,-,provenance : règle d'arrondi,OK,
+A,0p01,42,0.5,-,provenance : budget 10 000 mises à jour du critique,OK,
+A,0p01,42,0.5,-,provenance : processed_dir de la fraction,OK,
+A,0p01,42,0.5,-,provenance : SHA-256 du checkpoint = latest.pt du run,OK,
+A,0p01,42,0.5,scaled,"forme (n, 65)",OK,"(40, 65)"
+A,0p01,42,0.5,scaled,colonnes = 63 variables ordonnées + label + label_index,OK,
+A,0p01,42,0.5,scaled,effectifs par classe,OK,"{'DoS Slowhttptest': 20, 'Bot': 10, 'PortScan': 10}"
+A,0p01,42,0.5,scaled,label_index cohérent,OK,
+A,0p01,42,0.5,scaled,aucun NaN / inf,OK,
+A,0p01,42,0.5,scaled,mêmes étiquettes dans le même ordre que scaled,OK,
+A,0p01,42,0.5,scaled,SHA-256 = provenance,OK,
+A,0p01,42,0.5,scaled,"valeurs dans [-1, 1]",OK,min -1.0000 max 1.0000
+A,0p01,42,0.5,raw_inverse,"forme (n, 65)",OK,"(40, 65)"
+A,0p01,42,0.5,raw_inverse,colonnes = 63 variables ordonnées + label + label_index,OK,
+A,0p01,42,0.5,raw_inverse,effectifs par classe,OK,"{'DoS Slowhttptest': 20, 'Bot': 10, 'PortScan': 10}"
+A,0p01,42,0.5,raw_inverse,label_index cohérent,OK,
+A,0p01,42,0.5,raw_inverse,aucun NaN / inf,OK,
+A,0p01,42,0.5,raw_inverse,mêmes étiquettes dans le même ordre que scaled,OK,
+A,0p01,42,0.5,raw_inverse,SHA-256 = provenance,OK,
+A,0p01,42,0.5,postprocessed,"forme (n, 65)",OK,"(40, 65)"
+A,0p01,42,0.5,postprocessed,colonnes = 63 variables ordonnées + label + label_index,OK,
+A,0p01,42,0.5,postprocessed,effectifs par classe,OK,"{'DoS Slowhttptest': 20, 'Bot': 10, 'PortScan': 10}"
+A,0p01,42,0.5,postprocessed,label_index cohérent,OK,
+A,0p01,42,0.5,postprocessed,aucun NaN / inf,OK,
+A,0p01,42,0.5,postprocessed,mêmes étiquettes dans le même ordre que scaled,OK,
+A,0p01,42,0.5,postprocessed,SHA-256 = provenance,OK,
+A,0p01,42,0.5,raw_inverse,= inverse du scaler de scaled (sans post-traitement),OK,
+A,0p01,42,0.5,postprocessed,"= post-traitement de P2 (arrondi P1, sans réparation)",OK,
+A,0p01,42,1.0,-,train réduit : SHA-256 = verification_fractions.json,OK,
+A,0p01,42,1.0,-,provenance : seed de génération 4242,OK,
+A,0p01,42,1.0,-,provenance : seed d'entraînement 42,OK,
+A,0p01,42,1.0,-,"provenance : effectifs = floor(ratio × train réduit + 0,5)",OK,"{'Bot': 20, 'PortScan': 20, 'DoS Slowhttptest': 40}"
+A,0p01,42,1.0,-,provenance : effectifs réels = train réduit,OK,"{'Bot': 20, 'PortScan': 20, 'DoS Slowhttptest': 40}"
+A,0p01,42,1.0,-,"provenance : train réduit (SHA-256, fraction)",OK,
+A,0p01,42,1.0,-,provenance : 63 variables ordonnées,OK,
+A,0p01,42,1.0,-,provenance : règle d'arrondi,OK,
+A,0p01,42,1.0,-,provenance : budget 10 000 mises à jour du critique,OK,
+A,0p01,42,1.0,-,provenance : processed_dir de la fraction,OK,
+A,0p01,42,1.0,-,provenance : SHA-256 du checkpoint = latest.pt du run,OK,
+A,0p01,42,1.0,scaled,"forme (n, 65)",OK,"(80, 65)"
+A,0p01,42,1.0,scaled,colonnes = 63 variables ordonnées + label + label_index,OK,
+A,0p01,42,1.0,scaled,effectifs par classe,OK,"{'DoS Slowhttptest': 40, 'Bot': 20, 'PortScan': 20}"
+A,0p01,42,1.0,scaled,label_index cohérent,OK,
+A,0p01,42,1.0,scaled,aucun NaN / inf,OK,
+A,0p01,42,1.0,scaled,mêmes étiquettes dans le même ordre que scaled,OK,
+A,0p01,42,1.0,scaled,SHA-256 = provenance,OK,
+A,0p01,42,1.0,scaled,"valeurs dans [-1, 1]",OK,min -1.0000 max 1.0000
+A,0p01,42,1.0,raw_inverse,"forme (n, 65)",OK,"(80, 65)"
+A,0p01,42,1.0,raw_inverse,colonnes = 63 variables ordonnées + label + label_index,OK,
+A,0p01,42,1.0,raw_inverse,effectifs par classe,OK,"{'DoS Slowhttptest': 40, 'Bot': 20, 'PortScan': 20}"
+A,0p01,42,1.0,raw_inverse,label_index cohérent,OK,
+A,0p01,42,1.0,raw_inverse,aucun NaN / inf,OK,
+A,0p01,42,1.0,raw_inverse,mêmes étiquettes dans le même ordre que scaled,OK,
+A,0p01,42,1.0,raw_inverse,SHA-256 = provenance,OK,
+A,0p01,42,1.0,postprocessed,"forme (n, 65)",OK,"(80, 65)"
+A,0p01,42,1.0,postprocessed,colonnes = 63 variables ordonnées + label + label_index,OK,
+A,0p01,42,1.0,postprocessed,effectifs par classe,OK,"{'DoS Slowhttptest': 40, 'Bot': 20, 'PortScan': 20}"
+A,0p01,42,1.0,postprocessed,label_index cohérent,OK,
+A,0p01,42,1.0,postprocessed,aucun NaN / inf,OK,
+A,0p01,42,1.0,postprocessed,mêmes étiquettes dans le même ordre que scaled,OK,
+A,0p01,42,1.0,postprocessed,SHA-256 = provenance,OK,
+A,0p01,42,1.0,raw_inverse,= inverse du scaler de scaled (sans post-traitement),OK,
+A,0p01,42,1.0,postprocessed,"= post-traitement de P2 (arrondi P1, sans réparation)",OK,
+A,0p01,42,2.0,-,train réduit : SHA-256 = verification_fractions.json,OK,
+A,0p01,42,2.0,-,provenance : seed de génération 4242,OK,
+A,0p01,42,2.0,-,provenance : seed d'entraînement 42,OK,
+A,0p01,42,2.0,-,"provenance : effectifs = floor(ratio × train réduit + 0,5)",OK,"{'Bot': 40, 'PortScan': 40, 'DoS Slowhttptest': 80}"
+A,0p01,42,2.0,-,provenance : effectifs réels = train réduit,OK,"{'Bot': 20, 'PortScan': 20, 'DoS Slowhttptest': 40}"
+A,0p01,42,2.0,-,"provenance : train réduit (SHA-256, fraction)",OK,
+A,0p01,42,2.0,-,provenance : 63 variables ordonnées,OK,
+A,0p01,42,2.0,-,provenance : règle d'arrondi,OK,
+A,0p01,42,2.0,-,provenance : budget 10 000 mises à jour du critique,OK,
+A,0p01,42,2.0,-,provenance : processed_dir de la fraction,OK,
+A,0p01,42,2.0,-,provenance : SHA-256 du checkpoint = latest.pt du run,OK,
+A,0p01,42,2.0,scaled,"forme (n, 65)",OK,"(160, 65)"
+A,0p01,42,2.0,scaled,colonnes = 63 variables ordonnées + label + label_index,OK,
+A,0p01,42,2.0,scaled,effectifs par classe,OK,"{'DoS Slowhttptest': 80, 'Bot': 40, 'PortScan': 40}"
+A,0p01,42,2.0,scaled,label_index cohérent,OK,
+A,0p01,42,2.0,scaled,aucun NaN / inf,OK,
+A,0p01,42,2.0,scaled,mêmes étiquettes dans le même ordre que scaled,OK,
+A,0p01,42,2.0,scaled,SHA-256 = provenance,OK,
+A,0p01,42,2.0,scaled,"valeurs dans [-1, 1]",OK,min -1.0000 max 1.0000
+A,0p01,42,2.0,raw_inverse,"forme (n, 65)",OK,"(160, 65)"
+A,0p01,42,2.0,raw_inverse,colonnes = 63 variables ordonnées + label + label_index,OK,
+A,0p01,42,2.0,raw_inverse,effectifs par classe,OK,"{'DoS Slowhttptest': 80, 'Bot': 40, 'PortScan': 40}"
+A,0p01,42,2.0,raw_inverse,label_index cohérent,OK,
+A,0p01,42,2.0,raw_inverse,aucun NaN / inf,OK,
+A,0p01,42,2.0,raw_inverse,mêmes étiquettes dans le même ordre que scaled,OK,
+A,0p01,42,2.0,raw_inverse,SHA-256 = provenance,OK,
+A,0p01,42,2.0,postprocessed,"forme (n, 65)",OK,"(160, 65)"
+A,0p01,42,2.0,postprocessed,colonnes = 63 variables ordonnées + label + label_index,OK,
+A,0p01,42,2.0,postprocessed,effectifs par classe,OK,"{'DoS Slowhttptest': 80, 'Bot': 40, 'PortScan': 40}"
+A,0p01,42,2.0,postprocessed,label_index cohérent,OK,
+A,0p01,42,2.0,postprocessed,aucun NaN / inf,OK,
+A,0p01,42,2.0,postprocessed,mêmes étiquettes dans le même ordre que scaled,OK,
+A,0p01,42,2.0,postprocessed,SHA-256 = provenance,OK,
+A,0p01,42,2.0,raw_inverse,= inverse du scaler de scaled (sans post-traitement),OK,
+A,0p01,42,2.0,postprocessed,"= post-traitement de P2 (arrondi P1, sans réparation)",OK,
+B_recon,0p01,42,0.5,-,train réduit : SHA-256 = verification_fractions.json,OK,
+B_recon,0p01,42,0.5,-,provenance : seed de génération 4242,OK,
+B_recon,0p01,42,0.5,-,provenance : seed d'entraînement 42,OK,
+B_recon,0p01,42,0.5,-,"provenance : effectifs = floor(ratio × train réduit + 0,5)",OK,"{'Bot': 10, 'PortScan': 10, 'DoS Slowhttptest': 20}"
+B_recon,0p01,42,0.5,-,provenance : effectifs réels = train réduit,OK,"{'Bot': 20, 'PortScan': 20, 'DoS Slowhttptest': 40}"
+B_recon,0p01,42,0.5,-,"provenance : train réduit (SHA-256, fraction)",OK,
+B_recon,0p01,42,0.5,-,provenance : 63 variables ordonnées,OK,
+B_recon,0p01,42,0.5,-,provenance : règle d'arrondi,OK,
+B_recon,0p01,42,0.5,-,provenance : budget 10 000 mises à jour du critique,OK,
+B_recon,0p01,42,0.5,-,provenance : processed_dir de la fraction,OK,
+B_recon,0p01,42,0.5,-,provenance : SHA-256 du checkpoint = latest.pt du run,OK,
+B_recon,0p01,42,0.5,scaled,"forme (n, 65)",OK,"(40, 65)"
+B_recon,0p01,42,0.5,scaled,colonnes = 63 variables ordonnées + label + label_index,OK,
+B_recon,0p01,42,0.5,scaled,effectifs par classe,OK,"{'DoS Slowhttptest': 20, 'Bot': 10, 'PortScan': 10}"
+B_recon,0p01,42,0.5,scaled,label_index cohérent,OK,
+B_recon,0p01,42,0.5,scaled,aucun NaN / inf,OK,
+B_recon,0p01,42,0.5,scaled,mêmes étiquettes dans le même ordre que scaled,OK,
+B_recon,0p01,42,0.5,scaled,SHA-256 = provenance,OK,
+B_recon,0p01,42,0.5,scaled,"valeurs dans [-1, 1]",OK,min -1.0000 max 1.0000
+B_recon,0p01,42,0.5,raw_inverse,"forme (n, 65)",OK,"(40, 65)"
+B_recon,0p01,42,0.5,raw_inverse,colonnes = 63 variables ordonnées + label + label_index,OK,
+B_recon,0p01,42,0.5,raw_inverse,effectifs par classe,OK,"{'DoS Slowhttptest': 20, 'Bot': 10, 'PortScan': 10}"
+B_recon,0p01,42,0.5,raw_inverse,label_index cohérent,OK,
+B_recon,0p01,42,0.5,raw_inverse,aucun NaN / inf,OK,
+B_recon,0p01,42,0.5,raw_inverse,mêmes étiquettes dans le même ordre que scaled,OK,
+B_recon,0p01,42,0.5,raw_inverse,SHA-256 = provenance,OK,
+B_recon,0p01,42,0.5,postprocessed,"forme (n, 65)",OK,"(40, 65)"
+B_recon,0p01,42,0.5,postprocessed,colonnes = 63 variables ordonnées + label + label_index,OK,
+B_recon,0p01,42,0.5,postprocessed,effectifs par classe,OK,"{'DoS Slowhttptest': 20, 'Bot': 10, 'PortScan': 10}"
+B_recon,0p01,42,0.5,postprocessed,label_index cohérent,OK,
+B_recon,0p01,42,0.5,postprocessed,aucun NaN / inf,OK,
+B_recon,0p01,42,0.5,postprocessed,mêmes étiquettes dans le même ordre que scaled,OK,
+B_recon,0p01,42,0.5,postprocessed,SHA-256 = provenance,OK,
+B_recon,0p01,42,0.5,raw_inverse,= inverse du scaler de scaled (sans post-traitement),OK,
+B_recon,0p01,42,0.5,postprocessed,0 violation des règles imposées (réparation P3),OK,0 lignes en violation
+B_recon,0p01,42,1.0,-,train réduit : SHA-256 = verification_fractions.json,OK,
+B_recon,0p01,42,1.0,-,provenance : seed de génération 4242,OK,
+B_recon,0p01,42,1.0,-,provenance : seed d'entraînement 42,OK,
+B_recon,0p01,42,1.0,-,"provenance : effectifs = floor(ratio × train réduit + 0,5)",OK,"{'Bot': 20, 'PortScan': 20, 'DoS Slowhttptest': 40}"
+B_recon,0p01,42,1.0,-,provenance : effectifs réels = train réduit,OK,"{'Bot': 20, 'PortScan': 20, 'DoS Slowhttptest': 40}"
+B_recon,0p01,42,1.0,-,"provenance : train réduit (SHA-256, fraction)",OK,
+B_recon,0p01,42,1.0,-,provenance : 63 variables ordonnées,OK,
+B_recon,0p01,42,1.0,-,provenance : règle d'arrondi,OK,
+B_recon,0p01,42,1.0,-,provenance : budget 10 000 mises à jour du critique,OK,
+B_recon,0p01,42,1.0,-,provenance : processed_dir de la fraction,OK,
+B_recon,0p01,42,1.0,-,provenance : SHA-256 du checkpoint = latest.pt du run,OK,
+B_recon,0p01,42,1.0,scaled,"forme (n, 65)",OK,"(80, 65)"
+B_recon,0p01,42,1.0,scaled,colonnes = 63 variables ordonnées + label + label_index,OK,
+B_recon,0p01,42,1.0,scaled,effectifs par classe,OK,"{'DoS Slowhttptest': 40, 'Bot': 20, 'PortScan': 20}"
+B_recon,0p01,42,1.0,scaled,label_index cohérent,OK,
+B_recon,0p01,42,1.0,scaled,aucun NaN / inf,OK,
+B_recon,0p01,42,1.0,scaled,mêmes étiquettes dans le même ordre que scaled,OK,
+B_recon,0p01,42,1.0,scaled,SHA-256 = provenance,OK,
+B_recon,0p01,42,1.0,scaled,"valeurs dans [-1, 1]",OK,min -1.0000 max 1.0000
+B_recon,0p01,42,1.0,raw_inverse,"forme (n, 65)",OK,"(80, 65)"
+B_recon,0p01,42,1.0,raw_inverse,colonnes = 63 variables ordonnées + label + label_index,OK,
+B_recon,0p01,42,1.0,raw_inverse,effectifs par classe,OK,"{'DoS Slowhttptest': 40, 'Bot': 20, 'PortScan': 20}"
+B_recon,0p01,42,1.0,raw_inverse,label_index cohérent,OK,
+B_recon,0p01,42,1.0,raw_inverse,aucun NaN / inf,OK,
+B_recon,0p01,42,1.0,raw_inverse,mêmes étiquettes dans le même ordre que scaled,OK,
+B_recon,0p01,42,1.0,raw_inverse,SHA-256 = provenance,OK,
+B_recon,0p01,42,1.0,postprocessed,"forme (n, 65)",OK,"(80, 65)"
+B_recon,0p01,42,1.0,postprocessed,colonnes = 63 variables ordonnées + label + label_index,OK,
+B_recon,0p01,42,1.0,postprocessed,effectifs par classe,OK,"{'DoS Slowhttptest': 40, 'Bot': 20, 'PortScan': 20}"
+B_recon,0p01,42,1.0,postprocessed,label_index cohérent,OK,
+B_recon,0p01,42,1.0,postprocessed,aucun NaN / inf,OK,
+B_recon,0p01,42,1.0,postprocessed,mêmes étiquettes dans le même ordre que scaled,OK,
+B_recon,0p01,42,1.0,postprocessed,SHA-256 = provenance,OK,
+B_recon,0p01,42,1.0,raw_inverse,= inverse du scaler de scaled (sans post-traitement),OK,
+B_recon,0p01,42,1.0,postprocessed,0 violation des règles imposées (réparation P3),OK,0 lignes en violation
+B_recon,0p01,42,2.0,-,train réduit : SHA-256 = verification_fractions.json,OK,
+B_recon,0p01,42,2.0,-,provenance : seed de génération 4242,OK,
+B_recon,0p01,42,2.0,-,provenance : seed d'entraînement 42,OK,
+B_recon,0p01,42,2.0,-,"provenance : effectifs = floor(ratio × train réduit + 0,5)",OK,"{'Bot': 40, 'PortScan': 40, 'DoS Slowhttptest': 80}"
+B_recon,0p01,42,2.0,-,provenance : effectifs réels = train réduit,OK,"{'Bot': 20, 'PortScan': 20, 'DoS Slowhttptest': 40}"
+B_recon,0p01,42,2.0,-,"provenance : train réduit (SHA-256, fraction)",OK,
+B_recon,0p01,42,2.0,-,provenance : 63 variables ordonnées,OK,
+B_recon,0p01,42,2.0,-,provenance : règle d'arrondi,OK,
+B_recon,0p01,42,2.0,-,provenance : budget 10 000 mises à jour du critique,OK,
+B_recon,0p01,42,2.0,-,provenance : processed_dir de la fraction,OK,
+B_recon,0p01,42,2.0,-,provenance : SHA-256 du checkpoint = latest.pt du run,OK,
+B_recon,0p01,42,2.0,scaled,"forme (n, 65)",OK,"(160, 65)"
+B_recon,0p01,42,2.0,scaled,colonnes = 63 variables ordonnées + label + label_index,OK,
+B_recon,0p01,42,2.0,scaled,effectifs par classe,OK,"{'DoS Slowhttptest': 80, 'Bot': 40, 'PortScan': 40}"
+B_recon,0p01,42,2.0,scaled,label_index cohérent,OK,
+B_recon,0p01,42,2.0,scaled,aucun NaN / inf,OK,
+B_recon,0p01,42,2.0,scaled,mêmes étiquettes dans le même ordre que scaled,OK,
+B_recon,0p01,42,2.0,scaled,SHA-256 = provenance,OK,
+B_recon,0p01,42,2.0,scaled,"valeurs dans [-1, 1]",OK,min -1.0000 max 1.0000
+B_recon,0p01,42,2.0,raw_inverse,"forme (n, 65)",OK,"(160, 65)"
+B_recon,0p01,42,2.0,raw_inverse,colonnes = 63 variables ordonnées + label + label_index,OK,
+B_recon,0p01,42,2.0,raw_inverse,effectifs par classe,OK,"{'DoS Slowhttptest': 80, 'Bot': 40, 'PortScan': 40}"
+B_recon,0p01,42,2.0,raw_inverse,label_index cohérent,OK,
+B_recon,0p01,42,2.0,raw_inverse,aucun NaN / inf,OK,
+B_recon,0p01,42,2.0,raw_inverse,mêmes étiquettes dans le même ordre que scaled,OK,
+B_recon,0p01,42,2.0,raw_inverse,SHA-256 = provenance,OK,
+B_recon,0p01,42,2.0,postprocessed,"forme (n, 65)",OK,"(160, 65)"
+B_recon,0p01,42,2.0,postprocessed,colonnes = 63 variables ordonnées + label + label_index,OK,
+B_recon,0p01,42,2.0,postprocessed,effectifs par classe,OK,"{'DoS Slowhttptest': 80, 'Bot': 40, 'PortScan': 40}"
+B_recon,0p01,42,2.0,postprocessed,label_index cohérent,OK,
+B_recon,0p01,42,2.0,postprocessed,aucun NaN / inf,OK,
+B_recon,0p01,42,2.0,postprocessed,mêmes étiquettes dans le même ordre que scaled,OK,
+B_recon,0p01,42,2.0,postprocessed,SHA-256 = provenance,OK,
+B_recon,0p01,42,2.0,raw_inverse,= inverse du scaler de scaled (sans post-traitement),OK,
+B_recon,0p01,42,2.0,postprocessed,0 violation des règles imposées (réparation P3),OK,0 lignes en violation
+A,0p05,42,0.5,-,train réduit : SHA-256 = verification_fractions.json,OK,
+A,0p05,42,0.5,-,provenance : seed de génération 4242,OK,
+A,0p05,42,0.5,-,provenance : seed d'entraînement 42,OK,
+A,0p05,42,0.5,-,"provenance : effectifs = floor(ratio × train réduit + 0,5)",OK,"{'Bot': 25, 'PortScan': 30, 'DoS Slowhttptest': 100}"
+A,0p05,42,0.5,-,provenance : effectifs réels = train réduit,OK,"{'Bot': 50, 'PortScan': 60, 'DoS Slowhttptest': 199}"
+A,0p05,42,0.5,-,"provenance : train réduit (SHA-256, fraction)",OK,
+A,0p05,42,0.5,-,provenance : 63 variables ordonnées,OK,
+A,0p05,42,0.5,-,provenance : règle d'arrondi,OK,
+A,0p05,42,0.5,-,provenance : budget 10 000 mises à jour du critique,OK,
+A,0p05,42,0.5,-,provenance : processed_dir de la fraction,OK,
+A,0p05,42,0.5,-,provenance : SHA-256 du checkpoint = latest.pt du run,OK,
+A,0p05,42,0.5,scaled,"forme (n, 65)",OK,"(155, 65)"
+A,0p05,42,0.5,scaled,colonnes = 63 variables ordonnées + label + label_index,OK,
+A,0p05,42,0.5,scaled,effectifs par classe,OK,"{'DoS Slowhttptest': 100, 'PortScan': 30, 'Bot': 25}"
+A,0p05,42,0.5,scaled,label_index cohérent,OK,
+A,0p05,42,0.5,scaled,aucun NaN / inf,OK,
+A,0p05,42,0.5,scaled,mêmes étiquettes dans le même ordre que scaled,OK,
+A,0p05,42,0.5,scaled,SHA-256 = provenance,OK,
+A,0p05,42,0.5,scaled,"valeurs dans [-1, 1]",OK,min -1.0000 max 1.0000
+A,0p05,42,0.5,raw_inverse,"forme (n, 65)",OK,"(155, 65)"
+A,0p05,42,0.5,raw_inverse,colonnes = 63 variables ordonnées + label + label_index,OK,
+A,0p05,42,0.5,raw_inverse,effectifs par classe,OK,"{'DoS Slowhttptest': 100, 'PortScan': 30, 'Bot': 25}"
+A,0p05,42,0.5,raw_inverse,label_index cohérent,OK,
+A,0p05,42,0.5,raw_inverse,aucun NaN / inf,OK,
+A,0p05,42,0.5,raw_inverse,mêmes étiquettes dans le même ordre que scaled,OK,
+A,0p05,42,0.5,raw_inverse,SHA-256 = provenance,OK,
+A,0p05,42,0.5,postprocessed,"forme (n, 65)",OK,"(155, 65)"
+A,0p05,42,0.5,postprocessed,colonnes = 63 variables ordonnées + label + label_index,OK,
+A,0p05,42,0.5,postprocessed,effectifs par classe,OK,"{'DoS Slowhttptest': 100, 'PortScan': 30, 'Bot': 25}"
+A,0p05,42,0.5,postprocessed,label_index cohérent,OK,
+A,0p05,42,0.5,postprocessed,aucun NaN / inf,OK,
+A,0p05,42,0.5,postprocessed,mêmes étiquettes dans le même ordre que scaled,OK,
+A,0p05,42,0.5,postprocessed,SHA-256 = provenance,OK,
+A,0p05,42,0.5,raw_inverse,= inverse du scaler de scaled (sans post-traitement),OK,
+A,0p05,42,0.5,postprocessed,"= post-traitement de P2 (arrondi P1, sans réparation)",OK,
+A,0p05,42,1.0,-,train réduit : SHA-256 = verification_fractions.json,OK,
+A,0p05,42,1.0,-,provenance : seed de génération 4242,OK,
+A,0p05,42,1.0,-,provenance : seed d'entraînement 42,OK,
+A,0p05,42,1.0,-,"provenance : effectifs = floor(ratio × train réduit + 0,5)",OK,"{'Bot': 50, 'PortScan': 60, 'DoS Slowhttptest': 199}"
+A,0p05,42,1.0,-,provenance : effectifs réels = train réduit,OK,"{'Bot': 50, 'PortScan': 60, 'DoS Slowhttptest': 199}"
+A,0p05,42,1.0,-,"provenance : train réduit (SHA-256, fraction)",OK,
+A,0p05,42,1.0,-,provenance : 63 variables ordonnées,OK,
+A,0p05,42,1.0,-,provenance : règle d'arrondi,OK,
+A,0p05,42,1.0,-,provenance : budget 10 000 mises à jour du critique,OK,
+A,0p05,42,1.0,-,provenance : processed_dir de la fraction,OK,
+A,0p05,42,1.0,-,provenance : SHA-256 du checkpoint = latest.pt du run,OK,
+A,0p05,42,1.0,scaled,"forme (n, 65)",OK,"(309, 65)"
+A,0p05,42,1.0,scaled,colonnes = 63 variables ordonnées + label + label_index,OK,
+A,0p05,42,1.0,scaled,effectifs par classe,OK,"{'DoS Slowhttptest': 199, 'PortScan': 60, 'Bot': 50}"
+A,0p05,42,1.0,scaled,label_index cohérent,OK,
+A,0p05,42,1.0,scaled,aucun NaN / inf,OK,
+A,0p05,42,1.0,scaled,mêmes étiquettes dans le même ordre que scaled,OK,
+A,0p05,42,1.0,scaled,SHA-256 = provenance,OK,
+A,0p05,42,1.0,scaled,"valeurs dans [-1, 1]",OK,min -1.0000 max 1.0000
+A,0p05,42,1.0,raw_inverse,"forme (n, 65)",OK,"(309, 65)"
+A,0p05,42,1.0,raw_inverse,colonnes = 63 variables ordonnées + label + label_index,OK,
+A,0p05,42,1.0,raw_inverse,effectifs par classe,OK,"{'DoS Slowhttptest': 199, 'PortScan': 60, 'Bot': 50}"
+A,0p05,42,1.0,raw_inverse,label_index cohérent,OK,
+A,0p05,42,1.0,raw_inverse,aucun NaN / inf,OK,
+A,0p05,42,1.0,raw_inverse,mêmes étiquettes dans le même ordre que scaled,OK,
+A,0p05,42,1.0,raw_inverse,SHA-256 = provenance,OK,
+A,0p05,42,1.0,postprocessed,"forme (n, 65)",OK,"(309, 65)"
+A,0p05,42,1.0,postprocessed,colonnes = 63 variables ordonnées + label + label_index,OK,
+A,0p05,42,1.0,postprocessed,effectifs par classe,OK,"{'DoS Slowhttptest': 199, 'PortScan': 60, 'Bot': 50}"
+A,0p05,42,1.0,postprocessed,label_index cohérent,OK,
+A,0p05,42,1.0,postprocessed,aucun NaN / inf,OK,
+A,0p05,42,1.0,postprocessed,mêmes étiquettes dans le même ordre que scaled,OK,
+A,0p05,42,1.0,postprocessed,SHA-256 = provenance,OK,
+A,0p05,42,1.0,raw_inverse,= inverse du scaler de scaled (sans post-traitement),OK,
+A,0p05,42,1.0,postprocessed,"= post-traitement de P2 (arrondi P1, sans réparation)",OK,
+A,0p05,42,2.0,-,train réduit : SHA-256 = verification_fractions.json,OK,
+A,0p05,42,2.0,-,provenance : seed de génération 4242,OK,
+A,0p05,42,2.0,-,provenance : seed d'entraînement 42,OK,
+A,0p05,42,2.0,-,"provenance : effectifs = floor(ratio × train réduit + 0,5)",OK,"{'Bot': 100, 'PortScan': 120, 'DoS Slowhttptest': 398}"
+A,0p05,42,2.0,-,provenance : effectifs réels = train réduit,OK,"{'Bot': 50, 'PortScan': 60, 'DoS Slowhttptest': 199}"
+A,0p05,42,2.0,-,"provenance : train réduit (SHA-256, fraction)",OK,
+A,0p05,42,2.0,-,provenance : 63 variables ordonnées,OK,
+A,0p05,42,2.0,-,provenance : règle d'arrondi,OK,
+A,0p05,42,2.0,-,provenance : budget 10 000 mises à jour du critique,OK,
+A,0p05,42,2.0,-,provenance : processed_dir de la fraction,OK,
+A,0p05,42,2.0,-,provenance : SHA-256 du checkpoint = latest.pt du run,OK,
+A,0p05,42,2.0,scaled,"forme (n, 65)",OK,"(618, 65)"
+A,0p05,42,2.0,scaled,colonnes = 63 variables ordonnées + label + label_index,OK,
+A,0p05,42,2.0,scaled,effectifs par classe,OK,"{'DoS Slowhttptest': 398, 'PortScan': 120, 'Bot': 100}"
+A,0p05,42,2.0,scaled,label_index cohérent,OK,
+A,0p05,42,2.0,scaled,aucun NaN / inf,OK,
+A,0p05,42,2.0,scaled,mêmes étiquettes dans le même ordre que scaled,OK,
+A,0p05,42,2.0,scaled,SHA-256 = provenance,OK,
+A,0p05,42,2.0,scaled,"valeurs dans [-1, 1]",OK,min -1.0000 max 1.0000
+A,0p05,42,2.0,raw_inverse,"forme (n, 65)",OK,"(618, 65)"
+A,0p05,42,2.0,raw_inverse,colonnes = 63 variables ordonnées + label + label_index,OK,
+A,0p05,42,2.0,raw_inverse,effectifs par classe,OK,"{'DoS Slowhttptest': 398, 'PortScan': 120, 'Bot': 100}"
+A,0p05,42,2.0,raw_inverse,label_index cohérent,OK,
+A,0p05,42,2.0,raw_inverse,aucun NaN / inf,OK,
+A,0p05,42,2.0,raw_inverse,mêmes étiquettes dans le même ordre que scaled,OK,
+A,0p05,42,2.0,raw_inverse,SHA-256 = provenance,OK,
+A,0p05,42,2.0,postprocessed,"forme (n, 65)",OK,"(618, 65)"
+A,0p05,42,2.0,postprocessed,colonnes = 63 variables ordonnées + label + label_index,OK,
+A,0p05,42,2.0,postprocessed,effectifs par classe,OK,"{'DoS Slowhttptest': 398, 'PortScan': 120, 'Bot': 100}"
+A,0p05,42,2.0,postprocessed,label_index cohérent,OK,
+A,0p05,42,2.0,postprocessed,aucun NaN / inf,OK,
+A,0p05,42,2.0,postprocessed,mêmes étiquettes dans le même ordre que scaled,OK,
+A,0p05,42,2.0,postprocessed,SHA-256 = provenance,OK,
+A,0p05,42,2.0,raw_inverse,= inverse du scaler de scaled (sans post-traitement),OK,
+A,0p05,42,2.0,postprocessed,"= post-traitement de P2 (arrondi P1, sans réparation)",OK,
+B_recon,0p05,42,0.5,-,train réduit : SHA-256 = verification_fractions.json,OK,
+B_recon,0p05,42,0.5,-,provenance : seed de génération 4242,OK,
+B_recon,0p05,42,0.5,-,provenance : seed d'entraînement 42,OK,
+B_recon,0p05,42,0.5,-,"provenance : effectifs = floor(ratio × train réduit + 0,5)",OK,"{'Bot': 25, 'PortScan': 30, 'DoS Slowhttptest': 100}"
+B_recon,0p05,42,0.5,-,provenance : effectifs réels = train réduit,OK,"{'Bot': 50, 'PortScan': 60, 'DoS Slowhttptest': 199}"
+B_recon,0p05,42,0.5,-,"provenance : train réduit (SHA-256, fraction)",OK,
+B_recon,0p05,42,0.5,-,provenance : 63 variables ordonnées,OK,
+B_recon,0p05,42,0.5,-,provenance : règle d'arrondi,OK,
+B_recon,0p05,42,0.5,-,provenance : budget 10 000 mises à jour du critique,OK,
+B_recon,0p05,42,0.5,-,provenance : processed_dir de la fraction,OK,
+B_recon,0p05,42,0.5,-,provenance : SHA-256 du checkpoint = latest.pt du run,OK,
+B_recon,0p05,42,0.5,scaled,"forme (n, 65)",OK,"(155, 65)"
+B_recon,0p05,42,0.5,scaled,colonnes = 63 variables ordonnées + label + label_index,OK,
+B_recon,0p05,42,0.5,scaled,effectifs par classe,OK,"{'DoS Slowhttptest': 100, 'PortScan': 30, 'Bot': 25}"
+B_recon,0p05,42,0.5,scaled,label_index cohérent,OK,
+B_recon,0p05,42,0.5,scaled,aucun NaN / inf,OK,
+B_recon,0p05,42,0.5,scaled,mêmes étiquettes dans le même ordre que scaled,OK,
+B_recon,0p05,42,0.5,scaled,SHA-256 = provenance,OK,
+B_recon,0p05,42,0.5,scaled,"valeurs dans [-1, 1]",OK,min -1.0000 max 1.0000
+B_recon,0p05,42,0.5,raw_inverse,"forme (n, 65)",OK,"(155, 65)"
+B_recon,0p05,42,0.5,raw_inverse,colonnes = 63 variables ordonnées + label + label_index,OK,
+B_recon,0p05,42,0.5,raw_inverse,effectifs par classe,OK,"{'DoS Slowhttptest': 100, 'PortScan': 30, 'Bot': 25}"
+B_recon,0p05,42,0.5,raw_inverse,label_index cohérent,OK,
+B_recon,0p05,42,0.5,raw_inverse,aucun NaN / inf,OK,
+B_recon,0p05,42,0.5,raw_inverse,mêmes étiquettes dans le même ordre que scaled,OK,
+B_recon,0p05,42,0.5,raw_inverse,SHA-256 = provenance,OK,
+B_recon,0p05,42,0.5,postprocessed,"forme (n, 65)",OK,"(155, 65)"
+B_recon,0p05,42,0.5,postprocessed,colonnes = 63 variables ordonnées + label + label_index,OK,
+B_recon,0p05,42,0.5,postprocessed,effectifs par classe,OK,"{'DoS Slowhttptest': 100, 'PortScan': 30, 'Bot': 25}"
+B_recon,0p05,42,0.5,postprocessed,label_index cohérent,OK,
+B_recon,0p05,42,0.5,postprocessed,aucun NaN / inf,OK,
+B_recon,0p05,42,0.5,postprocessed,mêmes étiquettes dans le même ordre que scaled,OK,
+B_recon,0p05,42,0.5,postprocessed,SHA-256 = provenance,OK,
+B_recon,0p05,42,0.5,raw_inverse,= inverse du scaler de scaled (sans post-traitement),OK,
+B_recon,0p05,42,0.5,postprocessed,0 violation des règles imposées (réparation P3),OK,0 lignes en violation
+B_recon,0p05,42,1.0,-,train réduit : SHA-256 = verification_fractions.json,OK,
+B_recon,0p05,42,1.0,-,provenance : seed de génération 4242,OK,
+B_recon,0p05,42,1.0,-,provenance : seed d'entraînement 42,OK,
+B_recon,0p05,42,1.0,-,"provenance : effectifs = floor(ratio × train réduit + 0,5)",OK,"{'Bot': 50, 'PortScan': 60, 'DoS Slowhttptest': 199}"
+B_recon,0p05,42,1.0,-,provenance : effectifs réels = train réduit,OK,"{'Bot': 50, 'PortScan': 60, 'DoS Slowhttptest': 199}"
+B_recon,0p05,42,1.0,-,"provenance : train réduit (SHA-256, fraction)",OK,
+B_recon,0p05,42,1.0,-,provenance : 63 variables ordonnées,OK,
+B_recon,0p05,42,1.0,-,provenance : règle d'arrondi,OK,
+B_recon,0p05,42,1.0,-,provenance : budget 10 000 mises à jour du critique,OK,
+B_recon,0p05,42,1.0,-,provenance : processed_dir de la fraction,OK,
+B_recon,0p05,42,1.0,-,provenance : SHA-256 du checkpoint = latest.pt du run,OK,
+B_recon,0p05,42,1.0,scaled,"forme (n, 65)",OK,"(309, 65)"
+B_recon,0p05,42,1.0,scaled,colonnes = 63 variables ordonnées + label + label_index,OK,
+B_recon,0p05,42,1.0,scaled,effectifs par classe,OK,"{'DoS Slowhttptest': 199, 'PortScan': 60, 'Bot': 50}"
+B_recon,0p05,42,1.0,scaled,label_index cohérent,OK,
+B_recon,0p05,42,1.0,scaled,aucun NaN / inf,OK,
+B_recon,0p05,42,1.0,scaled,mêmes étiquettes dans le même ordre que scaled,OK,
+B_recon,0p05,42,1.0,scaled,SHA-256 = provenance,OK,
+B_recon,0p05,42,1.0,scaled,"valeurs dans [-1, 1]",OK,min -1.0000 max 1.0000
+B_recon,0p05,42,1.0,raw_inverse,"forme (n, 65)",OK,"(309, 65)"
+B_recon,0p05,42,1.0,raw_inverse,colonnes = 63 variables ordonnées + label + label_index,OK,
+B_recon,0p05,42,1.0,raw_inverse,effectifs par classe,OK,"{'DoS Slowhttptest': 199, 'PortScan': 60, 'Bot': 50}"
+B_recon,0p05,42,1.0,raw_inverse,label_index cohérent,OK,
+B_recon,0p05,42,1.0,raw_inverse,aucun NaN / inf,OK,
+B_recon,0p05,42,1.0,raw_inverse,mêmes étiquettes dans le même ordre que scaled,OK,
+B_recon,0p05,42,1.0,raw_inverse,SHA-256 = provenance,OK,
+B_recon,0p05,42,1.0,postprocessed,"forme (n, 65)",OK,"(309, 65)"
+B_recon,0p05,42,1.0,postprocessed,colonnes = 63 variables ordonnées + label + label_index,OK,
+B_recon,0p05,42,1.0,postprocessed,effectifs par classe,OK,"{'DoS Slowhttptest': 199, 'PortScan': 60, 'Bot': 50}"
+B_recon,0p05,42,1.0,postprocessed,label_index cohérent,OK,
+B_recon,0p05,42,1.0,postprocessed,aucun NaN / inf,OK,
+B_recon,0p05,42,1.0,postprocessed,mêmes étiquettes dans le même ordre que scaled,OK,
+B_recon,0p05,42,1.0,postprocessed,SHA-256 = provenance,OK,
+B_recon,0p05,42,1.0,raw_inverse,= inverse du scaler de scaled (sans post-traitement),OK,
+B_recon,0p05,42,1.0,postprocessed,0 violation des règles imposées (réparation P3),OK,0 lignes en violation
+B_recon,0p05,42,2.0,-,train réduit : SHA-256 = verification_fractions.json,OK,
+B_recon,0p05,42,2.0,-,provenance : seed de génération 4242,OK,
+B_recon,0p05,42,2.0,-,provenance : seed d'entraînement 42,OK,
+B_recon,0p05,42,2.0,-,"provenance : effectifs = floor(ratio × train réduit + 0,5)",OK,"{'Bot': 100, 'PortScan': 120, 'DoS Slowhttptest': 398}"
+B_recon,0p05,42,2.0,-,provenance : effectifs réels = train réduit,OK,"{'Bot': 50, 'PortScan': 60, 'DoS Slowhttptest': 199}"
+B_recon,0p05,42,2.0,-,"provenance : train réduit (SHA-256, fraction)",OK,
+B_recon,0p05,42,2.0,-,provenance : 63 variables ordonnées,OK,
+B_recon,0p05,42,2.0,-,provenance : règle d'arrondi,OK,
+B_recon,0p05,42,2.0,-,provenance : budget 10 000 mises à jour du critique,OK,
+B_recon,0p05,42,2.0,-,provenance : processed_dir de la fraction,OK,
+B_recon,0p05,42,2.0,-,provenance : SHA-256 du checkpoint = latest.pt du run,OK,
+B_recon,0p05,42,2.0,scaled,"forme (n, 65)",OK,"(618, 65)"
+B_recon,0p05,42,2.0,scaled,colonnes = 63 variables ordonnées + label + label_index,OK,
+B_recon,0p05,42,2.0,scaled,effectifs par classe,OK,"{'DoS Slowhttptest': 398, 'PortScan': 120, 'Bot': 100}"
+B_recon,0p05,42,2.0,scaled,label_index cohérent,OK,
+B_recon,0p05,42,2.0,scaled,aucun NaN / inf,OK,
+B_recon,0p05,42,2.0,scaled,mêmes étiquettes dans le même ordre que scaled,OK,
+B_recon,0p05,42,2.0,scaled,SHA-256 = provenance,OK,
+B_recon,0p05,42,2.0,scaled,"valeurs dans [-1, 1]",OK,min -1.0000 max 1.0000
+B_recon,0p05,42,2.0,raw_inverse,"forme (n, 65)",OK,"(618, 65)"
+B_recon,0p05,42,2.0,raw_inverse,colonnes = 63 variables ordonnées + label + label_index,OK,
+B_recon,0p05,42,2.0,raw_inverse,effectifs par classe,OK,"{'DoS Slowhttptest': 398, 'PortScan': 120, 'Bot': 100}"
+B_recon,0p05,42,2.0,raw_inverse,label_index cohérent,OK,
+B_recon,0p05,42,2.0,raw_inverse,aucun NaN / inf,OK,
+B_recon,0p05,42,2.0,raw_inverse,mêmes étiquettes dans le même ordre que scaled,OK,
+B_recon,0p05,42,2.0,raw_inverse,SHA-256 = provenance,OK,
+B_recon,0p05,42,2.0,postprocessed,"forme (n, 65)",OK,"(618, 65)"
+B_recon,0p05,42,2.0,postprocessed,colonnes = 63 variables ordonnées + label + label_index,OK,
+B_recon,0p05,42,2.0,postprocessed,effectifs par classe,OK,"{'DoS Slowhttptest': 398, 'PortScan': 120, 'Bot': 100}"
+B_recon,0p05,42,2.0,postprocessed,label_index cohérent,OK,
+B_recon,0p05,42,2.0,postprocessed,aucun NaN / inf,OK,
+B_recon,0p05,42,2.0,postprocessed,mêmes étiquettes dans le même ordre que scaled,OK,
+B_recon,0p05,42,2.0,postprocessed,SHA-256 = provenance,OK,
+B_recon,0p05,42,2.0,raw_inverse,= inverse du scaler de scaled (sans post-traitement),OK,
+B_recon,0p05,42,2.0,postprocessed,0 violation des règles imposées (réparation P3),OK,0 lignes en violation
+A,0p1,42,0.5,-,train réduit : SHA-256 = verification_fractions.json,OK,
+A,0p1,42,0.5,-,provenance : seed de génération 4242,OK,
+A,0p1,42,0.5,-,provenance : seed d'entraînement 42,OK,
+A,0p1,42,0.5,-,"provenance : effectifs = floor(ratio × train réduit + 0,5)",OK,"{'Bot': 50, 'PortScan': 61, 'DoS Slowhttptest': 199}"
+A,0p1,42,0.5,-,provenance : effectifs réels = train réduit,OK,"{'Bot': 99, 'PortScan': 121, 'DoS Slowhttptest': 398}"
+A,0p1,42,0.5,-,"provenance : train réduit (SHA-256, fraction)",OK,
+A,0p1,42,0.5,-,provenance : 63 variables ordonnées,OK,
+A,0p1,42,0.5,-,provenance : règle d'arrondi,OK,
+A,0p1,42,0.5,-,provenance : budget 10 000 mises à jour du critique,OK,
+A,0p1,42,0.5,-,provenance : processed_dir de la fraction,OK,
+A,0p1,42,0.5,-,provenance : SHA-256 du checkpoint = latest.pt du run,OK,
+A,0p1,42,0.5,scaled,"forme (n, 65)",OK,"(310, 65)"
+A,0p1,42,0.5,scaled,colonnes = 63 variables ordonnées + label + label_index,OK,
+A,0p1,42,0.5,scaled,effectifs par classe,OK,"{'DoS Slowhttptest': 199, 'PortScan': 61, 'Bot': 50}"
+A,0p1,42,0.5,scaled,label_index cohérent,OK,
+A,0p1,42,0.5,scaled,aucun NaN / inf,OK,
+A,0p1,42,0.5,scaled,mêmes étiquettes dans le même ordre que scaled,OK,
+A,0p1,42,0.5,scaled,SHA-256 = provenance,OK,
+A,0p1,42,0.5,scaled,"valeurs dans [-1, 1]",OK,min -1.0000 max 1.0000
+A,0p1,42,0.5,raw_inverse,"forme (n, 65)",OK,"(310, 65)"
+A,0p1,42,0.5,raw_inverse,colonnes = 63 variables ordonnées + label + label_index,OK,
+A,0p1,42,0.5,raw_inverse,effectifs par classe,OK,"{'DoS Slowhttptest': 199, 'PortScan': 61, 'Bot': 50}"
+A,0p1,42,0.5,raw_inverse,label_index cohérent,OK,
+A,0p1,42,0.5,raw_inverse,aucun NaN / inf,OK,
+A,0p1,42,0.5,raw_inverse,mêmes étiquettes dans le même ordre que scaled,OK,
+A,0p1,42,0.5,raw_inverse,SHA-256 = provenance,OK,
+A,0p1,42,0.5,postprocessed,"forme (n, 65)",OK,"(310, 65)"
+A,0p1,42,0.5,postprocessed,colonnes = 63 variables ordonnées + label + label_index,OK,
+A,0p1,42,0.5,postprocessed,effectifs par classe,OK,"{'DoS Slowhttptest': 199, 'PortScan': 61, 'Bot': 50}"
+A,0p1,42,0.5,postprocessed,label_index cohérent,OK,
+A,0p1,42,0.5,postprocessed,aucun NaN / inf,OK,
+A,0p1,42,0.5,postprocessed,mêmes étiquettes dans le même ordre que scaled,OK,
+A,0p1,42,0.5,postprocessed,SHA-256 = provenance,OK,
+A,0p1,42,0.5,raw_inverse,= inverse du scaler de scaled (sans post-traitement),OK,
+A,0p1,42,0.5,postprocessed,"= post-traitement de P2 (arrondi P1, sans réparation)",OK,
+A,0p1,42,1.0,-,train réduit : SHA-256 = verification_fractions.json,OK,
+A,0p1,42,1.0,-,provenance : seed de génération 4242,OK,
+A,0p1,42,1.0,-,provenance : seed d'entraînement 42,OK,
+A,0p1,42,1.0,-,"provenance : effectifs = floor(ratio × train réduit + 0,5)",OK,"{'Bot': 99, 'PortScan': 121, 'DoS Slowhttptest': 398}"
+A,0p1,42,1.0,-,provenance : effectifs réels = train réduit,OK,"{'Bot': 99, 'PortScan': 121, 'DoS Slowhttptest': 398}"
+A,0p1,42,1.0,-,"provenance : train réduit (SHA-256, fraction)",OK,
+A,0p1,42,1.0,-,provenance : 63 variables ordonnées,OK,
+A,0p1,42,1.0,-,provenance : règle d'arrondi,OK,
+A,0p1,42,1.0,-,provenance : budget 10 000 mises à jour du critique,OK,
+A,0p1,42,1.0,-,provenance : processed_dir de la fraction,OK,
+A,0p1,42,1.0,-,provenance : SHA-256 du checkpoint = latest.pt du run,OK,
+A,0p1,42,1.0,scaled,"forme (n, 65)",OK,"(618, 65)"
+A,0p1,42,1.0,scaled,colonnes = 63 variables ordonnées + label + label_index,OK,
+A,0p1,42,1.0,scaled,effectifs par classe,OK,"{'DoS Slowhttptest': 398, 'PortScan': 121, 'Bot': 99}"
+A,0p1,42,1.0,scaled,label_index cohérent,OK,
+A,0p1,42,1.0,scaled,aucun NaN / inf,OK,
+A,0p1,42,1.0,scaled,mêmes étiquettes dans le même ordre que scaled,OK,
+A,0p1,42,1.0,scaled,SHA-256 = provenance,OK,
+A,0p1,42,1.0,scaled,"valeurs dans [-1, 1]",OK,min -1.0000 max 1.0000
+A,0p1,42,1.0,raw_inverse,"forme (n, 65)",OK,"(618, 65)"
+A,0p1,42,1.0,raw_inverse,colonnes = 63 variables ordonnées + label + label_index,OK,
+A,0p1,42,1.0,raw_inverse,effectifs par classe,OK,"{'DoS Slowhttptest': 398, 'PortScan': 121, 'Bot': 99}"
+A,0p1,42,1.0,raw_inverse,label_index cohérent,OK,
+A,0p1,42,1.0,raw_inverse,aucun NaN / inf,OK,
+A,0p1,42,1.0,raw_inverse,mêmes étiquettes dans le même ordre que scaled,OK,
+A,0p1,42,1.0,raw_inverse,SHA-256 = provenance,OK,
+A,0p1,42,1.0,postprocessed,"forme (n, 65)",OK,"(618, 65)"
+A,0p1,42,1.0,postprocessed,colonnes = 63 variables ordonnées + label + label_index,OK,
+A,0p1,42,1.0,postprocessed,effectifs par classe,OK,"{'DoS Slowhttptest': 398, 'PortScan': 121, 'Bot': 99}"
+A,0p1,42,1.0,postprocessed,label_index cohérent,OK,
+A,0p1,42,1.0,postprocessed,aucun NaN / inf,OK,
+A,0p1,42,1.0,postprocessed,mêmes étiquettes dans le même ordre que scaled,OK,
+A,0p1,42,1.0,postprocessed,SHA-256 = provenance,OK,
+A,0p1,42,1.0,raw_inverse,= inverse du scaler de scaled (sans post-traitement),OK,
+A,0p1,42,1.0,postprocessed,"= post-traitement de P2 (arrondi P1, sans réparation)",OK,
+A,0p1,42,2.0,-,train réduit : SHA-256 = verification_fractions.json,OK,
+A,0p1,42,2.0,-,provenance : seed de génération 4242,OK,
+A,0p1,42,2.0,-,provenance : seed d'entraînement 42,OK,
+A,0p1,42,2.0,-,"provenance : effectifs = floor(ratio × train réduit + 0,5)",OK,"{'Bot': 198, 'PortScan': 242, 'DoS Slowhttptest': 796}"
+A,0p1,42,2.0,-,provenance : effectifs réels = train réduit,OK,"{'Bot': 99, 'PortScan': 121, 'DoS Slowhttptest': 398}"
+A,0p1,42,2.0,-,"provenance : train réduit (SHA-256, fraction)",OK,
+A,0p1,42,2.0,-,provenance : 63 variables ordonnées,OK,
+A,0p1,42,2.0,-,provenance : règle d'arrondi,OK,
+A,0p1,42,2.0,-,provenance : budget 10 000 mises à jour du critique,OK,
+A,0p1,42,2.0,-,provenance : processed_dir de la fraction,OK,
+A,0p1,42,2.0,-,provenance : SHA-256 du checkpoint = latest.pt du run,OK,
+A,0p1,42,2.0,scaled,"forme (n, 65)",OK,"(1236, 65)"
+A,0p1,42,2.0,scaled,colonnes = 63 variables ordonnées + label + label_index,OK,
+A,0p1,42,2.0,scaled,effectifs par classe,OK,"{'DoS Slowhttptest': 796, 'PortScan': 242, 'Bot': 198}"
+A,0p1,42,2.0,scaled,label_index cohérent,OK,
+A,0p1,42,2.0,scaled,aucun NaN / inf,OK,
+A,0p1,42,2.0,scaled,mêmes étiquettes dans le même ordre que scaled,OK,
+A,0p1,42,2.0,scaled,SHA-256 = provenance,OK,
+A,0p1,42,2.0,scaled,"valeurs dans [-1, 1]",OK,min -1.0000 max 1.0000
+A,0p1,42,2.0,raw_inverse,"forme (n, 65)",OK,"(1236, 65)"
+A,0p1,42,2.0,raw_inverse,colonnes = 63 variables ordonnées + label + label_index,OK,
+A,0p1,42,2.0,raw_inverse,effectifs par classe,OK,"{'DoS Slowhttptest': 796, 'PortScan': 242, 'Bot': 198}"
+A,0p1,42,2.0,raw_inverse,label_index cohérent,OK,
+A,0p1,42,2.0,raw_inverse,aucun NaN / inf,OK,
+A,0p1,42,2.0,raw_inverse,mêmes étiquettes dans le même ordre que scaled,OK,
+A,0p1,42,2.0,raw_inverse,SHA-256 = provenance,OK,
+A,0p1,42,2.0,postprocessed,"forme (n, 65)",OK,"(1236, 65)"
+A,0p1,42,2.0,postprocessed,colonnes = 63 variables ordonnées + label + label_index,OK,
+A,0p1,42,2.0,postprocessed,effectifs par classe,OK,"{'DoS Slowhttptest': 796, 'PortScan': 242, 'Bot': 198}"
+A,0p1,42,2.0,postprocessed,label_index cohérent,OK,
+A,0p1,42,2.0,postprocessed,aucun NaN / inf,OK,
+A,0p1,42,2.0,postprocessed,mêmes étiquettes dans le même ordre que scaled,OK,
+A,0p1,42,2.0,postprocessed,SHA-256 = provenance,OK,
+A,0p1,42,2.0,raw_inverse,= inverse du scaler de scaled (sans post-traitement),OK,
+A,0p1,42,2.0,postprocessed,"= post-traitement de P2 (arrondi P1, sans réparation)",OK,
+B_recon,0p1,42,0.5,-,train réduit : SHA-256 = verification_fractions.json,OK,
+B_recon,0p1,42,0.5,-,provenance : seed de génération 4242,OK,
+B_recon,0p1,42,0.5,-,provenance : seed d'entraînement 42,OK,
+B_recon,0p1,42,0.5,-,"provenance : effectifs = floor(ratio × train réduit + 0,5)",OK,"{'Bot': 50, 'PortScan': 61, 'DoS Slowhttptest': 199}"
+B_recon,0p1,42,0.5,-,provenance : effectifs réels = train réduit,OK,"{'Bot': 99, 'PortScan': 121, 'DoS Slowhttptest': 398}"
+B_recon,0p1,42,0.5,-,"provenance : train réduit (SHA-256, fraction)",OK,
+B_recon,0p1,42,0.5,-,provenance : 63 variables ordonnées,OK,
+B_recon,0p1,42,0.5,-,provenance : règle d'arrondi,OK,
+B_recon,0p1,42,0.5,-,provenance : budget 10 000 mises à jour du critique,OK,
+B_recon,0p1,42,0.5,-,provenance : processed_dir de la fraction,OK,
+B_recon,0p1,42,0.5,-,provenance : SHA-256 du checkpoint = latest.pt du run,OK,
+B_recon,0p1,42,0.5,scaled,"forme (n, 65)",OK,"(310, 65)"
+B_recon,0p1,42,0.5,scaled,colonnes = 63 variables ordonnées + label + label_index,OK,
+B_recon,0p1,42,0.5,scaled,effectifs par classe,OK,"{'DoS Slowhttptest': 199, 'PortScan': 61, 'Bot': 50}"
+B_recon,0p1,42,0.5,scaled,label_index cohérent,OK,
+B_recon,0p1,42,0.5,scaled,aucun NaN / inf,OK,
+B_recon,0p1,42,0.5,scaled,mêmes étiquettes dans le même ordre que scaled,OK,
+B_recon,0p1,42,0.5,scaled,SHA-256 = provenance,OK,
+B_recon,0p1,42,0.5,scaled,"valeurs dans [-1, 1]",OK,min -1.0000 max 1.0000
+B_recon,0p1,42,0.5,raw_inverse,"forme (n, 65)",OK,"(310, 65)"
+B_recon,0p1,42,0.5,raw_inverse,colonnes = 63 variables ordonnées + label + label_index,OK,
+B_recon,0p1,42,0.5,raw_inverse,effectifs par classe,OK,"{'DoS Slowhttptest': 199, 'PortScan': 61, 'Bot': 50}"
+B_recon,0p1,42,0.5,raw_inverse,label_index cohérent,OK,
+B_recon,0p1,42,0.5,raw_inverse,aucun NaN / inf,OK,
+B_recon,0p1,42,0.5,raw_inverse,mêmes étiquettes dans le même ordre que scaled,OK,
+B_recon,0p1,42,0.5,raw_inverse,SHA-256 = provenance,OK,
+B_recon,0p1,42,0.5,postprocessed,"forme (n, 65)",OK,"(310, 65)"
+B_recon,0p1,42,0.5,postprocessed,colonnes = 63 variables ordonnées + label + label_index,OK,
+B_recon,0p1,42,0.5,postprocessed,effectifs par classe,OK,"{'DoS Slowhttptest': 199, 'PortScan': 61, 'Bot': 50}"
+B_recon,0p1,42,0.5,postprocessed,label_index cohérent,OK,
+B_recon,0p1,42,0.5,postprocessed,aucun NaN / inf,OK,
+B_recon,0p1,42,0.5,postprocessed,mêmes étiquettes dans le même ordre que scaled,OK,
+B_recon,0p1,42,0.5,postprocessed,SHA-256 = provenance,OK,
+B_recon,0p1,42,0.5,raw_inverse,= inverse du scaler de scaled (sans post-traitement),OK,
+B_recon,0p1,42,0.5,postprocessed,0 violation des règles imposées (réparation P3),OK,0 lignes en violation
+B_recon,0p1,42,1.0,-,train réduit : SHA-256 = verification_fractions.json,OK,
+B_recon,0p1,42,1.0,-,provenance : seed de génération 4242,OK,
+B_recon,0p1,42,1.0,-,provenance : seed d'entraînement 42,OK,
+B_recon,0p1,42,1.0,-,"provenance : effectifs = floor(ratio × train réduit + 0,5)",OK,"{'Bot': 99, 'PortScan': 121, 'DoS Slowhttptest': 398}"
+B_recon,0p1,42,1.0,-,provenance : effectifs réels = train réduit,OK,"{'Bot': 99, 'PortScan': 121, 'DoS Slowhttptest': 398}"
+B_recon,0p1,42,1.0,-,"provenance : train réduit (SHA-256, fraction)",OK,
+B_recon,0p1,42,1.0,-,provenance : 63 variables ordonnées,OK,
+B_recon,0p1,42,1.0,-,provenance : règle d'arrondi,OK,
+B_recon,0p1,42,1.0,-,provenance : budget 10 000 mises à jour du critique,OK,
+B_recon,0p1,42,1.0,-,provenance : processed_dir de la fraction,OK,
+B_recon,0p1,42,1.0,-,provenance : SHA-256 du checkpoint = latest.pt du run,OK,
+B_recon,0p1,42,1.0,scaled,"forme (n, 65)",OK,"(618, 65)"
+B_recon,0p1,42,1.0,scaled,colonnes = 63 variables ordonnées + label + label_index,OK,
+B_recon,0p1,42,1.0,scaled,effectifs par classe,OK,"{'DoS Slowhttptest': 398, 'PortScan': 121, 'Bot': 99}"
+B_recon,0p1,42,1.0,scaled,label_index cohérent,OK,
+B_recon,0p1,42,1.0,scaled,aucun NaN / inf,OK,
+B_recon,0p1,42,1.0,scaled,mêmes étiquettes dans le même ordre que scaled,OK,
+B_recon,0p1,42,1.0,scaled,SHA-256 = provenance,OK,
+B_recon,0p1,42,1.0,scaled,"valeurs dans [-1, 1]",OK,min -1.0000 max 1.0000
+B_recon,0p1,42,1.0,raw_inverse,"forme (n, 65)",OK,"(618, 65)"
+B_recon,0p1,42,1.0,raw_inverse,colonnes = 63 variables ordonnées + label + label_index,OK,
+B_recon,0p1,42,1.0,raw_inverse,effectifs par classe,OK,"{'DoS Slowhttptest': 398, 'PortScan': 121, 'Bot': 99}"
+B_recon,0p1,42,1.0,raw_inverse,label_index cohérent,OK,
+B_recon,0p1,42,1.0,raw_inverse,aucun NaN / inf,OK,
+B_recon,0p1,42,1.0,raw_inverse,mêmes étiquettes dans le même ordre que scaled,OK,
+B_recon,0p1,42,1.0,raw_inverse,SHA-256 = provenance,OK,
+B_recon,0p1,42,1.0,postprocessed,"forme (n, 65)",OK,"(618, 65)"
+B_recon,0p1,42,1.0,postprocessed,colonnes = 63 variables ordonnées + label + label_index,OK,
+B_recon,0p1,42,1.0,postprocessed,effectifs par classe,OK,"{'DoS Slowhttptest': 398, 'PortScan': 121, 'Bot': 99}"
+B_recon,0p1,42,1.0,postprocessed,label_index cohérent,OK,
+B_recon,0p1,42,1.0,postprocessed,aucun NaN / inf,OK,
+B_recon,0p1,42,1.0,postprocessed,mêmes étiquettes dans le même ordre que scaled,OK,
+B_recon,0p1,42,1.0,postprocessed,SHA-256 = provenance,OK,
+B_recon,0p1,42,1.0,raw_inverse,= inverse du scaler de scaled (sans post-traitement),OK,
+B_recon,0p1,42,1.0,postprocessed,0 violation des règles imposées (réparation P3),OK,0 lignes en violation
+B_recon,0p1,42,2.0,-,train réduit : SHA-256 = verification_fractions.json,OK,
+B_recon,0p1,42,2.0,-,provenance : seed de génération 4242,OK,
+B_recon,0p1,42,2.0,-,provenance : seed d'entraînement 42,OK,
+B_recon,0p1,42,2.0,-,"provenance : effectifs = floor(ratio × train réduit + 0,5)",OK,"{'Bot': 198, 'PortScan': 242, 'DoS Slowhttptest': 796}"
+B_recon,0p1,42,2.0,-,provenance : effectifs réels = train réduit,OK,"{'Bot': 99, 'PortScan': 121, 'DoS Slowhttptest': 398}"
+B_recon,0p1,42,2.0,-,"provenance : train réduit (SHA-256, fraction)",OK,
+B_recon,0p1,42,2.0,-,provenance : 63 variables ordonnées,OK,
+B_recon,0p1,42,2.0,-,provenance : règle d'arrondi,OK,
+B_recon,0p1,42,2.0,-,provenance : budget 10 000 mises à jour du critique,OK,
+B_recon,0p1,42,2.0,-,provenance : processed_dir de la fraction,OK,
+B_recon,0p1,42,2.0,-,provenance : SHA-256 du checkpoint = latest.pt du run,OK,
+B_recon,0p1,42,2.0,scaled,"forme (n, 65)",OK,"(1236, 65)"
+B_recon,0p1,42,2.0,scaled,colonnes = 63 variables ordonnées + label + label_index,OK,
+B_recon,0p1,42,2.0,scaled,effectifs par classe,OK,"{'DoS Slowhttptest': 796, 'PortScan': 242, 'Bot': 198}"
+B_recon,0p1,42,2.0,scaled,label_index cohérent,OK,
+B_recon,0p1,42,2.0,scaled,aucun NaN / inf,OK,
+B_recon,0p1,42,2.0,scaled,mêmes étiquettes dans le même ordre que scaled,OK,
+B_recon,0p1,42,2.0,scaled,SHA-256 = provenance,OK,
+B_recon,0p1,42,2.0,scaled,"valeurs dans [-1, 1]",OK,min -1.0000 max 1.0000
+B_recon,0p1,42,2.0,raw_inverse,"forme (n, 65)",OK,"(1236, 65)"
+B_recon,0p1,42,2.0,raw_inverse,colonnes = 63 variables ordonnées + label + label_index,OK,
+B_recon,0p1,42,2.0,raw_inverse,effectifs par classe,OK,"{'DoS Slowhttptest': 796, 'PortScan': 242, 'Bot': 198}"
+B_recon,0p1,42,2.0,raw_inverse,label_index cohérent,OK,
+B_recon,0p1,42,2.0,raw_inverse,aucun NaN / inf,OK,
+B_recon,0p1,42,2.0,raw_inverse,mêmes étiquettes dans le même ordre que scaled,OK,
+B_recon,0p1,42,2.0,raw_inverse,SHA-256 = provenance,OK,
+B_recon,0p1,42,2.0,postprocessed,"forme (n, 65)",OK,"(1236, 65)"
+B_recon,0p1,42,2.0,postprocessed,colonnes = 63 variables ordonnées + label + label_index,OK,
+B_recon,0p1,42,2.0,postprocessed,effectifs par classe,OK,"{'DoS Slowhttptest': 796, 'PortScan': 242, 'Bot': 198}"
+B_recon,0p1,42,2.0,postprocessed,label_index cohérent,OK,
+B_recon,0p1,42,2.0,postprocessed,aucun NaN / inf,OK,
+B_recon,0p1,42,2.0,postprocessed,mêmes étiquettes dans le même ordre que scaled,OK,
+B_recon,0p1,42,2.0,postprocessed,SHA-256 = provenance,OK,
+B_recon,0p1,42,2.0,raw_inverse,= inverse du scaler de scaled (sans post-traitement),OK,
+B_recon,0p1,42,2.0,postprocessed,0 violation des règles imposées (réparation P3),OK,0 lignes en violation
